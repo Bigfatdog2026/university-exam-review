@@ -231,7 +231,8 @@ function createExamPractice(subject, chapterByTopic, quiz) {
     }
     return '<article class="article paper-suite-question exam-question" id="exam-question-' + q.id +
       '"><header class="exam-question-head"><h3>' + safe(q.label) + '</h3><span class="row-meta">' + q.points + ' 分</span></header>' +
-      '<p class="muted exam-question-source">' + safe(q.source) + '</p>' + (q.conceptId ? questionBadges({...q,id:q.originalRoute}) : '') +
+      (q.origin === '自编题' || q.conceptId ? questionBadges({...q,id:q.originalRoute}) :
+        '<p class="muted exam-question-source">' + safe(q.source) + '</p>') +
       '<section class="exam-prompt-block" aria-label="题面">' +
       (q.promptImage ? '<div class="exam-scan">' + paperImage(q.promptImage, q.label + '原题') + '</div>' : q.prompt) + '</section>' +
       response + (review && (q.origin || q.method || q.originalRoute) ? '<p>' +

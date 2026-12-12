@@ -1,28 +1,37 @@
 <!doctype html>
 <html lang="zh-CN" data-course="c">
-<head>
+<head><script src="../course-header.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102544">
   <title>2026–2027 学年第一学期期中 · C 语言 · MinnerLee 的课程复习簿</title>
   <link rel="stylesheet" href="assets/styles/styles.css">
   <link rel="stylesheet" href="assets/styles/paper-2026.css">
-  <script src="assets/scripts/preferences.js" defer></script>
+  <script src="assets/scripts/preferences.js?v=course-header" defer></script>
   <script src="data/paper-2026-data.js" defer></script>
   <script src="assets/scripts/paper-2026.js?v=course-links" defer></script>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../course-theme.css?v=study-path">
-  <link rel="stylesheet" href="../course-tools.css?v=course-search">
-  <link rel="stylesheet" href="course-c.css?v=study-interiors">
-</head>
+  <link rel="stylesheet" href="../course-theme.css?v=reader">
+  <link rel="stylesheet" href="../course-tools.css?v=course-header">
+  <link rel="stylesheet" href="course-c.css?v=reader">
+<link rel="stylesheet" href="../learn-nav.css"></head>
 <body class="course-c">
   <a class="skip" href="#main">跳至正文</a>
   <header class="topbar paper-screen">
     <div class="top-inner exam-top-inner">
-      <a class="brand" href="../index.html#home"><span class="brand-mark" aria-hidden="true">C</span><span>MinnerLee 的课程复习簿</span></a>
-      <nav class="top-nav" aria-label="主导航">
-        <a href="review.html?nav=links">题型复习</a>
-        <a href="exam.html?nav=links">考试自测</a>
+      <a class="brand" href="../index.html?nav=links#home">
+        <span class="brand-icon" aria-hidden="true">∫</span>
+        <span class="brand-text">
+          <span class="brand-name">MinnerLee 的课程复习簿</span>
+          <span class="brand-sub" lang="en">University Course Review</span>
+        </span>
+      </a>
+      <nav aria-label="主导航" class="top-nav">
+        <a href="../index.html?nav=links#home" data-tab="home">复习首页</a>
+        
+        <a href="index.html?nav=links#home/course-guide">考点笔记</a><a href="review.html?nav=links">例题库</a>
+        <a aria-current="page" href="exam.html?nav=links">随堂测验</a>
+      <a id="learn-link" href="../learn.html#course=c">专项练习</a>
       </nav>
       <div class="top-tools">
         <details class="subject-picker">
@@ -33,8 +42,14 @@
             <a data-subject="c" aria-current="true" href="index.html?nav=links#home">C 语言</a>
           </nav>
         </details>
-        <a class="search-open" href="index.html?nav=links&amp;search=1#home" aria-label="搜索 C 语言讲义"><span class="search-icon" aria-hidden="true"></span><span class="search-label">搜索</span></a>
-        <button class="theme-toggle" id="theme-button" type="button" aria-label="切换深色模式" aria-pressed="false">◐</button>
+        <a class="search-open" href="index.html?nav=links&amp;search=1#home" aria-label="搜索 C 语言讲义">
+          <span aria-hidden="true" class="search-icon"></span>
+          <span class="search-label">搜索</span>
+          <kbd>/</kbd>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换浅色 / 深色主题">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
       </div>
     </div>
   </header>

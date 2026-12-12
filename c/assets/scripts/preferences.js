@@ -15,6 +15,7 @@ function setPreference(key, value) {
 }
 
 function mountTheme() {
+  if (document.documentElement.hasAttribute('data-course-header')) return;
   const legacyThemeKey = 'c-review-notes.theme.v1';
   const themeKey = document.documentElement.dataset.course === 'c' ? 'calculus-review-theme' : legacyThemeKey;
   const theme = select('theme-button');

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN" data-course="c">
-<head>
+<head><script src="../course-header.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="中文 C11 复习站。查语法、做自测，逐步看懂指针、递归和算法题。">
@@ -8,7 +8,7 @@
   <title>C 语言 · MinnerLee 的课程复习簿</title>
   <link rel="stylesheet" href="assets/styles/styles.css">
   <script src="data/content.js" defer></script>
-  <script src="assets/scripts/preferences.js" defer></script>
+  <script src="assets/scripts/preferences.js?v=course-header" defer></script>
   <script src="data/exam-practice.js" defer></script>
   <script src="data/exam-content.js" defer></script>
   <script src="assets/scripts/exam.js?v=course-links" defer></script>
@@ -19,23 +19,31 @@
   <script src="assets/scripts/exam-core.js" defer></script>
   <script src="assets/scripts/app.js?v=study-path" defer></script>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../course-theme.css?v=study-path">
-  <link rel="stylesheet" href="../course-tools.css?v=course-search">
-  <link rel="stylesheet" href="course-c.css?v=study-interiors">
-</head>
+  <link rel="stylesheet" href="../course-theme.css?v=reader">
+  <link rel="stylesheet" href="../course-tools.css?v=course-header">
+  <link rel="stylesheet" href="course-c.css?v=reader">
+<link rel="stylesheet" href="../learn-nav.css"></head>
 <body class="course-c">
   <a class="skip" href="#main">跳至正文</a>
   <header class="topbar">
-    <div class="top-inner">
-      <button class="icon-button mobile-menu" id="menu-button" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="打开章节目录">☰</button>
-      <a class="brand" href="../index.html#home"><span class="brand-mark" aria-hidden="true">C</span><span>MinnerLee 的课程复习簿</span></a>
-      <nav class="top-nav" aria-label="主导航">
+    <div class="top-inner"><button class="icon-button mobile-menu" id="menu-button" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="打开章节目录">☰</button>
+      <a class="brand" href="../index.html?nav=links#home">
+        <span class="brand-icon" aria-hidden="true">∫</span>
+        <span class="brand-text">
+          <span class="brand-name">MinnerLee 的课程复习簿</span>
+          <span class="brand-sub" lang="en">University Course Review</span>
+        </span>
+      </a>
+      <nav aria-label="主导航" class="top-nav">
+        <a href="../index.html?nav=links#home" data-tab="home">复习首页</a>
+        
         <details class="top-catalog" id="top-catalog">
-          <summary id="top-catalog-label">知识目录</summary>
+          <summary id="top-catalog-label">考点笔记</summary>
           <div class="catalog-menu" id="catalog-menu"></div>
         </details>
-        <a href="review.html?nav=links">题型复习</a>
-        <a href="exam.html?nav=links" data-nav="exam">考试自测</a>
+        <a href="review.html?nav=links">例题库</a>
+        <a href="exam.html?nav=links" data-nav="exam">随堂测验</a>
+      <a id="learn-link" href="../learn.html#course=c">专项练习</a>
       </nav>
       <div class="top-tools">
         <details class="subject-picker">
@@ -46,8 +54,14 @@
             <a data-subject="c" aria-current="true" href="index.html?nav=links#home">C 语言</a>
           </nav>
         </details>
-        <button class="search-open" id="search-button" type="button" aria-label="搜索 C 语言讲义" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span class="search-label">搜索</span><kbd>/</kbd></button>
-        <button class="theme-toggle" id="theme-button" type="button" aria-label="切换深色模式" aria-pressed="false">◐</button>
+        <button class="search-open" id="search-button" type="button" aria-label="搜索 C 语言讲义" aria-haspopup="dialog">
+          <span aria-hidden="true" class="search-icon"></span>
+          <span class="search-label">搜索</span>
+          <kbd>/</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换浅色 / 深色主题">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
       </div>
     </div>
   </header>

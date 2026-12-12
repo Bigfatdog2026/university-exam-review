@@ -1,0 +1,99 @@
+/* One layout for notes, practice, and all C entry points. */
+@media screen {
+  :root { --header: 66px; }
+  body .topbar {
+    position: sticky; top: 0; z-index: 10; height: calc(var(--header) + 1px);
+    font: 400 16px/1.5 var(--font-sans); color: var(--ink);
+    background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .topbar .top-inner {
+    display: flex; width: 100%; margin: auto; max-width: 1380px; align-items: center;
+    height: var(--header); min-height: 0; padding: 0 32px; gap: 32px;
+  }
+  .topbar .top-inner .brand {
+    display: flex; align-items: center; gap: 11px; min-width: 0;
+    color: var(--ink-strong); white-space: nowrap; text-decoration: none;
+  }
+  .topbar .brand-icon {
+    display: grid; place-items: center; flex: none; color: white;
+    width: 36px; height: 36px; border-radius: 9px; background: var(--brand-color);
+    font: 600 25px/1 Georgia,serif;
+  }
+  .topbar .brand-text { display: flex; min-width: 0; }
+  .topbar .brand-name {
+    font: 700 17px/1.3 var(--font-sans); letter-spacing: -.01em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .topbar .brand-sub { display: none; }
+  .topbar .top-inner :is(.tabs,.top-nav) {
+    display: flex; align-self: stretch; align-items: stretch; gap: 24px;
+    margin: 0; width: auto; overflow: visible;
+  }
+  .topbar .top-inner :is(.tabs,.top-nav) > a,
+  .topbar .top-inner .top-catalog > summary {
+    display: flex; height: 100%; min-height: 0; align-items: center; justify-content: center;
+    padding: 2px 0 0; border: 0; border-bottom: 2px solid transparent;
+    border-radius: 0; background: transparent; box-shadow: none; white-space: nowrap;
+    font: 500 15px/1.5 var(--font-sans); color: var(--muted); text-decoration: none;
+  }
+  .topbar .top-inner :is(.tabs,.top-nav) > a:is([aria-current],:hover),
+  .topbar .top-inner .top-catalog > summary:is([data-current],:hover) {
+    color: var(--primary); background: transparent; box-shadow: none;
+  }
+  .topbar .top-inner :is(.tabs,.top-nav) > a[aria-current],
+  .topbar .top-inner .top-catalog > summary[data-current] {
+    border-bottom-color: var(--primary); font-weight: 700;
+  }
+  .topbar .top-catalog > summary::after { display: none; }
+  .topbar .top-tools { flex: none; }
+  .topbar .subject-picker { padding: 0; margin: 0; border: 0; }
+  .topbar .top-tools :is(.search-open,.theme-toggle,.subject-picker > summary) {
+    background: var(--paper-subtle); height: 38px; min-height: 38px;
+    font: 400 14px/1.5 var(--font-sans); padding: 0 10px; cursor: pointer;
+    border-radius: var(--radius-sm); text-decoration: none;
+  }
+  .topbar .top-tools .theme-toggle { padding: 0; color: var(--primary); }
+  .topbar .top-tools .search-open { color: var(--muted); }
+  .topbar .top-tools .search-open kbd {
+    font: 12px/1.5 var(--font-mono); padding: 1px 6px; color: var(--muted);
+    border: 1px solid var(--line); background: var(--paper); border-radius: 4px;
+  }
+  .topbar .top-tools :is(.search-open,.theme-toggle,.subject-picker > summary):hover {
+    background: var(--panel-soft); border-color: var(--tag-sky-border); color: var(--primary);
+  }
+  .topbar .top-tools :focus-visible { outline-color: var(--primary); }
+  @media (max-width:1100px) {
+    .topbar .top-inner { gap: 16px; padding-inline: 20px; }
+    .topbar .top-inner :is(.tabs,.top-nav) { gap: 10px; }
+  }
+  @media (max-width:900px) {
+    :root, :root[data-course="c"] { --header: 100px; }
+    .topbar .top-inner {
+      display: grid; grid-template-columns: minmax(0,1fr) auto;
+      grid-template-rows: 54px 46px; gap: 0 6px; padding: 0 12px;
+    }
+    .topbar .top-inner:has(.mobile-menu) { grid-template-columns: auto minmax(0,1fr) auto; }
+    .course-c .exam-top-inner .brand { grid-column: 1; }
+    .topbar .top-inner .top-tools { grid-column: -2; grid-row: 1; }
+    .topbar .top-inner :is(.tabs,.top-nav) {
+      grid-column: 1/-1; grid-row: 2; display: grid;
+      grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0;
+    }
+    .topbar .top-inner :is(.tabs,.top-nav) > a,
+    .topbar .top-inner .top-catalog > summary { font-size: clamp(12px,3.45vw,14px); }
+  }
+  @media (max-width:720px) {
+    .topbar .top-tools :is(.search-open,.theme-toggle,.subject-picker > summary) {
+      height: 44px; padding: 0 6px; font-size: 13px;
+    }
+    .topbar .top-tools .search-open kbd { display: none; }
+    .topbar .top-inner .brand { gap: 6px; }
+    .topbar .brand-icon { width: 28px; height: 28px; font-size: 19px; }
+    .topbar .brand-name { font-size: clamp(13px,3.45vw,17px); }
+  }
+  @media (max-width:480px) {
+    .topbar .top-inner { padding-inline: 8px; gap: 0 4px; }
+    .topbar .brand-icon { display: none; }
+    .topbar .brand-name { white-space: normal; text-wrap: balance; }
+  }
+}

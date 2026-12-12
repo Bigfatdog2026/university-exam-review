@@ -14,15 +14,22 @@
 }
 
 .course-c { font: 16px/1.7 var(--font-sans); }
-.course-c .topbar { border-bottom-color: #6689a6; z-index: 10; }
+.course-c .topbar { background: var(--paper); border-bottom-color: var(--line); z-index: 10; }
+.course-c .topbar .brand { color: var(--ink-strong); }
+.course-c .topbar :is(.mobile-menu, .icon-button) { color: var(--primary); background: var(--page); border-color: var(--line); }
+.course-c .top-nav > a, .course-c .top-catalog > summary { color: var(--muted); }
+.course-c .top-nav > a:is(:hover,[aria-current]), .course-c .top-catalog > summary:is(:hover,[data-current]) {
+  color: var(--primary); background: var(--panel-soft); box-shadow: none;
+}
+.course-c .topbar :focus-visible { outline-color: var(--primary); }
 .course-c .top-inner { max-width: 1380px; padding-inline: 32px; }
 .course-c .brand { gap: 10px; text-decoration: none; font-weight: 700; }
 .course-c .brand-mark {
   width: 36px;
   height: 36px;
-  border-radius: 2px;
-  background: #9fd6ea;
-  transform: skewX(-5deg);
+  border-radius: 9px;
+  background: var(--brand-color);
+  color: #fff;
   box-shadow: none;
   font: 700 1.1rem/1 var(--font-mono);
 }

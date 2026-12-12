@@ -127,3 +127,6 @@
   .search-open kbd, .search-label { display: none; }
   .search-open, .theme-toggle { width: 44px; height: 44px; padding: 0; justify-content: center; }
 }
+
+.theme-icon, .theme-icon svg { display: block; width: 19px; height: 19px; }
+.theme-icon svg { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
