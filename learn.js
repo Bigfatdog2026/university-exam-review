@@ -119,25 +119,29 @@ const narrow=matchMedia('(max-width:980px)');
 $('rail').open=!narrow.matches;
 narrow.onchange=()=>{$('rail').open=!narrow.matches;};
 let mode=read(prefix+'mode','test');
-let course=Object.hasOwn(names,params.get('course'))?params.get('course'):'';
+// Older mixed-practice bookmarks stored the actual course in subject.
+const initialCourse=[params.get('course'),params.get('subject')].find(id=>Object.hasOwn(names,id));
+let course=initialCourse || catalog.questions.find(q=>q.id===params.get('id'))?.course || 'calculus';
 let unit=units.find(u=>u.course===course&&u.id===params.get('unit'))?.id||'';
 let chapter=units.find(u=>u.course===course&&u.id===unit)?.chapter||'';
 if(!chapter&&Object.hasOwn(chapters[course]||{},params.get('chapter')))chapter=params.get('chapter');
 let list=[],current,draft;
 function updateLink(){
   const route=new URLSearchParams();
-  for(const [name,value] of Object.entries({course,chapter,unit,id:current?.id,subject:!course&&current?.course,kind:$('kind').value,level:$('level').value})){
+  for(const [name,value] of Object.entries({course,chapter,unit,id:current?.id,kind:$('kind').value,level:$('level').value})){
     if(value)route.set(name,value);
   }
   try{history.replaceState(null,'','#'+route);}catch{}
 }
+// Internal question changes use replaceState. Reopen externally pasted bookmarks in this tab.
+window.addEventListener('hashchange',()=>location.reload());
 const flags=new Set();
 const draftKey=()=>prefix+'draft:'+key(current);
 const persist=()=>save(draftKey(),draft);
 function navigation(){
-  const id=course||current?.course||'calculus';
+  const id=course;
   const links=id==='c'?['c/index.html?nav=links#home/course-guide','c/review.html?nav=links','c/exam.html?nav=links']:['topics','examples','quiz'].map(x=>'index.html#'+id+'/'+x);
-  document.querySelector('.current-subject').textContent=names[course]||'全部学科';
+  document.querySelector('.current-subject').textContent=names[course];
   for(const link of document.querySelectorAll('.course-options a')){
     if(link.dataset.subject===course)link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
@@ -148,27 +152,24 @@ function navigation(){
 }
 function sidebar(){
   const old=$('rail').scrollTop;
-  let html=`<button data-chapter="" class="${chapter?'':'selected'}">${course?'全部章节':'全部学科'}</button>`;
-  for(const id of course?[course]:Object.keys(names)){
-    if(!course){html+=`<button data-course="${id}">${names[id]} <small>→</small></button>`;continue;}
-    for(const [ch,title] of Object.entries(chapters[id])){
-      const group=units.filter(u=>u.course===id&&u.chapter===ch);
-      const done=u=>record(u,true).state.mastery==='mastered';
-      const pending=catalog.questions.filter(q=>q.course===id&&group.some(u=>q.unit===u.id)&&record(q).state.wrong).length;
-      const selected=chapter===ch;
-      html+=`<button data-chapter="${ch}" class="${selected?'selected':''}">${esc(title)}<small aria-label="已掌握单元">${group.filter(done).length} / ${group.length}${pending?'<br><span class="error-count">'+pending+' 道错题</span>':''}</small></button>`;
-      if(selected)for(const u of group)html+=`<button data-unit="${u.id}" class="unit ${unit===u.id?'selected':''}">${esc(u.title)}${done(u)?'<small>✓</small>':''}</button>`;
-    }
+  let html=`<button data-chapter="" class="${chapter?'':'selected'}">全部章节</button>`;
+  for(const [ch,title] of Object.entries(chapters[course])){
+    const group=units.filter(u=>u.course===course&&u.chapter===ch);
+    const done=u=>record(u,true).state.mastery==='mastered';
+    const pending=catalog.questions.filter(q=>q.course===course&&group.some(u=>q.unit===u.id)&&record(q).state.wrong).length;
+    const selected=chapter===ch;
+    html+=`<button data-chapter="${ch}" class="${selected?'selected':''}">${esc(title)}<small aria-label="已掌握单元">${group.filter(done).length} / ${group.length}${pending?'<br><span class="error-count">'+pending+' 道错题</span>':''}</small></button>`;
+    if(selected)for(const u of group)html+=`<button data-unit="${u.id}" class="unit ${unit===u.id?'selected':''}">${esc(u.title)}${done(u)?'<small>✓</small>':''}</button>`;
   }
   $('chapters').innerHTML=html;
   $('rail').scrollTop=old;
 }
 function setKinds(){
-  const present=new Set(catalog.questions.filter(q=>!course||q.course===course).map(q=>q.kind));
+  const present=new Set(catalog.questions.filter(q=>q.course===course).map(q=>q.kind));
   $('kind').innerHTML='<option value="">全部题型</option>'+Object.entries(kinds).filter(([k])=>present.has(k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 }
 function filter(prefer){
-  const query={q:$('q').value,entity:'question',course:course||null,chapter:chapter||null,unit:unit||null,kind:$('kind').value||null,level:$('level').value||null};
+  const query={q:$('q').value,entity:'question',course,chapter:chapter||null,unit:unit||null,kind:$('kind').value||null,level:$('level').value||null};
   list=engine(1,query).map(k=>questions.get(key(k))).filter(q=>{
     const {state,due_at}=record(q);
     return (!$('mastery').value||state.mastery===$('mastery').value)&&
@@ -299,6 +300,7 @@ function reset(prefer){
   filter(prefer);
 }
 function selectCourse(value){
+  if(!Object.hasOwn(names,value))return;
   course=value;
   setKinds();
   unit=chapter='';
@@ -346,7 +348,6 @@ $('modes').onclick=e=>{
 $('chapters').onclick=e=>{
   const b=e.target.closest('button');
   if(!b)return;
-  if(b.dataset.course){selectCourse(b.dataset.course);return;}
   if(b.dataset.unit){
     unit=b.dataset.unit;
     if(narrow.matches)$('rail').open=false;
@@ -424,7 +425,7 @@ for(const field of ['kind','level']){
   const value=params.get(field);
   if(Array.from($(field).options).some(o=>o.value===value))$(field).value=value;
 }
-filter(params.get('id')?(course||params.get('subject'))+':'+params.get('id'):read(prefix+'last:'+course,''));
+filter(params.get('id')?course+':'+params.get('id'):read(prefix+'last:'+course,''));
 })().catch(error=>{
   document.getElementById('card').textContent='练习页未能载入，请刷新页面或重新构建离线版。';
   console.error(error);

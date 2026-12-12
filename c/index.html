@@ -17,11 +17,11 @@
   <script src="assets/generated/library.js" defer></script>
   <script src="assets/generated/exam-core-wasm.js" defer></script>
   <script src="assets/scripts/exam-core.js" defer></script>
-  <script src="assets/scripts/app.js?v=study-path" defer></script>
+  <script src="assets/scripts/app.js?v=course-guide" defer></script>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../course-theme.css?v=reader">
   <link rel="stylesheet" href="../course-tools.css?v=course-header">
-  <link rel="stylesheet" href="course-c.css?v=reader">
+  <link rel="stylesheet" href="course-c.css?v=course-guide">
 <link rel="stylesheet" href="../learn-nav.css"></head>
 <body class="course-c">
   <a class="skip" href="#main">跳至正文</a>
@@ -37,10 +37,7 @@
       <nav aria-label="主导航" class="top-nav">
         <a href="../index.html?nav=links#home" data-tab="home">复习首页</a>
         
-        <details class="top-catalog" id="top-catalog">
-          <summary id="top-catalog-label">考点笔记</summary>
-          <div class="catalog-menu" id="catalog-menu"></div>
-        </details>
+        <a id="top-catalog" data-nav="notes" href="#home/course-guide">考点笔记</a>
         <a href="review.html?nav=links">例题库</a>
         <a href="exam.html?nav=links" data-nav="exam">随堂测验</a>
       <a id="learn-link" href="../learn.html#course=c">专项练习</a>
@@ -51,7 +48,7 @@
           <nav class="course-options" aria-label="科目">
             <a data-subject="calculus" href="../index.html?nav=links#calculus/topics">数学分析</a>
             <a data-subject="linalg" href="../index.html?nav=links#linalg/topics">线性代数</a>
-            <a data-subject="c" aria-current="true" href="index.html?nav=links#home">C 语言</a>
+            <a data-subject="c" aria-current="true" href="index.html?nav=links#home/course-guide">C 语言</a>
           </nav>
         </details>
         <button class="search-open" id="search-button" type="button" aria-label="搜索 C 语言讲义" aria-haspopup="dialog">
