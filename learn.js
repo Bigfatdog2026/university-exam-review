@@ -11,6 +11,8 @@ const params=new URLSearchParams(location.hash.slice(1));
 const engine=globalThis.reviewEngine;
 const {catalog,chapters,notes,c}=reviewData;
 engine(0,catalog);
+const {cLab}=globalThis;
+cLab.walkthrough(engine);
 const key = item=>item.course+':'+item.id;
 const questions=new Map(catalog.questions.map(q=>[key(q),q]));
 const units=catalog.units.map(u=>u.meta);
@@ -165,12 +167,17 @@ function sidebar(){
   $('rail').scrollTop=old;
 }
 function setKinds(){
+  $('lab-filter').hidden=$('lab-trace').hidden=course!=='c';
+  const labOption=course==='c'?'<option value="lab">编程实训</option>':'';
   const present=new Set(catalog.questions.filter(q=>q.course===course).map(q=>q.kind));
-  $('kind').innerHTML='<option value="">全部题型</option>'+Object.entries(kinds).filter(([k])=>present.has(k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('kind').innerHTML='<option value="">全部题型</option>'+labOption+Object.entries(kinds).filter(([k])=>present.has(k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 }
 function filter(prefer){
-  const query={q:$('q').value,entity:'question',course,chapter:chapter||null,unit:unit||null,kind:$('kind').value||null,level:$('level').value||null};
+  const labOnly=course==='c'&&$('kind').value==='lab';
+  $('lab-filter').setAttribute('aria-pressed',labOnly);
+  const query={q:$('q').value,entity:'question',course,chapter:chapter||null,unit:unit||null,kind:labOnly?null:$('kind').value||null,level:$('level').value||null};
   list=engine(1,query).map(k=>questions.get(key(k))).filter(q=>{
+    if(labOnly&&!c[q.id]?.code)return false;
     const {state,due_at}=record(q);
     return (!$('mastery').value||state.mastery===$('mastery').value)&&
       (!flags.has('wrong')||state.wrong)&&(!flags.has('review')||state.review)&&
@@ -199,6 +206,7 @@ function noteLink(u){
   return u.course==='c'?'c/index.html?nav=links'+notes[u.id]:'index.html#'+u.course+'/'+u.id;
 }
 function render(){
+  cLab.stop();
   sidebar();
   for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',mode===b.dataset.mode);
   const q=current,i=list.indexOf(q);
@@ -213,6 +221,7 @@ function render(){
   const e=q.explanation,m=maths.get(key(q)),extra=q.course==='c'?c[q.id]:{};
   const {state}=record(q),us=record(u,true).state;
   const test=mode==='test',done=!!draft.outcome;
+  const lab=!!extra.code;
   const isChoice=q.options.length>0;
   const locked=done||!test;
   const full=!test||draft.stage===3;
@@ -226,7 +235,7 @@ function render(){
     return `<button data-idx="${idx}" aria-pressed="${selected}" class="choice ${mark}" ${locked?'disabled':''}><b>${String.fromCharCode(65+pos)}</b><div>${m?m.options[idx].html:esc(q.options[idx])}</div>${mark?'<b>'+(mark==='correct'?'✓':'×')+'</b>':''}</button>`;
   }).join('');
   const outcome={independent:'独立答对',assisted:'借助提示答对',incorrect:'未答对，已加入错题'}[draft.outcome];
-  const assessment=done?`<div class="block ${draft.outcome==='incorrect'?'wrong':'correct'}">${isChoice?'判题结果':'自评结果'} · ${outcome}</div>`:'';
+  const assessment=done?`<div class="block ${draft.outcome==='incorrect'?'wrong':'correct'}">${draft.bySamples?'公开样例':isChoice?'判题结果':'自评结果'} · ${outcome}</div>`:'';
   const selfGrade=test&&!done&&!isChoice&&draft.checked;
   const showAnswer=test&&!done&&!draft.checked;
   const samples=(extra.samples||[]).map(([input,output])=>`<div class="block">样例输入${plain(input)}${full?'样例输出'+plain(output):''}</div>`).join('');
@@ -240,9 +249,9 @@ function render(){
     ${state.wrong?'<span class="badge wrong">未订正</span>':''}${state.mastery==='mastered'?'<span class="badge correct">已掌握</span>':''}</div>
     ${focus}<h2>${esc(q.title)}</h2>
     <div class="row meta"><button id="scope">${esc(u.title)} · 练同类题</button><a href="${esc(noteLink(u))}">回看笔记 ↗</a></div>
-    <div class="prompt">${m?m.prompt:plain(q.prompt)}${code(extra.judge)}${samples}</div>
+    <div class="prompt">${m?m.prompt:plain(q.prompt)}${extra.judge?'<details><summary>函数测试主程序</summary>'+code(extra.judge)+'</details>':''}${lab?'<details><summary>'+(extra.supplement?'补充样例':'公开样例')+' · '+extra.samples.length+' 组'+(full?'':'输入')+'</summary>'+samples+'</details>':samples}</div>
     ${options}
-    ${!isChoice&&test?`<textarea id="response" maxlength="16000" class="${m?'':'code'}" ${done||draft.checked?'readonly':''} aria-label="我的答案" placeholder="写下答案或解题过程，核对后自评" rows="${q.kind==='fill'?2:5}">${esc(draft.text)}</textarea>`:''}
+    ${lab?cLab.markup():!isChoice&&test?`<textarea id="response" maxlength="16000" class="${m?'':'code'}" ${done||draft.checked?'readonly':''} aria-label="我的答案" placeholder="写下答案或解题过程，核对后自评" rows="${q.kind==='fill'?2:5}">${esc(draft.text)}</textarea>`:''}
     ${showAnswer?'<div class="row actions">'+button('submit',isChoice?'提交答案':'核对答案','class="primary" '+((isChoice?draft.choice===null:!draft.text.trim())?'disabled':''))+'</div>':''}
     ${assessment}
     ${test&&draft.used&&!done?'<small>本轮已查看学习材料。独立重做答对后可移出错题。</small>':''}
@@ -254,6 +263,8 @@ function render(){
     ${done||draft.used||draft.checked?button('redo','重新作答'):''}</div>
     <footer class="line">${button('prev','← 上一题',i?'':'disabled')}<span>${i+1} / ${list.length}</span>${button('next','下一题 →',i+1<list.length?'class="primary"':'disabled')}</footer>
   </article>`;
+  if(lab)cLab.attach({extra,draft,test,locked:locked||draft.checked,persist,engine,
+    grade:passed=>{draft.bySamples=true;grade(passed);}});
   fitMath();
 }
 function fitMath(){
@@ -328,6 +339,10 @@ document.addEventListener('keydown',e=>{
   }
 });
 $('reset').onclick=reset;
+$('lab-filter').onclick=()=>{
+  $('kind').value=$('kind').value==='lab'?'':'lab';
+  filter(current&&key(current));
+};
 $('q').oninput=()=>filter();
 for(const id of ['kind','level','mastery'])$(id).onchange=()=>filter();
 $('flags').onclick=e=>{
@@ -359,7 +374,7 @@ $('random').onclick=()=>{
   if(rest.length)advance(rest[Math.floor(Math.random()*rest.length)]);
 };
 $('card').oninput=e=>{
-  if(e.target.id==='response'){
+  if(e.target.id==='response'&&mode==='test'&&!draft.checked&&!draft.outcome){
     draft.text=e.target.value;
     persist();
     $('submit').disabled=!draft.text.trim();

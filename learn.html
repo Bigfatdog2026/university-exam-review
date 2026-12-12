@@ -10,12 +10,14 @@
 <link rel="stylesheet" href="course-theme.css">
 <link rel="stylesheet" href="math/katex.min.css">
 <link rel="stylesheet" href="learn.css">
-<script defer src="learn-engine.js"></script>
-<script defer src="learn-data.js"></script>
+<link rel="stylesheet" href="c-lab.css">
+<script defer src="learn-engine.js?v=c-lab"></script>
+<script defer src="learn-data.js?v=c-lab"></script>
 <script defer src="custom-quiz-bank.js"></script>
 <script defer src="custom-quiz-linalg.js"></script>
 <link rel="stylesheet" href="learn-nav.css">
-<script defer src="learn.js?v=scoped"></script>
+<script defer src="c-lab.js"></script>
+<script defer src="learn.js?v=c-lab"></script>
 </head>
 <body>
 <header class="topbar">
@@ -60,7 +62,7 @@
 <p id="import-status" role="status"></p>
 </details>
 <main>
-<div class="line"><h1>专项练习</h1><div id="modes" class="switch"><button data-mode="read">阅读</button><button data-mode="test">自测</button></div></div>
+<div class="line"><div class="row"><h1>专项练习</h1><button id="lab-filter" hidden>编程实训</button></div><div id="modes" class="switch"><button data-mode="read">阅读</button><button data-mode="test">自测</button></div></div>
 <div class="filters">
 <input type="search" id="q" maxlength="128" placeholder="搜题干、考点或题号" aria-label="搜索练习">
 <select id="kind" aria-label="题型"></select>
@@ -72,6 +74,15 @@
 <div class="row"><span id="count"></span><button id="random">随机一题 ↗</button></div>
 </div>
 <div id="notice" role="status"></div>
+<details id="lab-trace" hidden>
+  <summary>逐步演示 · 循环、指针与递归</summary>
+  <div class="line"><select id="trace-choice" aria-label="演示示例"><option value="loop">循环累加</option><option value="pointer">数组与指针</option><option value="recursion">递归调用栈</option></select>
+  <small>固定示例，独立于下方编辑器</small></div>
+  <pre id="trace-src" tabindex="0"></pre>
+  <div id="trace-cells" class="row"></div>
+  <p id="trace-note" aria-live="polite"></p>
+  <div class="row"><button id="trace-prev">上一步</button><span id="trace-pos"></span><button id="trace-next">下一步</button></div>
+</details>
 <div id="card">正在建立本地索引…</div>
 </main>
 </div>
