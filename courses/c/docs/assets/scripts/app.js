@@ -13,16 +13,9 @@ const chapters = [...reviewLessons, ...detailedLessons];
 const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]));
 const groupsByChapter = new Map(lessonGroups.flatMap((group) => group.chapters.map((id) => [id, group])));
 const catalogHash = (group) => '#home/topic-' + group.id;
-const chapterUrl = (id, section) => id === 'patterns'
+const chapterUrl = (id, section) => id === 'home' ? '#home/course-guide' : id === 'patterns'
   ? 'review.html' + (section ? '#' + section : '')
   : '#' + id + (section ? '/' + section : '');
-
-select('catalog-menu').innerHTML = `
-  <a class="catalog-overview" href="#home/course-guide">查看全部知识点</a>
-  <a class="catalog-overview" href="#home/exam-knowledge">历年考点地图</a>
-  <div class="catalog-topics">${lessonGroups.map((group) => `<a href="${catalogHash(group)}">
-    <strong>${group.title}</strong><span>${group.summary}</span>
-  </a>`).join('')}</div>`;
 
 const readKey = 'c-review-notes.read.v1';
 
@@ -44,16 +37,8 @@ function setMenu(open) {
   menu.setAttribute('aria-label', open ? '关闭章节目录' : '打开章节目录');
 }
 menu.addEventListener('click', () => setMenu(!sidebar.hasAttribute('data-open')));
-menu.addEventListener('click', () => { catalog.open = false; });
-catalog.addEventListener('toggle', () => { if (catalog.open) setMenu(false); });
-catalog.addEventListener('click', (event) => {
-  const link = event.target.closest('a');
-  if (!link) return;
-  catalog.open = false;
-  if (link.hash === location.hash) drawRoute();
-});
-document.addEventListener('click', (event) => {
-  if (catalog.open && !catalog.contains(event.target)) catalog.open = false;
+catalog.addEventListener('click', () => {
+  if (catalog.hash === location.hash) drawRoute();
 });
 sidebar.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
@@ -67,7 +52,7 @@ function drawSidebar(activeId, activeGroup) {
   const opened = new Set([...sidebar.querySelectorAll('.sidebar-group[open]')].map((item) => item.dataset.group));
   const scroll = sidebar.scrollTop;
   const link = (id, label) => `<a href="${chapterUrl(id)}"${id === activeId ? ' aria-current="page"' : ''}>${label}${progress.has(id) ? '<span class="state" aria-label="已复习">✓</span>' : ''}</a>`;
-  sidebar.innerHTML = `<nav>${link('home', '复习首页')}
+  sidebar.innerHTML = `<nav>${link('home', '复习目录')}
     ${lessonGroups.map((group) => `<details class="sidebar-group" data-group="${group.id}"${group === activeGroup || opened.has(group.id) ? ' open' : ''}>
       <summary>${group.title}</summary>
       ${group.chapters.map((id) => link(id, byId.get(id).title)).join('')}
@@ -87,46 +72,20 @@ function outlineLinks(chapterId, sections) {
   return sections.map((item) => `<a href="#${chapterId}/${item.id}">${htmlEscape(item.title)}</a>`).join('');
 }
 
-const homeSections = [
-  { id: 'study-path', title: '复习路线' },
-  { id: 'course-guide', title: '知识目录' },
+const catalogSections = [
+  { id: 'course-guide', title: '复习目录' },
   ...lessonGroups.map((group) => ({ id: 'topic-' + group.id, title: group.title })),
   { id: 'exam-knowledge', title: '历年考点地图' },
   { id: 'quick-links', title: '常查知识点' },
 ];
 
-const oldCatalogSections = new Set(['chapter-list', 'detailed-library']);
+const oldCatalogSections = new Set(['', 'study-path', 'chapter-list', 'detailed-library']);
 
-function drawHome() {
-  const example = htmlEscape('#include <stdio.h>\n\nint main(void) {\n    int ch;\n    while ((ch = getchar()) != EOF)\n        putchar(ch);\n    return 0;\n}');
+function drawCatalog() {
   main.innerHTML = `
-    <section class="hero">
-      <div>
-        <h1>C 语言<span>复习手册</span></h1>
-        <p>可以从输入输出、指针或递归等章节开始，也可以直接做历年题。</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#home/course-guide">浏览知识目录</a>
-          <a class="button" href="review.html">按题型复习</a>
-          <a class="button" href="exam.html">进入考试自测</a>
-          <a class="button" href="paper-2026-midterm.html">26–27 上学期期中</a>
-        </div>
-      </div>
-      <div class="hero-example" aria-label="C 语言示例">
-        <div class="hero-example-label">echo.c</div><pre><code>${example}</code></pre>
-      </div>
-    </section>
-    <section class="home-section" id="study-path">
-      <h2>复习路线</h2>
-      <ol class="study-path">
-        <li><a href="#home/exam-knowledge">查看历年考点</a><span>按知识点查讲义，按卷次找题</span></li>
-        <li><a href="#home/course-guide">按章节读讲义</a><span>读完一章后，可标记复习进度</span></li>
-        <li><a href="review.html">按题型练习</a><span>先读例题，再练同类题</span></li>
-        <li><a href="exam.html#exam-modes">整卷自测</a><span><a href="exam.html?view=mistakes">进入错题本</a></span></li>
-      </ol>
-    </section>
     <section class="home-section" id="course-guide">
-      <h2>知识目录</h2>
-      <p class="progress-text">已复习 ${progress.size} / ${chapters.length} 章</p>
+      <h1>复习目录</h1>
+      <p class="progress-text">C 语言 · 已复习 ${progress.size} / ${chapters.length} 章</p>
       <div class="home-topics">${lessonGroups.map((group) => `
         <details class="home-topic" id="topic-${group.id}">
           <summary><span class="home-topic-title">${group.title}</span><span class="home-topic-count">${group.chapters.length} 章</span>
@@ -145,6 +104,7 @@ function drawHome() {
         ${examTopics.map(([id, title]) => `<a class="button" href="${examNoteLinks[examKnowledgeAnchors[id]]}">${title}</a>`).join('')}
       </div>
       <div class="hero-actions exam-knowledge-papers">
+        <a class="button" href="paper-2026-midterm.html">26–27 上学期期中</a>
         <a class="button" href="${examNoteLinks['exam-all-sources']}">历年卷次对照</a>
         <a class="button" href="${examNoteLinks['2026-exam-index']}">26–27 上期中逐题索引</a>
       </div>
@@ -161,7 +121,7 @@ function drawChapter(chapter) {
   const position = collection.indexOf(chapter);
   const last = collection[position - 1];
   const next = collection[position + 1];
-  const locationLabel = `<a href="#home/course-guide">知识目录</a> / <a href="${catalogHash(group)}">${group.title}</a>`;
+  const locationLabel = `<a href="#home/course-guide">复习目录</a> / <a href="${catalogHash(group)}">${group.title}</a>`;
   const practiceLink = group.review ? 'exam.html?topic=' + encodeURIComponent(group.review) : 'exam.html';
 
   main.innerHTML = `<article class="article">
@@ -216,24 +176,22 @@ function drawRoute() {
   const chapter = byId.get(id);
   const active = chapter?.id ?? 'home';
   const section = active === 'home' && oldCatalogSections.has(requestedSection) ? 'course-guide' : requestedSection;
-  const activeGroup = chapter ? groupsByChapter.get(active) : lessonGroups.find((group) => 'topic-' + group.id === section);
-  const routeGroup = active === 'exam' ? active : '';
-  select('top-catalog-label').toggleAttribute('data-current', !routeGroup && Boolean(chapter || activeGroup || section === 'course-guide'));
-  for (const link of select('catalog-menu').querySelectorAll('a')) {
-    if (activeGroup && link.hash === catalogHash(activeGroup)) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  if (active === 'home' && section === 'course-guide' && location.hash !== '#home/course-guide') {
+    try { history.replaceState(history.state, '', '#home/course-guide'); } catch {}
   }
+  const activeGroup = chapter ? groupsByChapter.get(active) : lessonGroups.find((group) => 'topic-' + group.id === section);
+  const routeGroup = active === 'exam' ? 'exam' : 'notes';
   document.querySelectorAll('.top-nav a').forEach((link) => {
-    if (link.dataset.nav === routeGroup) link.setAttribute('aria-current', 'true');
+    if (link.dataset.nav === routeGroup) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   const brand = document.documentElement.dataset.course === 'c' ? 'MinnerLee 的课程复习簿' : 'C 语言复习手册';
-  document.title = chapter ? chapter.title + ' · ' + brand : 'C 语言 · ' + brand;
-  const sections = chapter?.sections ?? homeSections;
+  document.title = chapter ? chapter.title + ' · ' + brand : '复习目录 · C 语言 · ' + brand;
+  const sections = chapter?.sections ?? catalogSections;
   if (active !== visibleChapter || active === 'home') drawSidebar(active, activeGroup);
   if (active !== visibleChapter) {
     if (chapter) drawChapter(chapter);
-    else drawHome();
+    else drawCatalog();
     outline.innerHTML = `<div class="outline-label">本页内容</div><nav>${outlineLinks(active, sections)}</nav>`;
     visibleChapter = active;
   }
@@ -243,10 +201,9 @@ function drawRoute() {
     else link.removeAttribute('aria-current');
   });
   setMenu(false);
-  catalog.open = false;
   const destination = section ? select(section) : null;
   if (destination?.matches('.home-topic')) destination.open = true;
-  if (destination && main.contains(destination)) destination.scrollIntoView();
+  if (destination && section !== 'course-guide' && main.contains(destination)) destination.scrollIntoView();
   else window.scrollTo(0, 0);
 }
 
@@ -319,7 +276,7 @@ function plainText(html) {
   return template.content.textContent.trim().replace(/\s+/g, ' ');
 }
 const searchIndex = lessonGroups.map((group) => ({
-  url: catalogHash(group), title: group.title, subtitle: '知识目录', text: group.summary, chapterId: 'home'
+  url: catalogHash(group), title: group.title, subtitle: '复习目录', text: group.summary, chapterId: 'home'
 })).concat(chapters.flatMap((chapter) => [
   { url: chapterUrl(chapter.id), title: chapter.title, subtitle: chapter.summary, text: chapter.summary },
   ...chapter.sections.flatMap((item) => [{
@@ -384,10 +341,7 @@ input.addEventListener('keydown', (event) => {
   }
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !dialog.open && catalog.open) {
-    catalog.open = false;
-    select('top-catalog-label').focus();
-  } else if (event.key === 'Escape' && !dialog.open && sidebar.hasAttribute('data-open')) {
+  if (event.key === 'Escape' && !dialog.open && sidebar.hasAttribute('data-open')) {
     setMenu(false);
     menu.focus();
   }

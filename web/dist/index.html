@@ -7,22 +7,14 @@
   <meta name="description" content="按科目查数学笔记，分步读例题并做自测。">
   <link rel="icon" href="data:,">
   <title>MinnerLee的数学复习簿</title>
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('calculus-review-theme');
-        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.dataset.theme = 'dark';
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <script src="course-header.js"></script>
   <link rel="stylesheet" href="math/katex.min.css">
-  <link rel="stylesheet" href="course-theme.css?v=study-path">
-  <link rel="stylesheet" href="course-tools.css?v=course-search">
-  <link rel="stylesheet" href="style.css?v=study-interiors">
+  <link rel="stylesheet" href="course-theme.css?v=reader">
+  <link rel="stylesheet" href="course-tools.css?v=course-header">
+  <link rel="stylesheet" href="style.css?v=reader">
   <link rel="stylesheet" href="examples-ui.css?v=study-interiors">
   <link rel="stylesheet" href="quiz-ui.css?v=study-interiors">
+  <link rel="stylesheet" href="reader.css?v=1">
   <!-- subject-data:start -->
   <script defer src="quiz-bank.js?v=daa32d61b641"></script>
   <script defer src="papers-index.js"></script>
@@ -48,8 +40,9 @@
   <script defer src="quiz.js?v=course-copy"></script>
   <script defer src="study-review.js?v=course-copy"></script>
   <script defer src="exam-composer.js?v=course-copy"></script>
-  <script defer src="exam-practice.js?v=course-copy"></script>
-  <script defer src="app.js?v=course-copy"></script>
+  <script defer src="exam-practice.js?v=reader"></script>
+  <script defer src="reader.js?v=1"></script>
+  <script defer src="app.js?v=course-header"></script>
 </head>
 <body>
   <a class="skip" href="#main" id="skip-main">跳到正文</a>
@@ -109,6 +102,9 @@
     </div>
   </div>
   <input id="paper-file" type="file" accept=".pdf,application/pdf" hidden>
+  <button id="back-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 13l6-6 6 6M12 7v13"/></svg>
+  </button>
   <dialog id="archive-image-dialog" aria-labelledby="archive-image-title">
     <div class="dialog-title">
       <h2 id="archive-image-title">原题截图</h2>

@@ -1,0 +1,107 @@
+import {readFileSync,writeFileSync,copyFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import path from 'node:path';
+import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
+import './bridge.js';
+import {attachLab,buildLab} from './c-lab/bundle.mjs';
+
+const dir=fileURLToPath(new URL('.',import.meta.url));
+const root=path.resolve(dir,'../..');
+const read=file=>readFileSync(path.resolve(root,file),'utf8');
+const load=name=>read('web/learning/'+name);
+const methods=new Map(['methods.tsv','linalg.tsv'].flatMap(file=>load(file).trim().split(/\r?\n/).map(row=>{
+  const [id,...parts]=row.split('\t');
+  if(parts.length!==4) throw Error('Invalid guidance '+id);
+  return [id,parts];
+})));
+
+function math(course,file,site){
+  const bank=JSON.parse(read('web/'+file+'.json'));
+  const context=vm.createContext({});
+  const files=course==='calculus'?['notes-calculus']:['notes-linalg-1','notes-linalg-2','notes-linalg-3','notes-linalg-4','notes-linalg-5','notes-linalg'];
+  for(const name of files)vm.runInContext(read('web/dist/'+name+'.js'),context);
+  const notes=context['studyNotes_'+course];
+  const unitOf=q=>q.conceptId||q.topic;
+  let chapter;
+  for(const n of notes){
+    if(n.level===2)chapter=n;
+    const q=bank.find(entry=>unitOf(entry)===n.id);
+    if(!q)continue;
+    const [tag,rule,model,warning]=methods.get(n.id)??[];
+    if(!warning)throw Error('Missing guidance '+n.id);
+    const name=chapter.title.replace(/^第\s*\d+\s*章\s*/,'');
+    const meta={schema:1,course,chapter:chapter.id,id:n.id,title:tag,prerequisites:[],tags:[...new Set([name,tag])]};
+    site.chapters[course][chapter.id]=chapter.title;
+    site.catalog.units.push({meta,rule,model,example:q.prompt,reasoning:q.solution,warning});
+  }
+  for(const q of bank){
+    const unit=unitOf(q);
+    const [tag,hint,step,pitfall]=methods.get(unit);
+    const kind=q.kind==='written'?'calculation':q.kind;
+    site.catalog.questions.push({schema:1,course,id:q.id,unit,related:[],title:q.title,kind,level:'L'+q.level,
+      tags:[tag],source:'自编题',prompt:q.prompt,options:(q.options||[]).map(o=>o.text),
+      explanation:{hint,step,answer:q.answer,solution:q.solution,pitfall}});
+  }
+}
+
+function cLanguage(site){
+  // Only repository-owned generated scripts. Reuse the exact bank and pattern mappings of the C site.
+  const ctx=vm.createContext({});
+  for(const file of ['data/content','data/exam-practice','data/exam-content','assets/generated/exam-bank','data/review-topics','assets/scripts/review']){
+    vm.runInContext(read('courses/c/docs/'+file+'.js'),ctx,{filename:file});
+  }
+  const {bank,topics,patterns,byId}=vm.runInContext('({bank:buildExamBank(), topics:examTopics, patterns:reviewPatterns, byId:reviewQuestionIdsByPattern})',ctx);
+  for(const [chapter,name,anchor] of topics){
+    site.chapters.c[chapter]=name;
+    for(const p of patterns.filter(p=>p.topic===chapter)){
+      const meta={schema:1,course:'c',chapter,id:p.id,title:p.title,prerequisites:[],tags:[...new Set([name,p.title])]};
+      site.catalog.units.push({meta,rule:p.cue,model:p.method,example:p.prompt,reasoning:p.steps.join('\n')+'\n'+p.answer,warning:p.pitfall});
+      site.notes[p.id]=p.href||anchor;
+    }
+  }
+  for(const q of bank){
+    const related=patterns.filter(p=>byId.get(p.id).includes(q.id));
+    const p=related.find(p=>p.topic===q.topic)||related[0];
+    // Unmapped recalled finals include missing question slots. Keep these in the original papers.
+    if(!p && q.paper?.collectionLabel && /^(byr25cs|byr25ee)-/.test(q.id))continue;
+    if(!p||q.missing)throw Error('Check C question '+q.id);
+    const x=q.exercise, paper=q.paperQuestion;
+    const kind=({blank:'fill','code-blank':'code_blank'})[q.type]||q.type;
+    const options=['choice','judge'].includes(kind)?q.choices:[];
+    const solution=x?.steps.join('\n')||q.reason;
+    const answer=options.length?options[q.correct]:kind==='fill'?q.choices.join(' / '):solution;
+    const extra=[paper?.tasks?.join('\n'),paper?.signature,paper?.input,paper?.output,paper?.limits].filter(Boolean);
+    site.catalog.questions.push({schema:1,course:'c',id:q.id,unit:p.id,related:related.filter(t=>t!==p).map(t=>t.id),
+      title:q.title||p.title,kind,level:({basic:'L1',intermediate:'L2',advanced:'L3'})[q.difficulty],
+      tags:[p.title],source:[q.paper?.title||'课程练习',q.location].filter(Boolean).join(' · '),
+      prompt:[q.prompt,...extra].join('\n'),options,
+      explanation:{hint:p.cue,step:x?.hint||p.method,answer,solution,pitfall:p.pitfall}});
+    site.c[q.id]={samples:paper?.samples||x?.cases,diagram:q.diagram,code:x?.code||q.referenceCode,judge:paper?.judge};
+  }
+}
+
+export function buildLearning(bundle){
+  const project=path.join(root,'crates/review-engine');
+  const target=path.join(project,'target');
+  execFileSync('cargo',['build','--locked','--release','--lib','--target','wasm32-unknown-unknown','--target-dir',target],{cwd:project,stdio:'inherit'});
+  const binary=readFileSync(path.join(target,'wasm32-unknown-unknown/release/review_engine.wasm'));
+  const site={chapters:{calculus:{},linalg:{},c:{}},catalog:{units:[],questions:[]},c:{},notes:{}};
+  math('calculus','custom-quiz-data',site);
+  math('linalg','linalg-custom-quiz-data',site);
+  cLanguage(site);
+  attachLab(site);
+  buildLab(bundle);
+  const engine=globalThis.createReviewEngine(binary);
+  engine(0,site.catalog);
+  for(const course of Object.keys(site.chapters)){
+    const hits=engine(1,{course,entity:'question'});
+    const units=engine(1,{course,entity:'unit'});
+    if(!units.length||hits.length!==site.catalog.questions.filter(q=>q.course===course).length)throw Error(course+' index mismatch');
+    console.log(course,units.length,'units',hits.length,'questions');
+  }
+  writeFileSync(path.join(bundle,'learn-data.js'),'globalThis.reviewData='+JSON.stringify(site)+';\n');
+  writeFileSync(path.join(bundle,'learn-engine.js'),load('bridge.js')+'\nglobalThis.reviewEngine=createReviewEngine(Uint8Array.from(atob("'+binary.toString('base64')+'"),c=>c.charCodeAt(0)));\n');
+  for(const file of ['learn.html','learn.js','learn.css','learn-nav.css'])copyFileSync(path.join(dir,file),path.join(bundle,file));
+  return site;
+}

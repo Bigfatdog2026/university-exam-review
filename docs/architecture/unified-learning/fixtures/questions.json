@@ -1,0 +1,76 @@
+[
+  {
+    "schema": 1,
+    "course": "calculus",
+    "id": "demo-limit",
+    "unit": "riemann-integral",
+    "related": [],
+    "title": "由等分点求和式极限",
+    "kind": "calculation",
+    "level": "L1",
+    "tags": [
+      "黎曼和"
+    ],
+    "source": "架构示例",
+    "prompt": "求 $\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac{n}{n^2+k^2}$。",
+    "options": [],
+    "explanation": {
+      "hint": "把分母中最高次的 n 提出来。",
+      "step": "$\\frac{n}{n^2+k^2}=\\frac1n\\cdot\\frac{1}{1+(k/n)^2}$。",
+      "answer": "$\\pi/4$",
+      "solution": "宽度 $1/n$，右端点 $k/n$。高度函数在 $[0,1]$ 上连续，故极限为 $\\int_0^1\\frac{dx}{1+x^2}=[\\arctan x]_0^1=\\pi/4$。",
+      "pitfall": "分子是 $n$，提取宽度后分子为 $1$，不能再补 $x$。"
+    }
+  },
+  {
+    "schema": 1,
+    "course": "linalg",
+    "id": "demo-rank",
+    "unit": "part-29",
+    "related": [],
+    "title": "判断秩下降的条件",
+    "kind": "choice",
+    "level": "L2",
+    "tags": [
+      "参数讨论"
+    ],
+    "source": "架构示例",
+    "prompt": "设 $t$ 为实数。$\\begin{pmatrix}1&1\\\\1&t\\end{pmatrix}$ 何时秩为 1？",
+    "options": [
+      "$t=0$",
+      "$t=1$",
+      "$t=-1$",
+      "$t\\ne1$"
+    ],
+    "explanation": {
+      "hint": "尝试消去第一列下方的 1。",
+      "step": "$R_2\\leftarrow R_2-R_1$，第二行变成 $(0,t-1)$。",
+      "answer": "$t=1$",
+      "solution": "第一行非零。要使秩为 1，第二行必须为零，即 $t-1=0$。其他取值下两行都有主元，秩为 2。",
+      "pitfall": "未经讨论直接除以 t−1，会漏掉秩下降的情形。"
+    }
+  },
+  {
+    "schema": 1,
+    "course": "c",
+    "id": "demo-offset",
+    "unit": "array-offset",
+    "related": [],
+    "title": "从当前指针位置读数组",
+    "kind": "trace",
+    "level": "L1",
+    "tags": [
+      "读程序"
+    ],
+    "source": "架构示例",
+    "prompt": "以下语句在已引入 <stdio.h> 的 main 函数内，输出什么？\n\n```c\nint a[] = {2, 5, 8};\nint *p = a + 1;\nprintf(\"%d\", p[1]);\n```",
+    "options": [],
+    "explanation": {
+      "hint": "先圈出 p 当前指向的元素。",
+      "step": "`p[1]` 等于 `*(p+1)`。",
+      "answer": "8",
+      "solution": "代入 `p=a+1`，得到 `*(a+2)`，即 `a[2]`。按十进制输出 8，无换行。",
+      "pitfall": "从 p 开始计数。若改成读取 `p[2]` 会解引用尾后指针。"
+    }
+  }
+]

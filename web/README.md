@@ -2,6 +2,10 @@
 
 运行 [三科离线构建](../README.md#构建三科离线版)后，双击 `web/site/index.html`。数学笔记、KaTeX、题库、原卷题面与答案，以及 C 语言讲义和 Rust/WASM 自测随网页提供。`web/dist/index.html` 可单独打开数学站。
 
+[数学笔记与练习界面](reading-design.md) 介绍浅色和深色配色、公式排版、提示块、筛选标签及目录交互。
+
+[专项练习与 Rust 内容引擎](learning/README.md) 覆盖三科练习、WebAssembly 构建、离线验证和可选的本地只读 API。
+
 ## 目录
 
 ```text

@@ -4,6 +4,8 @@ import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, r
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { buildLearning } from './learning/build.mjs';
+
 const web = realpathSync(fileURLToPath(new URL('.', import.meta.url)));
 const root = path.dirname(web);
 const math = path.join(web, 'dist');
@@ -32,11 +34,14 @@ try {
   cpSync(math, bundle, { recursive: true });
   writeFileSync(path.join(bundle, '.nojekyll'), '');
 
+  buildLearning(bundle);
   const indexFile = path.join(bundle, 'index.html');
   const home = readFileSync(indexFile, 'utf8')
+    .replace('data-tab="quiz">随堂测验</a>', 'data-tab="quiz">随堂测验</a><a id="learn-link" href="learn.html#course=calculus">专项练习</a>')
+    .replace('</head>', '<link rel="stylesheet" href="learn-nav.css"></head>')
     .replaceAll('MinnerLee的数学复习簿', 'MinnerLee 的课程复习簿')
     .replaceAll('University Math Review', 'University Course Review')
-    .replace('href="c/index.html?nav=links#home" hidden', 'href="c/index.html?nav=links#home"')
+    .replace('href="c/index.html?nav=links#home" hidden', 'href="c/index.html?nav=links#home/course-guide"')
     .replace('按科目查数学笔记，分步读例题并做自测。', '复习数学分析、线性代数和 C 语言，阅读讲义并做自测。');
   writeFileSync(indexFile, replaceOnce(home, '<head>', '<head>\n  <meta name="c-review-path" content="c/">', indexFile));
 
@@ -51,35 +56,60 @@ try {
     const script = path.join(section, 'assets', 'scripts', file);
     writeFileSync(script, refreshCLinks(readFileSync(script, 'utf8')));
   }
-  const toolbar = '<div class="top-actions">';
-  const picker = home.match(/<details class="subject-picker">[\s\S]*?<\/details>/)?.[0];
-  if (!picker) throw new Error('Missing shared course menu');
-  const coursePicker = picker
-    .replace('<span class="current-subject">数学分析</span>', '<span class="current-subject">C 语言</span>')
+  // Take the header from the math entry once. Only destinations and search scope vary.
+  const header = home.match(/<header class="topbar">[\s\S]*?<\/header>/)?.[0];
+  if (!header) throw new Error('Missing course header');
+  const practice = header
+    .replaceAll('href="#home"', 'href="index.html#home"')
+    .replace(/data-subject="(\w+)" href="[^"]+"/g, 'data-subject="$1" href="learn.html#course=$1"')
+    .replace('id="learn-link" href="learn.html#course=calculus"', 'id="learn-link" aria-current="page" href="#card"')
+    .replace('aria-label="搜索笔记与例题" aria-haspopup="dialog"', 'aria-label="搜索专项练习" aria-controls="q"');
+  const learnFile = path.join(bundle, 'learn.html');
+  writeFileSync(learnFile, replaceOnce(readFileSync(learnFile, 'utf8'), '<!-- course-header -->', practice, learnFile));
+
+  const cHeader = header
     .replaceAll('href="#', 'href="../index.html?nav=links#')
-    .replace('data-subject="c" href="c/', 'data-subject="c" aria-current="true" href="');
-  const brand = '<a class="brand" href="../index.html#home"><span class="brand-mark" aria-hidden="true">C</span><span>MinnerLee 的课程复习簿</span></a>';
-  const sharedStyles = '<link rel="icon" href="data:,">\n  <link rel="stylesheet" href="../course-theme.css?v=study-path">\n  <link rel="stylesheet" href="../course-tools.css?v=course-search">\n  <link rel="stylesheet" href="course-c.css?v=study-interiors">';
-  const searchLabel = '<span class="search-icon" aria-hidden="true"></span><span class="search-label">搜索</span>';
-  const searchButton = `<button class="search-open" id="search-button" type="button" aria-label="搜索 C 语言讲义" aria-haspopup="dialog">${searchLabel}<kbd>/</kbd></button>`;
-  const searchLink = `<a class="search-open" href="index.html?nav=links&amp;search=1#home" aria-label="搜索 C 语言讲义">${searchLabel}</a>`;
+    .replace('data-subject="c" href="c/', 'data-subject="c" aria-current="true" href="')
+    .replace('class="current-subject">数学分析', 'class="current-subject">C 语言')
+    .replace('href="learn.html#course=calculus"', 'href="../learn.html#course=c"')
+    .replace('class="tabs"', 'class="top-nav"')
+    .replace(/<a [^>]*data-tab="topics"[\s\S]*?data-tab="quiz">随堂测验<\/a>/, '<!-- c-tabs -->')
+    .replace('搜索笔记与例题', '搜索 C 语言讲义')
+    .replace('class="search-open"', 'class="search-open" id="search-button"');
+  const sharedStyles = '<link rel="icon" href="data:,">\n  <link rel="stylesheet" href="../course-theme.css?v=reader">\n  <link rel="stylesheet" href="../course-tools.css?v=course-header">\n  <link rel="stylesheet" href="course-c.css?v=course-guide">';
   for (const file of readdirSync(cDocs).filter(name => name.endsWith('.html'))) {
-    const page = readFileSync(path.join(cDocs, file), 'utf8');
-    let html = refreshCLinks(replaceOnce(page, '<html lang="zh-CN">', '<html lang="zh-CN" data-course="c">', file))
+    const page = refreshCLinks(readFileSync(path.join(cDocs, file), 'utf8'));
+    const original = page.match(/<header class="topbar[^"]*">[\s\S]*?<\/header>/)?.[0];
+    const tabs = original?.match(/<nav class="top-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    if (!tabs) throw new Error('Missing C navigation in ' + file);
+    let bar = cHeader.replace('<!-- c-tabs -->', tabs
+      .replace('知识目录','考点笔记').replace('题型复习','例题库').replace('考试自测','随堂测验'));
+    if (file === 'paper-2026-midterm.html') {
+      bar = bar.replace('class="topbar"', 'class="topbar paper-screen"')
+        .replace('<a href="review.html', '<a href="index.html?nav=links#home/course-guide">考点笔记</a><a href="review.html')
+        .replace('<a href="exam.html', '<a aria-current="page" href="exam.html');
+    }
+    if (file === 'index.html') {
+      const menu = original.match(/<button [^>]*id="menu-button"[^>]*>[\s\S]*?<\/button>/)[0];
+      bar = bar.replace('<div class="top-inner">', '<div class="top-inner">' + menu);
+    } else {
+      bar = bar.replace('class="top-inner"', 'class="top-inner exam-top-inner"')
+        .replace(/<button class="search-open"[^>]*>([\s\S]*?)<\/button>/,
+          '<a class="search-open" href="index.html?nav=links&amp;search=1#home/course-guide" aria-label="搜索 C 语言讲义">$1</a>');
+    }
+    let html = replaceOnce(page, '<html lang="zh-CN">', '<html lang="zh-CN" data-course="c">', file)
       .replace('<body>', '<body class="course-c">')
-      .replace('</head>', `  ${sharedStyles}\n</head>`)
-      .replace(/<a class="brand"[^>]*>[\s\S]*?<\/a>/, brand)
+      .replace('<head>', '<head><script src="../course-header.js"></script>')
+      .replace('</head>', `  ${sharedStyles}\n<link rel="stylesheet" href="../learn-nav.css"></head>`)
+      .replace(original, bar)
+      .replace('src="assets/scripts/preferences.js"', 'src="assets/scripts/preferences.js?v=course-header"')
       .replace(/<title>(.*?)C 语言复习手册<\/title>/, '<title>$1C 语言 · MinnerLee 的课程复习簿</title>')
-      .replace('<option value="all">全站</option>', '<option value="all">全部 C 语言章节</option>')
-      .replace(/<button class="search-trigger" id="search-button"[^>]*>[\s\S]*?<\/button>/, searchButton)
-      .replace('class="icon-button" id="theme-button"', 'class="theme-toggle" id="theme-button"')
-      .replace(/\s*<a class="github-link"[^>]*>GitHub<\/a>/, '');
+      .replace('<option value="all">全站</option>', '<option value="all">全部 C 语言章节</option>');
     for (const script of linkScripts) {
-      const version = script === 'app.js' ? 'study-path' : 'course-links';
+      const version = script === 'app.js' ? 'course-guide' : 'course-links';
       html = html.replace(`src="assets/scripts/${script}"`, `src="assets/scripts/${script}?v=${version}"`);
     }
-    const search = file === 'index.html' ? '' : `\n        ${searchLink}`;
-    writeFileSync(path.join(section, file), replaceOnce(html, toolbar, `<div class="top-tools">\n        ${coursePicker}${search}`, file));
+    writeFileSync(path.join(section, file), html);
   }
 
   const previous = lstatSync(output, { throwIfNoEntry: false });

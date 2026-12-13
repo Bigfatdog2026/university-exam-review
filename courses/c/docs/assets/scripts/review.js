@@ -137,6 +137,7 @@ function mountPatternReview(root, bank) {
         ${questionList(pattern, entries)}
         <div class="pattern-footer">
           <label class="review-mastered"><input type="checkbox" data-mastered="${pattern.id}"> 已掌握</label>
+          ${document.documentElement.dataset.course === 'c' ? `<a href="../learn.html#course=c&amp;unit=${pattern.id}">专项练习</a>` : ''}
           <a href="index.html${pattern.href || generalNotes}">回看考点笔记</a>
         </div>
       </div>
