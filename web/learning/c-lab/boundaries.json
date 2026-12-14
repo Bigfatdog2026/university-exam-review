@@ -1,0 +1,70 @@
+{
+  "mid26-6-1": [
+    [
+      "1 12 34",
+      "23"
+    ],
+    [
+      "1 10 10",
+      "1"
+    ],
+    [
+      "4 99999999 10000000",
+      "99991000"
+    ]
+  ],
+  "mid26-6-2": [
+    [
+      "1 2 1 2",
+      "1/1"
+    ],
+    [
+      "2 3 3 4",
+      "17/12"
+    ],
+    [
+      "1 10000000000 1 10000000000",
+      "1/5000000000"
+    ]
+  ],
+  "exercise-factor-digits": [
+    [
+      "2",
+      "2"
+    ],
+    [
+      "10000",
+      "28"
+    ]
+  ],
+  "exercise-extract-average": [
+    [
+      "1\n-1",
+      "EMPTY"
+    ],
+    [
+      "5\n10000 -10000 0 7 6",
+      "10000 7 6"
+    ]
+  ],
+  "exercise-compact-string": [
+    [
+      "a",
+      "a"
+    ],
+    [
+      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "z"
+    ]
+  ],
+  "exercise-closest-ceiling": [
+    [
+      "1 0 0\n1",
+      "-1"
+    ],
+    [
+      "1 5 135\n100",
+      "135"
+    ]
+  ]
+}

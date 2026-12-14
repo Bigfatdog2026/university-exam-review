@@ -4,6 +4,7 @@ import {drivers} from './drivers.mjs';
 
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const added=JSON.parse(read('examples.json'));
+const boundaries=JSON.parse(read('boundaries.json'));
 export function attachLab(site){
   const entries=Object.entries(site.c).filter(([,q])=>q.code);
   for(const [id,q] of entries){
@@ -12,10 +13,11 @@ export function attachLab(site){
       q.samples=[added[id]];
       q.supplement=true;
     }
+    if(boundaries[id])q.samples.push(...boundaries[id]);
     if(drivers[id])q.judge=drivers[id];
     if(!q.samples?.length||!q.samples.every(pair=>pair.length===2&&pair.every(x=>typeof x==='string')))throw Error('Missing C sample: '+id);
   }
-  for(const id of [...Object.keys(added),...Object.keys(drivers)])if(!site.c[id]?.code)throw Error('Unknown C program: '+id);
+  for(const id of [...Object.keys(added),...Object.keys(drivers),...Object.keys(boundaries)])if(!site.c[id]?.code)throw Error('Unknown C program: '+id);
   console.log('C lab:',entries.length,'programs,',entries.reduce((n,[,q])=>n+q.samples.length,0),'sample tests');
 }
 

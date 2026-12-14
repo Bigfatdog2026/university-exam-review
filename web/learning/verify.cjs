@@ -4,7 +4,7 @@ const url=process.env.SITE_URL || pathToFileURL(path.resolve(__dirname,'../site'
 (async()=>{
 const br=await chromium.launch({executablePath:process.env.CHROME_BIN});
 try{
-const p=await br.newPage({offline:true,viewport:{width:1360,height:960}});
+const p=await br.newPage({offline:url.startsWith('file:'),viewport:{width:1360,height:960}});
 
 p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,100))});
 p.setDefaultTimeout(8000);
@@ -21,7 +21,7 @@ await has('消掉指数的线性项');
 assert.equal(await p.locator('.solution').count(),0);
 await click('[data-idx="1"]');
 await p.reload();
-assert.equal(await p.locator('[data-idx="1"]').getAttribute('aria-pressed'),'true');
+assert(await p.isChecked('[data-idx="1"]'));
 await click('#submit');await has('未答对');
 await click('#save');await click('#redo');
 await click('[data-stage="1"] summary');await has('找出真正趋于零的量');
@@ -54,7 +54,7 @@ await click('.study-practice [href*="learn.html"]');await has('矩阵的秩');aw
 console.log('all UI flows passed',errors);assert.deepEqual(errors,[]);
 
 // Use a fresh browser context to avoid the last question and theme of the interactive run.
-const sweep=await br.newPage({offline:true,viewport:{width:320,height:800}});
+const sweep=await br.newPage({offline:url.startsWith('file:'),viewport:{width:320,height:800}});
 sweep.on('pageerror',e=>errors.push(e.message));
 await sweep.goto(url+'learn.html');
 await sweep.click('[data-mode="read"]');
@@ -65,6 +65,11 @@ const report=await sweep.evaluate(async()=>{
   const n=reviewData.catalog.questions.length;
   for(const course of ['calculus','linalg','c']){
     document.querySelector('.course-options [data-subject="'+course+'"]').click();
+    const deadline=Date.now()+15000;
+    while(document.querySelector('.course-options [aria-current="true"]')?.dataset.subject!==course){
+      if(Date.now()>deadline)throw Error('Switch timeout: '+course);
+      await new Promise(r=>setTimeout(r,10));
+    }
     const count=reviewData.catalog.questions.filter(q=>q.course===course).length;
     for(let i=0;i<count;i++){
       const id=document.querySelector('.meta span:nth-child(3)').textContent;

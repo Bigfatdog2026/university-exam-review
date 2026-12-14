@@ -92,6 +92,8 @@ def main():
     expected_quotas = Counter((section, level) for section in topics for level in (1, 2, 3)
                               if level != 3 or section in LEVEL3)
     rows, seen, quota, errors = [], set(), Counter(), []
+    from question_ids import identities
+    resolve = identities("linalg")
     for line_number, line in enumerate((WEB / "linalg-questions.txt").read_text(encoding="utf-8-sig").splitlines(), 1):
         if not line or line.startswith("#"):
             continue
@@ -120,7 +122,7 @@ def main():
                 options = [{"text": "$" + latex(value) + "$", "reason": reason} for value, reason in values]
             elif wrong:
                 raise ValueError("unexpected distractors")
-            rows.append(dict(id=f"LA-{len(rows) + 1:03d}", section=section, topic=topics[section], conceptId=topics[section],
+            rows.append(dict(id=resolve(prompt), section=section, topic=topics[section], conceptId=topics[section],
                              level=level, kind=kind, title=title, prompt=prompt, answer="$" + latex(target) + "$",
                              solution="\n\n".join(f"{i}. {step}" for i, step in enumerate(steps.split(" / "), 1)),
                              options=options))

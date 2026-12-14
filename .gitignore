@@ -3,3 +3,6 @@
 /courses/c/scripts/node_modules/
 /web/.site-*/
 /web/site/
+/review-offline.zip
+/review-sha256.json
+__pycache__/

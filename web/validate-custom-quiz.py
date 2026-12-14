@@ -81,7 +81,8 @@ def main():
     for match in re.finditer(r"\| ([a-z][\w-]+) \| (\d+) \| (\d+) \| (\d+) \|", plan):
         topic, *counts = match.groups()
         quotas[topic] = tuple(map(int, counts))
-    topics = {}
+    from question_ids import identities
+    resolve = identities("calculus")
     counts = Counter((row["topic"], row["level"]) for row in original)
     seen = set()
     issues = []
@@ -97,8 +98,7 @@ def main():
             if key in seen:
                 raise ValueError("Duplicate prompt")
             seen.add(key)
-            row["id"] = f"custom-{topic}-{topics.setdefault(topic, 0) + 1:02}"
-            topics[topic] += 1
+            row["id"] = resolve(row["prompt"])
             kind = row["kind"] or ("choice" if row["wrong"] else (
                 "proof" if "证明" in row["prompt"] and row["prompt"].startswith(("证明", "构造", "设", "令", "若", "过", "对"))
                 else "written" if title in {

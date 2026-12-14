@@ -10,6 +10,7 @@ const dir=fileURLToPath(new URL('.',import.meta.url));
 const root=path.resolve(dir,'../..');
 const read=file=>readFileSync(path.resolve(root,file),'utf8');
 const load=name=>read('web/learning/'+name);
+const overrides=JSON.parse(load('question-hints.json'));
 const methods=new Map(['methods.tsv','linalg.tsv'].flatMap(file=>load(file).trim().split(/\r?\n/).map(row=>{
   const [id,...parts]=row.split('\t');
   if(parts.length!==4) throw Error('Invalid guidance '+id);
@@ -22,6 +23,9 @@ function math(course,file,site){
   const files=course==='calculus'?['notes-calculus']:['notes-linalg-1','notes-linalg-2','notes-linalg-3','notes-linalg-4','notes-linalg-5','notes-linalg'];
   for(const name of files)vm.runInContext(read('web/dist/'+name+'.js'),context);
   const notes=context['studyNotes_'+course];
+  site.summary[course]={
+    examples:notes.filter(e=>!e.legacy&&(/^example-\d/.test(e.id)||e.example||e.difficulty)).map(e=>e.id)
+  };
   const unitOf=q=>q.conceptId||q.topic;
   let chapter;
   for(const n of notes){
@@ -37,7 +41,8 @@ function math(course,file,site){
   }
   for(const q of bank){
     const unit=unitOf(q);
-    const [tag,hint,step,pitfall]=methods.get(unit);
+    const [tag,...fallback]=methods.get(unit);
+    const [hint,step,pitfall]=overrides[q.id]??fallback;
     const kind=q.kind==='written'?'calculation':q.kind;
     site.catalog.questions.push({schema:1,course,id:q.id,unit,related:[],title:q.title,kind,level:'L'+q.level,
       tags:[tag],source:'自编题',prompt:q.prompt,options:(q.options||[]).map(o=>o.text),
@@ -86,9 +91,12 @@ export function buildLearning(bundle){
   const target=path.join(project,'target');
   execFileSync('cargo',['build','--locked','--release','--lib','--target','wasm32-unknown-unknown','--target-dir',target],{cwd:project,stdio:'inherit'});
   const binary=readFileSync(path.join(target,'wasm32-unknown-unknown/release/review_engine.wasm'));
-  const site={chapters:{calculus:{},linalg:{},c:{}},catalog:{units:[],questions:[]},c:{},notes:{}};
+  const site={summary:{},chapters:{calculus:{},linalg:{},c:{}},catalog:{units:[],questions:[]},c:{},notes:{}};
   math('calculus','custom-quiz-data',site);
   math('linalg','linalg-custom-quiz-data',site);
+  for(const [id,parts] of Object.entries(overrides)){
+    if(!site.catalog.questions.some(q=>q.id===id)||parts.length!==3||parts.some(s=>!s.trim()))throw Error('Bad hint '+id);
+  }
   cLanguage(site);
   attachLab(site);
   buildLab(bundle);
@@ -100,7 +108,25 @@ export function buildLearning(bundle){
     if(!units.length||hits.length!==site.catalog.questions.filter(q=>q.course===course).length)throw Error(course+' index mismatch');
     console.log(course,units.length,'units',hits.length,'questions');
   }
-  writeFileSync(path.join(bundle,'learn-data.js'),'globalThis.reviewData='+JSON.stringify(site)+';\n');
+  // The full catalog stays available to the optional local CLI. The browser only
+  // needs the key list for cross-course backups and a pack for its active subject.
+  const directory={
+    units:site.catalog.units.map(({meta})=>({meta})),
+    questions:site.catalog.questions.map(({id,course,unit,kind})=>({id,course,unit,kind}))
+  };
+  writeFileSync(path.join(bundle,'learn-index.js'),'globalThis.reviewData='+JSON.stringify({
+    catalog:directory,chapters:site.chapters,notes:site.notes,packs:{},c:{}
+  })+';\n');
+  for(const course of Object.keys(site.chapters)){
+    const pack={units:site.catalog.units.filter(u=>u.meta.course===course),
+      questions:site.catalog.questions.filter(q=>q.course===course)};
+    engine(0,pack);
+    const extra=course==='c'?'reviewData.c='+JSON.stringify(site.c)+';\n':'';
+    writeFileSync(path.join(bundle,'learn-'+course+'.js'),
+      'reviewData.packs.'+course+'='+JSON.stringify(pack)+';\n'+extra);
+  }
+  const {summary,...practice}=site;
+  writeFileSync(path.join(bundle,'learn-data.js'),'globalThis.reviewData='+JSON.stringify(practice)+';\n');
   writeFileSync(path.join(bundle,'learn-engine.js'),load('bridge.js')+'\nglobalThis.reviewEngine=createReviewEngine(Uint8Array.from(atob("'+binary.toString('base64')+'"),c=>c.charCodeAt(0)));\n');
   for(const file of ['learn.html','learn.js','learn.css','learn-nav.css'])copyFileSync(path.join(dir,file),path.join(bundle,file));
   return site;

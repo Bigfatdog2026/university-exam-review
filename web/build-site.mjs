@@ -2,6 +2,7 @@ import { execFileSync, execSync } from 'node:child_process';
 import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync,
   renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 import { buildLearning } from './learning/build.mjs';
@@ -34,7 +35,7 @@ try {
   cpSync(math, bundle, { recursive: true });
   writeFileSync(path.join(bundle, '.nojekyll'), '');
 
-  buildLearning(bundle);
+  const site=buildLearning(bundle);
   const indexFile = path.join(bundle, 'index.html');
   const home = readFileSync(indexFile, 'utf8')
     .replace('data-tab="quiz">随堂测验</a>', 'data-tab="quiz">随堂测验</a><a id="learn-link" href="learn.html#course=calculus">专项练习</a>')
@@ -54,7 +55,10 @@ try {
   const linkScripts = ['app.js', 'exam.js', 'exam-session.js', 'paper-2026.js', 'review.js'];
   for (const file of linkScripts) {
     const script = path.join(section, 'assets', 'scripts', file);
-    writeFileSync(script, refreshCLinks(readFileSync(script, 'utf8')));
+    let source=refreshCLinks(readFileSync(script,'utf8'));
+    if(file==='exam-session.js')source=replaceOnce(source,'data-list="mistakes">错题本</button>',
+      'data-list="mistakes">机考错题本</button><a class="button" href="../learn.html#course=c&wrong=1">专项错题</a>',file);
+    writeFileSync(script,source);
   }
   // Take the header from the math entry once. Only destinations and search scope vary.
   const header = home.match(/<header class="topbar">[\s\S]*?<\/header>/)?.[0];
@@ -112,6 +116,38 @@ try {
     writeFileSync(path.join(section, file), html);
   }
 
+  // Ordinary scripts work under file:// too. Resolve cache keys from the final bytes.
+  const hashed=file=>file+'?v='+createHash('sha256').update(readFileSync(path.join(bundle,file))).digest('hex').slice(0,12);
+  const index=readFileSync(indexFile,'utf8');
+  const scripts=[...index.matchAll(/<script defer src="([^"?]+\.js)[^"]*"><\/script>/g)].map(m=>m[1]);
+  const packs=scripts.slice(0,scripts.indexOf('subject-storage.js')).filter(n=>n!=='subjects.js');
+  const groups={};
+  for(const id of ['calculus','linalg']){
+    const selected=packs.filter(n=>n.includes('linalg')===(id==='linalg'));
+    groups[id]=[...selected,'subject-'+id+'.js'].map(hashed);
+  }
+  const counts=Object.fromEntries(['calculus','linalg','c'].map(id=>[id,site.catalog.questions.filter(q=>q.course===id).length]));
+  site.summary.c={ids:site.catalog.questions.filter(q=>q.course==='c').map(q=>q.id)};
+  const catalogFile=path.join(bundle,'course-index.js');
+  writeFileSync(catalogFile,readFileSync(catalogFile,'utf8')+
+    'globalThis.coursePacks='+JSON.stringify(groups)+';\nglobalThis.practiceTotals='+JSON.stringify(counts)+';globalThis.courseOverview='+JSON.stringify(site.summary)+';\n');
+  writeFileSync(indexFile,index.replace(/<!-- subject-data:start -->[\s\S]*?<script defer src="paper-answer-pages.js[^"]*"><\/script>/,
+    '<script defer src="course-index.js"></script>'));
+  const versioned=(file,refs)=>{
+    const dest=path.join(bundle,file);
+    let text=readFileSync(dest,'utf8');
+    for(const ref of refs)text=text.replaceAll("'"+ref+"'","'"+hashed(ref)+"'");
+    writeFileSync(dest,text);
+  };
+  versioned('learn.js',['custom-quiz-bank.js','custom-quiz-linalg.js','learn-calculus.js','learn-linalg.js','learn-c.js']);
+  versioned('c-lab.js',['c-toolchain.js']);
+  for(const folder of ['','c']){
+    for(const page of readdirSync(path.join(bundle,folder)).filter(n=>n.endsWith('.html'))){
+      const dest=path.join(bundle,folder,page);
+      writeFileSync(dest,readFileSync(dest,'utf8').replace(/(src|href)="([^":?]+\.(?:js|css))(?:\?[^"]*)?"/g,
+        (_,attr,file)=>attr+'="'+file+'?'+hashed(path.join(folder,file)).split('?')[1]+'"'));
+    }
+  }
   const previous = lstatSync(output, { throwIfNoEntry: false });
   if (previous && (!previous.isDirectory() || previous.isSymbolicLink())) {
     throw new Error('The output web/site must be a regular directory.');

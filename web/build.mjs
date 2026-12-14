@@ -207,7 +207,14 @@ for (const subject of subjects) {
   if (subject.custom && (bank.length !== subject.custom.count || new Set(bank.map(q=>q.id)).size !== bank.length)) {
     throw new Error(subject.id + ' invalid custom bank length or IDs');
   }
-  if (subject.custom?.legacyRust && bank.some((q, index) => q.id !== `LA-${String(index+1).padStart(3, '0')}` ||
+  if (subject.custom) {
+    const ids = JSON.parse(read('web/'+subject.id+'-ids.json'));
+    const active = Object.values(ids).filter(v=>v!=='retired');
+    if(active.length!==bank.length || new Set(active).size!==active.length ||
+       bank.some(q=>ids[q.id]!==createHash('sha256').update(q.prompt).digest('hex')))
+      throw Error('Question identity changed: '+subject.id);
+  }
+  if (subject.custom?.legacyRust && bank.some(q => !/^LA-\d{3,}$/.test(q.id) ||
     q.topic !== q.conceptId || !q.section || q.options.length !== (q.kind === 'choice' ? 4 : 0))) {
     throw new Error('Invalid linear algebra question schema');
   }
@@ -307,9 +314,17 @@ for (const subject of subjects) {
 if (issues.size) throw new Error('KaTeX: ' + [...issues].join('\n'));
 const customFacets = runRustJson('web/quiz-facets.rs', [...subjectIds], facetRows.join('\n'));
 for (const subject of registry) subject.customFacets = customFacets[subject.id];
-const registration = '[' + registry.map(subject=>'{' + Object.entries(subject).map(([key,value])=>
+const renderSubject = subject=>'{' + Object.entries(subject).map(([key,value])=>
   JSON.stringify(key)+':'+(value?.global ? '(globalThis['+JSON.stringify(value.global)+'] ?? [])' : JSON.stringify(value))
-).join(',')+'}').join(',')+']';
+).join(',')+'}';
+const registration = '[' + registry.map(renderSubject).join(',')+']';
+const overview=registry.map(subject=>{
+  const {id,name,summary}=subject;
+  outputs.set('subject-'+id+'.js','globalThis.loadedSubject['+JSON.stringify(id)+']='+renderSubject(subject)+';\n');
+  return {id,name,summary,pending:true};
+});
+outputs.set('course-index.js','globalThis.defaultStudySubject='+JSON.stringify(config.defaultSubject)+';\n'+
+  'globalThis.loadedSubject={};globalThis.studySubjects='+JSON.stringify(overview)+';\n');
 outputs.set('subjects.js','globalThis.defaultStudySubject = '+JSON.stringify(config.defaultSubject)+';\n'+
   'globalThis.studySubjects = '+registration+';\n'+
   'globalThis.studyNotes = globalThis.studySubjects.find(subject => subject.id === globalThis.defaultStudySubject).notes;\n');

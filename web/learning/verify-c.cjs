@@ -42,7 +42,7 @@ const base=process.env.SITE_URL || pathToFileURL(path.resolve(__dirname,'../site
     assert.equal(await p.inputValue('#response'),sum);
     await click('[data-mode=read]');
     const ref=await p.inputValue('#response');
-    await run(ref,'样例通过 2 / 2',true);
+    await run(ref,'样例通过 5 / 5',true);
     assert.equal(await p.locator('#lab-record').count(),0);
     await p.fill('#response','int main(void){return 3;}');
     await click('[data-mode=test]');
@@ -58,13 +58,17 @@ const base=process.env.SITE_URL || pathToFileURL(path.resolve(__dirname,'../site
     await click('#lab-run');
     await p.evaluate(()=>document.getElementById('lab-stop').click());
     await see('#lab-output','已停止');
+    await run('int integerConcatenation(int a,int b,int n){return a%100*100+b/100;}','第 1 行不同',true);
     await run('int integerConcatenation(int a,int b,int n){return 0;}','第 1 行不同',true);
-    assert.equal(await p.locator('#lab-output details[open]').count(),2);
+    assert.equal(await p.locator('#lab-output details[open]').count(),5);
     await click('#lab-record');
     await see('#card','未订正');
     await click('#redo');
-    await run('int integerConcatenation(int a,int b,int n){int k=1;while(n-->0) k*=10;return (a%k)*k+b/k;}','样例通过 2 / 2',true);
+    await run('int integerConcatenation(int a,int b,int n){int k=1;while(n-->0) k*=10;return (a%k)*k+b/k;}','样例通过 5 / 5',true);
     await click('#lab-record');
+    await see('#card','公开样例通过 5 / 5');
+    await see('#card','未订正');
+    await click('#right');
     await see('#card','独立答对');
     assert(!(await p.innerText('#card')).includes('未订正'));
     await click('#theme-toggle');
@@ -76,41 +80,53 @@ const base=process.env.SITE_URL || pathToFileURL(path.resolve(__dirname,'../site
     await click('#lab-filter');
     await see('#count','68 题');
     console.log('C editor, traces, diagnostics, limits, grading and draft checks passed');
-    const report=await p.evaluate(async()=>{
-      const url=URL.createObjectURL(new Blob([cWorkerSource],{type:'text/javascript'}));
-      let programs=0,samples=0;
-      try {
-        for(const [id,q] of Object.entries(reviewData.c)){
-          if(!q.code)continue;
-          const source=/\bmain\s*\(/.test(q.code)?q.code:q.judge+'\n'+q.code;
-          const worker=new Worker(url);
-          try {
-            const results=await new Promise((resolve,reject)=>{
-              const deadline=setTimeout(()=>reject(Error(id+' timeout')),10000);
-              worker.onerror=e=>{clearTimeout(deadline);reject(Error(id+' '+e.message));};
-              worker.onmessage=({data})=>{
-                if(data.phase)return;
-                clearTimeout(deadline);
-                if(data.error)reject(Error(id+' '+data.error));
-                else resolve(data.results);
-              };
-              worker.postMessage({source,inputs:q.samples.map(([input])=>input)});
-            });
-            if(results.length!==q.samples.length)throw Error(id+' sample count');
-            for(const [i,{stdout,status}] of results.entries()){
-              const verdict=reviewEngine(4,{expected:q.samples[i][1],stdout,status});
-              if(!verdict.passed)throw Error(id+' #'+i+' diff at '+verdict.first_line);
-              samples++;
-            }
-            programs++;
-          } finally { worker.terminate(); }
-        }
-        return {programs,samples};
-      }finally{URL.revokeObjectURL(url);}
+    // Capture the actual Clipboard API payload. Paste it into the editor, then
+    // exercise the same compiler, driver, result rendering and Rust checker as a user.
+    await click('[data-mode=read]');
+    await p.selectOption('#kind','lab');
+    await p.evaluate(()=>{
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+        writeText:async text=>{window.copied=text;}
+      }});
     });
-    assert.deepEqual(report,{programs:68,samples:87});
+    await click('.answer [data-copy]');
+    const report=await p.evaluate(async()=>{
+      const get=id=>document.getElementById(id);
+      const seen=new Set();
+      let samples=0;
+      while(true){
+        const id=document.querySelector('.meta span:nth-child(3)').textContent;
+        if(seen.has(id))throw Error('Duplicate '+id);
+        seen.add(id);
+        const q=reviewData.c[id];
+        window.copied=null;
+        document.querySelector('.answer [data-copy]').click();
+        if(window.copied!==q.code.replace(/\r\n/g,'\n'))throw Error(id+' clipboard mismatch');
+        const box=get('response');
+        box.value=window.copied;
+        box.dispatchEvent(new Event('input',{bubbles:true}));
+        get('lab-check').click();
+        const start=Date.now();
+        while(!get('lab-stop').hidden && Date.now()-start<12000)await new Promise(r=>setTimeout(r,15));
+        const expected=q.samples.length;
+        if(get('lab-output').querySelectorAll('summary.ok').length!==expected)
+          throw Error(id+' '+get('lab-output').innerText.slice(0,160));
+        samples+=expected;
+        if(get('next').disabled)break;
+        get('next').click();
+      }
+      Object.defineProperty(navigator,'clipboard',{value:undefined});
+      const copy=document.querySelector('.answer [data-copy]');
+      copy.click();
+      await Promise.resolve();
+      const field=copy.nextElementSibling;
+      if(field.hidden||field.selectionEnd!==field.value.length||!field.value.includes('\n'))throw Error('Copy fallback');
+      return {programs:seen.size,samples};
+    });
+    assert.deepEqual(report,{programs:68,samples:101});
     assert.deepEqual(errors,[]);
     console.log(base,report);
+    console.log('Clipboard round trips passed:',report.programs);
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
 

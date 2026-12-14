@@ -12,9 +12,7 @@
 <link rel="stylesheet" href="learn.css">
 <link rel="stylesheet" href="c-lab.css">
 <script defer src="learn-engine.js?v=c-lab"></script>
-<script defer src="learn-data.js?v=c-lab"></script>
-<script defer src="custom-quiz-bank.js"></script>
-<script defer src="custom-quiz-linalg.js"></script>
+<script defer src="learn-index.js?v=c-lab"></script>
 <link rel="stylesheet" href="learn-nav.css">
 <script defer src="c-lab.js"></script>
 <script defer src="learn.js?v=c-lab"></script>
@@ -22,7 +20,7 @@
 <body>
 <!-- course-header -->
 <div class="wrap layout">
-<details id="rail" open><summary>章节与进度</summary><div id="chapters"></div><button id="export-study">导出练习进度</button>
+<details id="rail" open><summary>章节与进度</summary><div id="chapters"></div><p class="scope-note">仅备份三科专项进度，不含草稿、随堂和整卷记录。导入跳过已有记录。</p><button id="export-study">导出练习进度</button>
 <button id="import-study">导入练习进度</button>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
 <p id="import-status" role="status"></p>
@@ -39,7 +37,8 @@
 <div class="row" id="flags"><button data-flag="wrong">错题</button><button data-flag="review">待复习</button><button data-flag="due">已到期</button><button id="reset">重置</button></div>
 <div class="row"><span id="count"></span><button id="random">随机一题 ↗</button></div>
 </div>
-<div id="notice" role="status"></div>
+<div class="line scope-note"><button id="resume-scope">继续上次范围</button><span id="scope-note"></span></div>
+<div id="queue-note" role="status"></div><div id="notice" role="status"></div>
 <details id="lab-trace" hidden>
   <summary>逐步演示 · 循环、指针与递归</summary>
   <div class="line"><select id="trace-choice" aria-label="演示示例"><option value="loop">循环累加</option><option value="pointer">数组与指针</option><option value="recursion">递归调用栈</option></select>

@@ -1,4 +1,10 @@
 function makeSubjectContext(subject) {
+  if(subject.pending){
+    const ids=globalThis.courseOverview[subject.id].examples;
+    return {subject,examples:ids.map(id=>({id})),byId:new Map(),groups:[],indexes:[],
+      otherTopics:{points:[]},sectionByRoute:new Map(),examPapers:null,papers:{count:0},
+      state:{done:[],recent:[],...subjectStorage.read(subject.id,'progress')}};
+  }
   const notes = subject.notes;
   const chapterSummaries = subject.chapterSummaries;
   const byId = new Map(notes.map(entry => [entry.id, entry]));
@@ -214,46 +220,80 @@ function studyConnections(chapter, section, noteId) {
 }
 
 function home() {
+  function practice(id){
+    const link='learn.html#course='+id;
+    if(!globalThis.practiceTotals)return {};
+    let recent,draft;
+    let wrong=0;
+    const old=new Set();
+    const failed=new Set();
+    try{
+      if(id==='c'){
+        const prior=JSON.parse(localStorage.getItem('c-review-notes.exam.mistakes.v1')||'[]');
+        for(const q of prior){old.add(q);if(courseOverview.c.ids.includes(q))failed.add(q);}
+      }
+      for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i);
+        const prefix='minner:learning:v1:question:'+id+':';
+        if(k.startsWith(prefix)){
+          const q=k.slice(prefix.length);
+          if(JSON.parse(localStorage.getItem(k))?.state?.wrong)failed.add(q);else failed.delete(q);
+        }else if(k.startsWith(subjectStorage.key(id,'quiz-result:'))){
+          for(const miss of JSON.parse(localStorage.getItem(k))?.missed||[])old.add(miss.topic+':'+miss.title);
+        }
+      }
+      wrong=failed.size;
+      recent=JSON.parse(localStorage.getItem('minner:learning:v1:continue:'+id));
+      if(recent)draft=JSON.parse(localStorage.getItem('minner:learning:v1:draft:'+id+':'+recent.id));
+    }catch{}
+    const unfinished=draft&&!draft.outcome&&(draft.choice!=null||draft.text?.trim()||draft.checked);
+    return {link,amount:practiceTotals[id],resume:unfinished&&recent,wrong,previous:old.size};
+  }
   const cards = [...contexts.values()].map(({subject, examples, state, byId}) => {
     const link = id => hrefFor(id, subject.id);
     const completed = examples.filter(item => state.done.includes(item.id)).length;
-    const recent = state.recent.map(id => byId.get(id)).find(Boolean);
+    const recent = state.recent.map(id => byId.get(id)).find(Boolean) ??
+      (state.recent[0] && {id:state.recent[0],title:'返回上次阅读位置'});
+    const study=practice(subject.id);
     return {
       id: subject.id, name: subject.name, summary: subject.summary, notes: link('topics'),
       recent: recent && { title: topicLabel(recent.title), href: link(recent.id) },
-      total: examples.length, completed,
-      links: [['查看例题', link('examples')], ['开始练习', link('quiz')], ['查看错题', link('quiz-history')]],
+      total: examples.length, completed,...study,
+      links: [['读笔记',link('topics')],['例题库',link('examples')],['随堂测验',link('quiz')],['整卷自测',link('quiz-exam')],
+        ...(study.link?[['专项错题',study.link+'&wrong=1']]:[]),['小测错题',link('quiz-history')]],
     };
   });
   if (cReviewPath) cards.push({
     id: 'c', name: 'C 语言', summary: '从数组和指针学到递归与搜索，配有历年试题和模拟机考。',
     notes: cReviewPath + 'index.html?nav=links#home/course-guide',
+    ...practice('c'),
     links: [
-      ['查看例题', cReviewPath + 'review.html?nav=links'],
-      ['开始练习', cReviewPath + 'exam.html?nav=links'],
-      ['查看错题', cReviewPath + 'exam.html?view=mistakes&nav=links'],
+      ['读笔记', cReviewPath+'index.html?nav=links#home/course-guide'],
+      ['编程实训','learn.html#course=c&kind=lab'],
+      ['例题库', cReviewPath + 'review.html?nav=links'],
+      ['整卷机考', cReviewPath + 'exam.html?nav=links'],
+      ['专项错题','learn.html#course=c&wrong=1'],
+      ['机考错题', cReviewPath + 'exam.html?view=mistakes&nav=links'],
     ],
   });
   return `<div class="course-home">
     <header class="course-home-heading"><h1>课程复习</h1><p>选一门课开始复习，也可以接着上次的位置往下学。</p></header>
     <section class="subject-grid${cReviewPath ? ' has-c-course' : ''}" aria-label="选择科目">
-      ${cards.map(({id, name, summary, notes, recent, total, completed, links}) => `<article class="subject-card" data-course-card="${safe(id)}">
+      ${cards.map(({id, name, summary, notes, recent, total, completed, links, amount, link, resume, wrong, previous}) => `<article class="subject-card" data-course-card="${safe(id)}">
         <div class="course-cover">
           <canvas data-cover="${safe(id)}" aria-hidden="true"></canvas>
         </div>
         <div class="subject-card-body">
           <h2><a href="${safe(notes)}">${safe(name)}</a></h2>
           <p class="subject-description">${safe(summary)}</p>
-          ${total ? `<div class="subject-progress">${completed ? `<span>已完成 <strong>${completed}</strong> / ${total} 道</span>
-            <progress aria-label="${safe(name)}例题完成进度" value="${completed}" max="${total}"></progress>` :
-            `<span>${total} 道例题与练习</span>`}</div>` : ''}
+          <div class="subject-progress"><span>${amount?'专项 '+amount+' 题':''}${total?(amount?' · ':'')+'例题库 '+total+' 题'+(completed?'，已完成 '+completed+' 题':''):' · 机考题库 298 道可答'}</span>
+            ${completed?`<progress aria-label="例题完成进度" value="${completed}" max="${total}"></progress>`:''}</div>
           <div class="subject-card-actions">
-            <a class="course-start${recent ? ' resume-study' : ''}" href="${safe(recent?.href ?? notes)}">
-              <span><strong>${recent ? '继续复习' : '阅读笔记'}</strong>${recent ? `<small>${safe(recent.title)}</small>` : ''}</span>
-              <span class="course-arrow" aria-hidden="true">→</span>
-            </a>
+            ${resume?`<a class="course-start resume-study" href="${link}&amp;resume=1"><span><strong>继续作答 · 第 ${Number(resume.position)} 题</strong><small>${safe(resume.title)}</small></span>→</a>`:''}
+            ${link?`<a class="course-start" href="${link}"><strong>按考点练</strong><span class="course-arrow" aria-hidden="true">→</span></a>`:''}
+            ${recent?`<a class="resume-note" href="${safe(recent.href)}">续读 · ${safe(recent.title)}</a>`:''}
             <nav class="learning-path" aria-label="${safe(name)}练习入口">
-              ${links.map(([label, href]) => `<a href="${safe(href)}">${label}</a>`).join('')}
+              ${links.map(([label, href]) => `<a href="${safe(href)}">${label}${label.endsWith('错题')&&link?` <small>${label==='专项错题'?wrong:previous}</small>`:''}</a>`).join('')}
             </nav>
           </div>
         </div>
@@ -632,7 +672,8 @@ function quizView(id, filters) {
 
   if (id === 'quiz-history') {
     const history = reviewQuiz.history;
-    if (!history.length) return heading('历次成绩') + `<section class="article">${onlineNote}<p>交卷后，可以在这里查看得分、错题和对应考点。</p>${button('quiz-small', '返回随堂小测', 'primary')}</section>`;
+    const otherBook=cReviewPath?`<p>这里只统计随堂小测。<a href="learn.html#course=${active.subject.id}&amp;wrong=1">查看专项错题</a></p>`:'';
+    if (!history.length) return heading('小测成绩与错题')+otherBook + `<section class="article">${onlineNote}<p>交卷后，可以在这里查看得分、错题和对应考点。</p>${button('quiz-small', '返回随堂小测', 'primary')}</section>`;
     const concepts = new Map();
     for (const record of history) {
       for (const item of record.missed) {
@@ -652,7 +693,7 @@ function quizView(id, filters) {
     }
     const stats = Object.entries(totals).filter(([, [, total]]) => total).map(([key, [correct, total]]) =>
       `<li>${key === 'archive' ? '历年真题' : key === 'practice' ? '考点练习' : '自编题 ' + key} · 答对 ${correct} / ${total} 题 · 正确率 ${Math.round(correct / total * 100)}%</li>`);
-    return heading('历次成绩', `共完成 ${history.length} 轮，最高 ${history.reduce((best, record) => Math.max(best, score(record)), 0)} 分。`) + onlineNote + `
+    return heading('历次成绩', `共完成 ${history.length} 轮，最高 ${history.reduce((best, record) => Math.max(best, score(record)), 0)} 分。`) + otherBook + onlineNote + `
       <section class="row-list" aria-label="测验成绩">${history.map(record => row({
         id: 'quiz-result/' + record.id, title: date(record.time),
       }, `${score(record)} 分 · 答对 ${record.correct}/${record.total}`)).join('')}</section>
@@ -787,6 +828,12 @@ const reader = createReader(main, layout);
 function route(resetScroll = true) {
   scrollRegions.disconnect();
   const { subject, route: hash, filters } = readRoute();
+  if(hash!=='home'&&contexts.get(subject).subject.pending){
+    main.textContent='正在载入'+contexts.get(subject).subject.name+'…';
+    loadCourse(subject).then(()=>{if(readRoute().subject===subject)route(resetScroll);})
+      .catch(()=>{main.textContent='课程载入失败，请刷新页面或检查离线包是否完整。';});
+    return;
+  }
   activate(subject);
   const id = hash === 'worked-examples' ? 'examples' : hash === 'quiz-major' ? 'quiz-small' : hash || 'home';
   const topicRoute = id.match(/^([\w-]+)\/(point-\d+)$/);
@@ -931,9 +978,15 @@ searchMore.addEventListener('click', () => {
   previous?.nextElementSibling?.focus();
 });
 function updateSearch() {
+  const ids=searchScope.value==='all'?[...contexts.keys()]:[readRoute().subject];
+  if(ids.some(id=>contexts.get(id).subject.pending)){
+    searchResults.textContent='正在载入搜索索引…';
+    Promise.all(ids.map(loadCourse)).then(updateSearch).catch(()=>{searchResults.textContent='载入失败，请重试。';});
+    return;
+  }
   const query = search.value.trim();
   const keyword = normalize(query);
-  const scope = searchScope.value === 'all' ? [...contexts.values()] : [active];
+  const scope = searchScope.value === 'all' ? [...contexts.values()] : [contexts.get(readRoute().subject)];
   const bySubject = scope.map(context => {
     const entries = query ? context.notes.filter(item => !item.legacy && item.id !== 'study-navigation' &&
       normalize(item.id + ' ' + item.title + ' ' + item.text).includes(keyword)) : context.groups.slice(0, 3);
@@ -1122,15 +1175,37 @@ main.addEventListener('click', event => {
 window.addEventListener('hashchange', () => {
   if (dialog.open) dialog.close();
   route();
-  const destination = active.scopedExamples && readRoute().route === 'examples' ? main.querySelector('#example-results') : main;
+  const destination = active?.scopedExamples && readRoute().route === 'examples' ? main.querySelector('#example-results') : main;
   destination.focus({ preventScroll: true });
 });
 window.addEventListener('resize', drawCourseCovers);
 
-for (const context of contexts.values()) {
+const loadingCourses=new Map();
+function loadCourse(id){
+  if(!contexts.get(id).subject.pending)return Promise.resolve();
+  if(!loadingCourses.has(id)){
+    const files=globalThis.coursePacks[id];
+    const load=src=>new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.async=false;script.src=src;
+      script.onload=resolve;script.onerror=reject;
+      document.head.append(script);
+    });
+    const request=Promise.all(files.map(load)).then(()=>{
+      const context=makeSubjectContext(globalThis.loadedSubject[id]);
+      contexts.set(id,context);
+      bindCourse(context);
+    }).finally(()=>loadingCourses.delete(id));
+    loadingCourses.set(id,request);
+  }
+  return loadingCourses.get(id);
+}
+function bindCourse(context){
+  if(context.subject.pending)return;
   const isActive = () => active === context;
   context.flow.bind(main, isActive);
   context.exams.bind(main, isActive);
   context.papers.bind(main, isActive);
 }
+contexts.forEach(bindCourse);
 route();

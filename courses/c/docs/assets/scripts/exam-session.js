@@ -207,7 +207,7 @@ function mountQuiz() {
 
   function refreshStatus() {
     const {ids, active, unsure, responses, finished} = view.snapshot;
-    select('quiz-score').textContent = `已答 ${view.total.answered} / ${ids.length} · 错题本 ${mistakes.size}`;
+    select('quiz-score').textContent = `已答 ${view.total.answered} / ${ids.length} · 机考错题本 ${mistakes.size}`;
     select('exam-position').textContent = `第 ${active + 1} / ${ids.length} 题`;
     select('exam-prev').disabled = active === 0;
     select('exam-next').disabled = active + 1 === ids.length;
@@ -237,10 +237,19 @@ function mountQuiz() {
     const ratio = ({points, graded_points}) => graded_points ? Math.round(100 * points / graded_points) + '%' : '待自评';
     const wrong = view.snapshot.ids.flatMap((id, index) => view.results[id] === false ?
       [`<button type="button" class="button" data-index="${index}">第 ${index + 1} 题</button>`] : []);
-    area.innerHTML = `<h3>交卷报告</h3><p>已评 ${view.total.graded} / ${view.total.total} 题 · 正确 ${view.total.correct} 题 · 得分 ${view.total.points} / ${view.total.graded_points}</p>
+    const manual = view.snapshot.ids.filter(id => !objective(byId.get(id)));
+    const pending = manual.filter(id => !(id in view.results));
+    const first = view.snapshot.ids.indexOf(pending[0]);
+    const {graded, total, correct, points, graded_points} = view.total;
+    const score = !graded ? '尚未自评' :
+      (pending.length === manual.length ? '自动判分' : '已评题得分') + ` ${points} / ${graded_points}`;
+    area.innerHTML = `<h3>交卷报告</h3>
+      <p role="status"><strong>${score}</strong> · ${pending.length} 题待自评</p>
+      <p>已评 ${graded} / ${total} 题 · 正确 ${correct} 题。仅统计已评题的参考权重，缺题不计入，分母不代表原卷满分。</p>
+      ${first<0?'':`<button type="button" class="button" data-action="pending">从首道待自评题开始（第 ${first+1} 题）</button>`}
       <table><caption>分题型得分率（按已评题计）</caption><thead><tr><th scope="col">题型</th><th scope="col">已评 / 总题数</th><th scope="col">得分率</th></tr></thead>
       <tbody>${Object.entries(view.by_type).map(([type, count]) => `<tr><th scope="row">${examQuestionTypes[type]}</th><td>${count.graded} / ${count.total}</td><td>${ratio(count)}</td></tr>`).join('')}</tbody></table>
-      <p>${wrong.length ? '本轮错题 ' + wrong.length + ' 道' : '本轮已评题暂无错题'}</p>
+      <p>${wrong.length ? '本轮错题 ' + wrong.length + ' 道' : graded ? '本轮已评题暂无错题' : '先对照参考解法，再逐题自评。'}</p>
       <div class="exam-actions">${wrong.join('')} <button type="button" class="button" data-list="mistakes">进入错题本</button></div>`;
   }
 
@@ -409,7 +418,16 @@ function mountQuiz() {
         act({type: 'check'});
         activeForm.querySelector('.exam-explanation summary')?.focus();
         break;
-      case 'self-correct': act({type: 'self_grade', correct: true}); break;
+      case 'pending': {
+        const index = view.snapshot.ids.findIndex(key => !objective(byId.get(key)) && !(key in view.results));
+        if (index < 0) return;
+        jump(index);
+        activeForm.querySelector('[data-action="self-correct"]')?.focus();
+        break;
+      }
+      case 'self-correct':
+        if (!view.snapshot.responses[id]?.trim() && !confirm('网页作答为空。你已在纸上作答并核对正确吗？')) return;
+        act({type: 'self_grade', correct: true}); break;
       case 'self-wrong': act({type: 'self_grade', correct: false}); break;
     }
   });
