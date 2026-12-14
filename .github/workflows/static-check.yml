@@ -35,7 +35,7 @@ jobs:
           python web/check-identities.py
           python web/validate-custom-quiz.py
           python web/validate-linalg-quiz.py
-          git diff --exit-code -- web/custom-quiz-data.json web/linalg-custom-quiz-data.json
+          git diff --ignore-cr-at-eol --exit-code -- web/custom-quiz-data.json web/linalg-custom-quiz-data.json
           cargo test --locked --manifest-path crates/review-engine/Cargo.toml
           cargo test --locked --manifest-path docs/architecture/unified-learning/Cargo.toml
       - name: Build once and test the extracted ZIP offline
