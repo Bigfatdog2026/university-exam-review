@@ -101,3 +101,14 @@ footer{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
  footer button{flex:1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.scope-note,#queue-note{font-size:13px;color:var(--muted);margin:10px 0}
+#resume-scope{font-size:13px;padding:4px 8px;min-height:32px}
+#card fieldset{border:0;padding:0;margin:0;min-width:0}
+#card legend{font-size:14px;color:var(--muted)}
+.choice{border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.choice input{width:18px;height:18px;min-height:0;flex:none;margin:0;accent-color:var(--primary)}
+.choice:has(input:checked):not(.wrong,.correct){border-color:var(--primary);background:var(--panel-soft)}
+.choice:focus-within{outline:2px solid var(--primary)}
+.choice strong{font-size:13px;margin-left:auto;min-width:3em}
+#verdict,#notice{scroll-margin-top:128px}

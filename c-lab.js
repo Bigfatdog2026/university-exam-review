@@ -9,7 +9,7 @@ globalThis.cLab = (() => {
   function loadCompiler(){
     if(!loading)loading=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='c-toolchain.js';
+      script.src='c-toolchain.js?v=2cc919d4fa77';
       script.onload=()=>resolve(globalThis.cWorkerSource);
       script.onerror=()=>{
         loading=null;
@@ -155,8 +155,8 @@ globalThis.cLab = (() => {
         const msg=r.status?'退出码 '+r.status:v.passed?'通过':'第 '+v.first_line+' 行不同';
         return `<details ${v.passed?'':'open'}><summary class="${v.passed?'ok':'fail'}">样例 ${i+1} · ${msg}</summary>
           输入${plain(extra.samples[i][0])}期望输出${plain(extra.samples[i][1])}实际输出${plain(r.stdout)}${r.stderr?plain(r.stderr):''}</details>`;
-      }).join('')+'<p>仅检查公开样例。保留空格、行序和对齐，允许最后少一个换行。仍需自行检查边界条件。</p>'+
-        (!locked?'<button id="lab-record">'+(passed?'按样例通过记录并查看解析':'记入错题并查看解析')+'</button>':'');
+      }).join('')+'<p>仅检查公开样例，通过不会自动订正错题。保留空格、行序和对齐，允许最后少一个换行。仍需自行检查边界条件。</p>'+
+        (!locked?'<button id="lab-record">'+(passed?'查看解析并自行评定':'记入错题并查看解析')+'</button>':'');
       if($('lab-record'))$('lab-record').onclick=()=>{if(passed!==null)grade(passed);};
     }
 
