@@ -115,6 +115,7 @@ self.onmessage=({data:{source,inputs}})=>{
   let phase='编译';
   try{
     if(source.length>24000||inputs.length>10||inputs.some(s=>s.length>16000))throw Error('代码或输入超长。');
+    self.postMessage({phase:'ready'});
     const {program,diagnostics}=compile(source);
     phase='运行';
     self.postMessage({phase,diagnostics});

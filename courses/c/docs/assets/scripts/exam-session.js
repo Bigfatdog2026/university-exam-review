@@ -13,7 +13,7 @@ function savedExamValue(key, fallback) {
   catch { return fallback; }
 }
 
-function mountQuiz() {
+async function mountQuiz() {
   const root = select('exam-quiz');
   const bank = buildExamBank();
   const byId = new Map(bank.map(question => [question.id, question]));
@@ -111,7 +111,19 @@ function mountQuiz() {
     </section>
     <p id="exam-notice" class="progress-text" role="status"></p>`;
 
-  studyCore({op: 'load', items: compiledCoreItems});
+  let initialized=false,request=0;
+  async function ready(){
+    if(initialized)return true;
+    try{
+      await ensureCore();
+      if(!initialized)studyCore({op:'load',items:compiledCoreItems});
+      initialized=true;
+      return true;
+    }catch{
+      notice('考试组件载入失败，请重试。');
+      return false;
+    }
+  }
   const activeForm = select('exam-attempt');
   const filterPanel = select('exam-filters');
   const history = select('exam-history');
@@ -121,7 +133,8 @@ function mountQuiz() {
   const objective = question => choiceQuestion(question) || (question.type === 'blank' && !question.manual);
 
   function currentPaper() {
-    return studyCore({op: 'paper', source: select('exam-paper').value});
+    const source=select('exam-paper').value;
+    return compiledCoreItems.filter(q=>source&&q.source===source&&!q.missing).map(q=>q.id);
   }
 
   function showPaperSize() {
@@ -129,7 +142,15 @@ function mountQuiz() {
     select('exam-paper-size').textContent = `${currentPaper().length} 道可作答${selectedPaper?.coverage ? ' · ' + selectedPaper.coverage : ''}`;
   }
 
-  function filter() {
+  let matches=[],shown=0;
+  filterPanel.addEventListener('toggle',()=>{if(filterPanel.open)filter();});
+  async function filter() {
+    const ticket=++request;
+    if(!filterPanel.open)return;
+    if(!initialized){
+      select('exam-start-filtered').disabled=select('exam-random').disabled=true;
+      if(!await ready()||ticket!==request)return;
+    }
     const state = history.value;
     const limits = state === 'mistakes' ? [...mistakes] : state === 'favorites' ? [...favorites] :
       state === 'unseen' ? bank.filter(({id}) => !seen.has(id)).map(({id}) => id) : null;
@@ -140,25 +161,58 @@ function mountQuiz() {
       scope: scope && limits ? limits.filter(id => scope.includes(id)) : scope ?? limits
     }});
     eligible = ids.filter(id => !byId.get(id).sourceMissing);
-    select('exam-directory').innerHTML = ids.length ? ids.map(id => {
-      const q = byId.get(id);
-      const label = q.title || q.prompt.split('\n')[0];
-      return `<label class="exam-directory-row"><input type="checkbox" value="${htmlEscape(id)}" ${selected.has(id) ? 'checked' : ''} ${q.sourceMissing ? 'disabled' : ''}>
-        <span><strong>${htmlEscape(label)}</strong><small>${examQuestionTypes[q.type]} · ${topicTitle(q.topic)} · ${difficultyLabels[q.difficulty]}${q.paper ? ' · ' + htmlEscape(q.paper.title + ' ' + q.location) : ''}${q.sourceMissing ? ' · ' + htmlEscape(q.missingReason ?? '缺题图') : ''}</small></span></label>`;
-    }).join('') : '<p>当前范围无题。</p>';
+    matches=ids;
+    shown=0;
+    select('exam-directory').replaceChildren();
+    showMore();
     select('exam-start-filtered').disabled = select('exam-random').disabled = !eligible.length;
     selectionStatus();
     root.querySelectorAll('[data-list]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.list === state)));
   }
+  function showMore(){
+    const directory=select('exam-directory');
+    directory.querySelector('button')?.remove();
+    const page=matches.slice(shown,shown+40);
+    shown+=page.length;
+    directory.insertAdjacentHTML('beforeend',page.length ? page.map(id => {
+      const q = byId.get(id);
+      const label = q.title || q.prompt.split('\n')[0];
+      return `<label class="exam-directory-row"><input type="checkbox" value="${htmlEscape(id)}" ${selected.has(id) ? 'checked' : ''} ${q.sourceMissing ? 'disabled' : ''}>
+        <span><strong>${htmlEscape(label)}</strong><small>${examQuestionTypes[q.type]} · ${topicTitle(q.topic)} · ${difficultyLabels[q.difficulty]}${q.paper ? ' · ' + htmlEscape(q.paper.title + ' ' + q.location) : ''}${q.sourceMissing ? ' · ' + htmlEscape(q.missingReason ?? '缺题图') : ''}</small></span></label>`;
+    }).join('') : '<p>当前范围无题。</p>');
+    if(shown<matches.length){
+      const more=document.createElement('button');
+      more.type='button';more.className='button';
+      more.textContent='加载更多（'+shown+' / '+matches.length+'）';
+      more.onclick=showMore;
+      directory.append(more);
+    }
+  }
 
   function selectionStatus() {
-    const count = select('exam-directory').querySelectorAll('input').length;
+    const count=matches.length;
     select('exam-selection-status').textContent = `${count} 题符合条件 · 已选 ${selected.size} 题`;
     select('exam-start-selected').disabled = !selected.size;
   }
 
-  function keep(recordResults) {
-    setPreference(examKeys.session, JSON.stringify(view.snapshot));
+  // Apply edits to the timed Rust session immediately. Coalesce only the storage writes.
+  let saveTimer;
+  function saveSession(){
+    clearTimeout(saveTimer);
+    saveTimer=null;
+    if(view)setPreference(examKeys.session,JSON.stringify(view.snapshot));
+  }
+  const flushSession=()=>{if(saveTimer)saveSession();};
+  activeForm.addEventListener('focusout',flushSession);
+  window.addEventListener('pagehide',flushSession);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSession();});
+  function keep(recordResults,defer=false) {
+    if(defer&&!recordResults){
+      clearTimeout(saveTimer);
+      saveTimer=setTimeout(saveSession,180);
+      return;
+    }
+    saveSession();
     if (!recordResults) return;
     for (const [id, correct] of Object.entries(view.results)) {
       if (correct) mistakes.delete(id);
@@ -170,7 +224,8 @@ function mountQuiz() {
     if (history.value === 'mistakes') filter();
   }
 
-  function begin(ids, mock, seconds = 0) {
+  async function begin(ids, mock, seconds = 0) {
+    if(!initialized&&!await ready())return;
     if (!ids.length) return notice('当前范围内没有可作答的题目。');
     const current = view?.snapshot;
     if (current && current.finished === null &&
@@ -192,7 +247,7 @@ function mountQuiz() {
     const wasFinished = view.snapshot.finished;
     view = studyCore({op: 'change', action, now: Date.now()});
     const justFinished = wasFinished === null && view.snapshot.finished !== null;
-    keep(justFinished || ['check', 'self_grade'].includes(action.type));
+    keep(justFinished || ['check', 'self_grade'].includes(action.type),!redraw&&['answer','draft'].includes(action.type));
     if (redraw || justFinished) render(false);
     else refreshStatus();
   }
@@ -221,11 +276,16 @@ function mountQuiz() {
         responses[id]?.trim() ? ['已答', '◐', 'answered'] : ['未做', '○', 'empty'];
       const flag = unsure.includes(id);
       const button = navigation.children[i];
-      button.className = 'exam-number ' + state[2];
-      button.textContent = (i + 1) + ' ' + state[1] + (flag ? '?' : '') + (favorites.has(id) ? '★' : '');
-      button.setAttribute('aria-label', '第 ' + (i + 1) + ' 题，' + state[0] + (flag ? '，存疑' : '') + (favorites.has(id) ? '，已收藏' : ''));
-      if (i === active) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
+      const style = 'exam-number ' + state[2];
+      const label = (i + 1) + ' ' + state[1] + (flag ? '?' : '') + (favorites.has(id) ? '★' : '');
+      const aria = '第 ' + (i + 1) + ' 题，' + state[0] + (flag ? '，存疑' : '') + (favorites.has(id) ? '，已收藏' : '');
+      if(button.className!==style)button.className=style;
+      if(button.textContent!==label)button.textContent=label;
+      if(button.getAttribute('aria-label')!==aria)button.setAttribute('aria-label',aria);
+      if((i===active)!==button.hasAttribute('aria-current')){
+        if(i===active)button.setAttribute('aria-current','step');
+        else button.removeAttribute('aria-current');
+      }
     });
     showTime();
   }
@@ -310,7 +370,8 @@ function mountQuiz() {
   }
 
   root.querySelectorAll('#exam-filters select').forEach(control => control.addEventListener('change', filter));
-  select('exam-search').addEventListener('input', filter);
+  select('exam-search').addEventListener('input',e=>{if(!e.isComposing)filter();});
+  select('exam-search').addEventListener('compositionend',filter);
   function syncSelectedPaper() {
     const value = select('exam-source').value;
     const paper = select('exam-paper');
@@ -372,7 +433,7 @@ function mountQuiz() {
     if (target.matches('[data-response]')) {
       const id = view.snapshot.ids[view.snapshot.active];
       const q = byId.get(id);
-      if (target.value.trim()) { seen.add(id); updateSet(examKeys.seen, seen); }
+      if (target.value.trim()&&!seen.has(id)) { seen.add(id); updateSet(examKeys.seen, seen); }
       activeForm.querySelector('.exam-explanation')?.remove();
       activeForm.querySelector('.exam-self-grade')?.remove();
       act({type: 'answer', value: target.value, normalized: q.type === 'blank' ? normalizeStudyText(target.value.replace(/[ \t]+/g, '')) : target.value}, false);
@@ -456,12 +517,13 @@ function mountQuiz() {
   }
   syncSelectedPaper();
   if (['mistakes', 'favorites'].includes(params.get('view'))) history.value = params.get('view');
-  filterPanel.open = Boolean(scope || location.hash === '#exam-filters' || (params.size && !params.has('question')));
+  filterPanel.open = Boolean(scope || location.hash === '#exam-filters' || ([...params.keys()].some(k=>k!=='nav') && !params.has('question')));
   filter();
   mountSampleChecks(activeForm);
 
   const snapshot = savedExamValue(examKeys.session, null);
   if (snapshot) {
+    if(!await ready())return;
     try {
       view = studyCore({op: 'restore', snapshot, now: Date.now()});
       keep(snapshot.finished === null && view.snapshot.finished !== null);

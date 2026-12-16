@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "web/site"
 TESTS = {
     "verify.cjs": "visited: 671",
+    "verify-loading.cjs": "Loading and interaction budgets passed",
     "verify-header.cjs": "Theme, navigation and backup round trip OK",
     "verify-c.cjs": "Clipboard round trips passed: 68",
     "verify-review.cjs": "Review checks passed:",
@@ -49,7 +50,19 @@ def browser_checks(base):
 
 
 def main():
+    subprocess.run(['node', str(ROOT / 'web/check-split.cjs')], check=True)
     before = manifest(SITE)
+    chunks = json.loads((SITE / "perf-manifest.json").read_text(encoding="utf8"))
+    for name, chunk in chunks.items():
+        if before.get(chunk["file"]) != chunk["sha256"]:
+            raise SystemExit("Content hash mismatch for " + name)
+    for course in ["calculus", "linalg"]:
+        for kind, budget in [("directory", 45_000), ("search", 150_000), ("quiz", 30_000)]:
+            name = course + "-" + kind
+            size = chunks[name]["gzip"]
+            print(name, size, "/", budget, "gzip bytes")
+            if size > budget:
+                raise SystemExit(name + " exceeded its compressed asset budget")
     if not {"index.html", "learn.html", ".nojekyll", "c/index.html", "c-toolchain.js"} <= before.keys():
         raise SystemExit("Missing site build")
     if any(name.endswith("sync.js") for name in before):
@@ -60,6 +73,9 @@ def main():
         with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             for name in before:
                 bundle.write(SITE / name, name)
+        print('Offline zip bytes', archive.stat().st_size, flush=True)
+        if archive.stat().st_size > 25_054_363 * 1.05:
+            raise SystemExit('Offline ZIP exceeds local pre-split build by over 5%, review asset duplication')
         with zipfile.ZipFile(archive) as bundle:
             bundle.extractall(extracted)
         if manifest(extracted) != before:

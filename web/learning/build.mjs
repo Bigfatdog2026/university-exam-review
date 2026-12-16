@@ -1,4 +1,6 @@
 import {readFileSync,writeFileSync,copyFileSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -82,7 +84,9 @@ function cLanguage(site){
       tags:[p.title],source:[q.paper?.title||'课程练习',q.location].filter(Boolean).join(' · '),
       prompt:[q.prompt,...extra].join('\n'),options,
       explanation:{hint:p.cue,step:x?.hint||p.method,answer,solution,pitfall:p.pitfall}});
-    site.c[q.id]={samples:paper?.samples||x?.cases,diagram:q.diagram,code:x?.code||q.referenceCode,judge:paper?.judge};
+    // Source shown before submission is independent of the reference program used by the lab.
+    site.c[q.id]={questionCode:paper?.questionCode,signature:x?.signature,instruction:paper?.instruction,
+      samples:paper?.samples||x?.cases,diagram:q.diagram,code:x?.code||q.referenceCode,judge:paper?.judge};
   }
 }
 
@@ -127,7 +131,25 @@ export function buildLearning(bundle){
   }
   const {summary,...practice}=site;
   writeFileSync(path.join(bundle,'learn-data.js'),'globalThis.reviewData='+JSON.stringify(practice)+';\n');
-  writeFileSync(path.join(bundle,'learn-engine.js'),load('bridge.js')+'\nglobalThis.reviewEngine=createReviewEngine(Uint8Array.from(atob("'+binary.toString('base64')+'"),c=>c.charCodeAt(0)));\n');
+  // Compress before base64 for both GitHub Pages and offline file://. Older engines can load the raw script.
+  const raw='globalThis.reviewEngine=createReviewEngine(Uint8Array.from(atob("'+binary.toString('base64')+'"),c=>c.charCodeAt(0)));';
+  const fallback='learn-fallback-'+createHash('sha256').update(raw).digest('hex').slice(0,12)+'.js';
+  writeFileSync(path.join(bundle,fallback),raw);
+  const packed=gzipSync(binary,{level:9}).toString('base64');
+  writeFileSync(path.join(bundle,'learn-engine.js'),load('bridge.js')+`
+globalThis.reviewEngineReady=(async()=>{
+  if(globalThis.DecompressionStream)try{
+    const data=Uint8Array.from(atob("${packed}"),c=>c.charCodeAt(0));
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+    globalThis.reviewEngine=createReviewEngine(new Uint8Array(await new Response(stream).arrayBuffer()));
+    return;
+  }catch{}
+  await new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src="${fallback}";tag.onload=resolve;tag.onerror=reject;
+    document.head.append(tag);
+  });
+})();`);
   for(const file of ['learn.html','learn.js','learn.css','learn-nav.css'])copyFileSync(path.join(dir,file),path.join(bundle,file));
   return site;
 }

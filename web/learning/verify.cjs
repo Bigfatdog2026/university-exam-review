@@ -37,6 +37,25 @@ if(await p.locator('#response').count()){
  await p.fill('#response','proof');await click('#submit');await click('#right');await has('自评结果');
 }
 await pick('c');await has('271 题');
+// Compare against the paper itself so losing a field during export fails the test.
+const paper=require('node:vm').runInNewContext(require('node:fs').readFileSync(
+  path.resolve(__dirname,'../../courses/c/docs/data/paper-2026-data.js'),'utf8')+'\nautumn2026Paper');
+const items=paper.sections.flatMap(section=>section.questions);
+const snippets=items.filter(item=>item.questionCode);
+assert.ok(snippets.length>=2);
+for(const item of snippets){
+  await p.fill('#q','mid26-'+item.id);
+  await has(item.stem);
+  const lines=p.locator('.prompt .given-code pre [data-line]');
+  await lines.first().waitFor({state:'visible'});
+  assert.equal((await lines.allTextContents()).join('\n'),item.questionCode);
+  assert.equal(await p.locator('.choice').count(),item.choices.length);
+  assert.equal(await p.locator('.answer .correct,#response').count(),0);
+  await checkFit();
+  await click('[data-idx="'+item.correct+'"]');await click('#submit');await has('独立答对');
+}
+await p.fill('#q','exercise-factor-digits');await has('int factor_score(int n);');
+await p.fill('#q','mid26-8-4');await has(items.find(item=>item.id==='8-4').instruction);
 await p.fill('#q','mid26-6-1');await has('整数重组二');
 await p.fill('#response','int main(){}');await p.reload();assert.equal(await p.inputValue('#response'),'int main(){}');
 await click('#submit');await has('复制代码');await click('#wrong');await has('未答对');
@@ -79,8 +98,21 @@ const report=await sweep.evaluate(async()=>{
       if(!document.querySelector('.prompt')?.textContent.trim()||
          !document.querySelector('.answer .correct')?.textContent.trim()||
          document.querySelector('.katex-error')) broken.push(id);
+      if(course==='c'){
+        const {questionCode,signature,instruction}=reviewData.c[id];
+        const prompt=document.querySelector('.prompt');
+        if(questionCode&&Array.from(prompt.querySelectorAll('.given-code pre span'),el=>el.textContent).join('\n')!==questionCode.trimEnd())broken.push(id);
+        for(const text of [signature,instruction])if(text&&!prompt.innerText.includes(text))broken.push(id);
+      }
       if(document.querySelector('.choice')&&!document.querySelector('.choice.correct'))flags.push(id);
-      if(i<count-1)document.querySelector('#next').click();
+      if(i<count-1){
+        document.querySelector('#next').click();
+        const until=Date.now()+5000;
+        while(document.querySelector('.meta span:nth-child(3)')?.textContent===id){
+          if(Date.now()>until)throw Error('Next timeout '+id);
+          await new Promise(r=>setTimeout(r,10));
+        }
+      }
     }
   }
   return {n,visited:visited.size,misses,broken,flags};

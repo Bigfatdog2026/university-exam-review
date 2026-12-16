@@ -1,10 +1,11 @@
 import { execFileSync, execSync } from 'node:child_process';
 import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync,
-  renameSync, rmSync, writeFileSync } from 'node:fs';
+  renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
+import {splitSite} from './split-site.mjs';
 import { buildLearning } from './learning/build.mjs';
 
 const web = realpathSync(fileURLToPath(new URL('.', import.meta.url)));
@@ -133,6 +134,9 @@ try {
     'globalThis.coursePacks='+JSON.stringify(groups)+';\nglobalThis.practiceTotals='+JSON.stringify(counts)+';globalThis.courseOverview='+JSON.stringify(site.summary)+';\n');
   writeFileSync(indexFile,index.replace(/<!-- subject-data:start -->[\s\S]*?<script defer src="paper-answer-pages.js[^"]*"><\/script>/,
     '<script defer src="course-index.js"></script>'));
+  const legacy=process.argv.includes('--legacy-math');
+  splitSite(bundle,legacy?{}:groups);
+  unlinkSync(path.join(section,'assets/generated/library.js'));
   const versioned=(file,refs)=>{
     const dest=path.join(bundle,file);
     let text=readFileSync(dest,'utf8');
@@ -146,6 +150,12 @@ try {
       const dest=path.join(bundle,folder,page);
       writeFileSync(dest,readFileSync(dest,'utf8').replace(/(src|href)="([^":?]+\.(?:js|css))(?:\?[^"]*)?"/g,
         (_,attr,file)=>attr+'="'+file+'?'+hashed(path.join(folder,file)).split('?')[1]+'"'));
+    }
+  }
+  // Only discard superseded copies in this build's temporary staging directory.
+  if(!legacy){
+    for(const file of [...packs,'subject-calculus.js','subject-linalg.js','subjects.js']){
+      if(file!=='paper-answer-pages.js'&&path.basename(file)===file)unlinkSync(path.join(bundle,file));
     }
   }
   const previous = lstatSync(output, { throwIfNoEntry: false });

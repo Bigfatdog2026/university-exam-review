@@ -131,6 +131,7 @@ function drawChapter(chapter) {
     <div class="article-body">${chapter.sections.map((item) => `<section id="${item.id}"><h2>${htmlEscape(item.title)}</h2>${item.body}</section>`).join('')}</div>
     <nav class="study-connections" aria-label="本章学习路径">
       <div class="study-practice"><h2>学完就练</h2><div class="actions">
+        ${chapter.id === 'notes-pointer-course' ? '<a class="button" href="review.html#pointer-cases">按题名找指针例题</a>' : ''}
         <a class="button" href="review.html${group.review ? '#topic-' + group.review : ''}">${group.review ? '本主题例题' : '题型复习'}</a>
         <a class="button primary" href="${practiceLink}">${group.review ? '做本主题自测' : '选择试卷'}</a>
       </div></div>
@@ -163,8 +164,11 @@ function drawChapter(chapter) {
 }
 
 let visibleChapter;
-function drawRoute() {
-  const { chapter: id, section: requestedSection } = studyCore({ op: 'route', hash: location.hash });
+let routeVersion=0;
+async function drawRoute() {
+  const ticket=++routeVersion;
+  const [name,requestedSection='']=location.hash.replace(/^#+/,'').split('/');
+  const id=name||'home';
   if (id === 'patterns') {
     location.replace(chapterUrl('patterns', requestedSection));
     return;
@@ -174,6 +178,21 @@ function drawRoute() {
     return;
   }
   const chapter = byId.get(id);
+  if(chapter?.file){
+    visibleChapter=null;
+    main.textContent='正在载入讲义…';
+    try{
+      chapter.sections=await reviewAsset(chapter.file);
+      delete chapter.file;
+    }catch{
+      if(ticket===routeVersion){
+        main.innerHTML='<p>讲义加载失败。</p><button class="button">重试</button>';
+        main.querySelector('button').onclick=drawRoute;
+      }
+      return;
+    }
+    if(ticket!==routeVersion)return;
+  }
   const active = chapter?.id ?? 'home';
   const section = active === 'home' && oldCatalogSections.has(requestedSection) ? 'course-guide' : requestedSection;
   if (active === 'home' && section === 'course-guide' && location.hash !== '#home/course-guide') {
@@ -195,7 +214,7 @@ function drawRoute() {
     outline.innerHTML = `<div class="outline-label">本页内容</div><nav>${outlineLinks(active, sections)}</nav>`;
     visibleChapter = active;
   }
-  const parent = sections.find((item) => item.id === section || item.subsections?.some((nested) => nested.id === section));
+  const parent = sections.find((item) => item.id === section || item.examples?.some(ex => ex.id === section) || item.subsections?.some((nested) => nested.id === section));
   outline.querySelectorAll('a').forEach((link) => {
     if (parent && link.getAttribute('href') === '#' + active + '/' + parent.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -275,13 +294,20 @@ function plainText(html) {
   template.innerHTML = html;
   return template.content.textContent.trim().replace(/\s+/g, ' ');
 }
-const searchIndex = lessonGroups.map((group) => ({
+let searchIndex,searchLoad,searchSerial=0;
+async function setupSearch(){
+  const [,bodies]=await Promise.all([ensureCore(),globalThis.studyTextURL&&reviewAsset(studyTextURL)]);
+  const docs=bodies?reviewLessons.concat(detailedLessons.map((ch,i)=>({...ch,
+    sections:ch.sections.map((s,j)=>({...s,body:bodies[i][j]}))}))):chapters;
+  searchIndex = lessonGroups.map((group) => ({
   url: catalogHash(group), title: group.title, subtitle: '复习目录', text: group.summary, chapterId: 'home'
-})).concat(chapters.flatMap((chapter) => [
+})).concat(docs.flatMap((chapter) => [
   { url: chapterUrl(chapter.id), title: chapter.title, subtitle: chapter.summary, text: chapter.summary },
   ...chapter.sections.flatMap((item) => [{
     url: chapterUrl(chapter.id, item.id), title: item.title, subtitle: chapter.title, text: plainText(item.body)
-  }, ...(item.subsections ?? []).map((nested) => ({
+  }, ...(item.examples ?? []).map(ex => ({
+    url: chapterUrl(chapter.id, ex.id), title: ex.title, subtitle: chapter.title + ' · 例 ' + ex.number, text: ex.prompt
+  })), ...(item.subsections ?? []).map((nested) => ({
     url: chapterUrl(chapter.id, nested.id), title: nested.title, subtitle: chapter.title + ' · ' + item.title, text: ''
   }))])
 ].map((item) => ({ ...item, chapterId: chapter.id }))));
@@ -289,6 +315,8 @@ studyCore({ op: 'load_search', entries: searchIndex.map(item => ({
   chapter: item.chapterId, title: item.title.toLowerCase(),
   text: (item.title + ' ' + item.subtitle + ' ' + item.text).toLowerCase()
 })) });
+
+}
 
 function searchSnippet(item, words) {
   const source = item.text || item.subtitle;
@@ -298,12 +326,21 @@ function searchSnippet(item, words) {
   return (start ? '…' : '') + chunk + (start + chunk.length < source.length ? '…' : '');
 }
 
-function drawSearch() {
+async function drawSearch() {
+  const ticket=++searchSerial;
   const query = input.value.trim().toLowerCase();
   if (!query) {
     results.innerHTML = '<p class="search-message">输入关键词查找章节和知识点。</p>';
     return;
   }
+  results.replaceChildren();
+  try{await (searchLoad??=setupSearch());}
+  catch{
+    searchLoad=null;
+    if(ticket===searchSerial)results.textContent='搜索索引载入失败，请重试。';
+    return;
+  }
+  if(ticket!==searchSerial)return;
   const words = query.split(/\s+/);
   const thisChapter = select('search-scope').value === 'chapter';
   const matches = studyCore({ op: 'search', query, chapter: thisChapter ? visibleChapter : null })
@@ -325,7 +362,9 @@ function openSearch() {
 }
 select('search-button').addEventListener('click', openSearch);
 select('search-close').addEventListener('click', () => dialog.close());
-input.addEventListener('input', drawSearch);
+input.addEventListener('input',e=>{if(!e.isComposing)drawSearch();});
+input.addEventListener('compositionstart',()=>{++searchSerial;results.replaceChildren();});
+input.addEventListener('compositionend',drawSearch);
 select('search-scope').addEventListener('change', drawSearch);
 results.addEventListener('click', (event) => {
   const target = event.target.closest('a');
@@ -334,7 +373,12 @@ results.addEventListener('click', (event) => {
   if (target.pathname === location.pathname && target.hash === location.hash) drawRoute();
 });
 input.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') results.querySelector('a')?.click();
+  if(event.isComposing||event.keyCode===229)return;
+  if(event.key==='Enter'){
+    event.preventDefault();
+    const pending=drawSearch(),ticket=searchSerial;
+    pending.then(()=>{if(ticket===searchSerial&&dialog.open)results.querySelector('a')?.click();});
+  }
   if (event.key === 'ArrowDown') {
     event.preventDefault();
     results.querySelector('a')?.focus();

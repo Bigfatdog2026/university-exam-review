@@ -81,6 +81,8 @@ function mountPatternReview(root, bank) {
   const groups = examTopics.map(([id, title, notes]) => ({
     id, title, notes, patterns: reviewPatterns.filter((pattern) => pattern.topic === id)
   }));
+  const pointerCases = detailedLessons.find(ch => ch.id === 'notes-pointer-course').sections
+    .flatMap(section => section.examples.map(ex => ({ ...ex, topic: section.title })));
   const practiceUrl = (pattern) => 'exam.html?pattern=' + encodeURIComponent(pattern.id);
   const scopeLinks = groups.map(({ id, title }) =>
     `<a href="#topic-${id}">${htmlEscape(title)}</a>`).join('');
@@ -167,6 +169,10 @@ function mountPatternReview(root, bank) {
       <details class="pattern-mobile-nav"><summary>知识块目录</summary><nav aria-label="移动端知识块目录">${scopeLinks}</nav></details>
       ${groups.map(({ id, title, notes, patterns }) => `<section class="pattern-group" id="topic-${id}" data-pattern-group="${id}">
         <header><h2>${htmlEscape(title)}</h2><a href="index.html${examNoteLinks[examKnowledgeAnchors[id]]}">查看历年考点</a></header>
+        ${id === 'memory' ? `<details class="pointer-cases" id="pointer-cases">
+          <summary>单元五 · 指针例题与解析（${pointerCases.length} 题）</summary>
+          <div>${pointerCases.map(ex => `<a href="index.html#notes-pointer-course/${ex.id}">${ex.number} · ${htmlEscape(ex.title)}</a>`).join('')}</div>
+        </details>` : ''}
         <div class="pattern-entries">${patterns.map((pattern) => patternMarkup(pattern, notes)).join('')}</div>
       </section>`).join('')}
     </article>
@@ -186,6 +192,9 @@ function mountPatternReview(root, bank) {
     for (const input of root.querySelectorAll('[data-mastered]')) input.checked = mastered.has(input.dataset.mastered);
   }
 
+  const caseList = root.querySelector('.pointer-cases');
+  const caseLinks = [...caseList.querySelectorAll('a')];
+  const caseKeys = pointerCases.map(ex => ['指针', ex.topic, ex.title, ex.prompt].join(' ').normalize('NFKC').toLowerCase());
   function filter() {
     const query = search.value.trim();
     const words = query.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
@@ -195,8 +204,17 @@ function mountPatternReview(root, bank) {
       card.hidden = !words.every((word) => haystack.includes(word));
       if (!card.hidden) matches++;
     }
-    for (const block of blocks) block.hidden = !block.querySelector('.pattern-entry:not([hidden])');
-    status.textContent = query ? (matches ? `找到 ${matches} 个专题` : '没有匹配的题型。') : '';
+    let count = 0;
+    caseLinks.forEach((link, i) => {
+      link.hidden = !words.every(word => caseKeys[i].includes(word));
+      if (!link.hidden) count++;
+    });
+    caseList.hidden = count === 0;
+    caseList.open = Boolean(query && count);
+    caseList.querySelector('summary').textContent = `单元五 · 指针例题与解析（${count} 题）`;
+    for (const block of blocks) block.hidden = !block.querySelector('.pattern-entry:not([hidden]), .pointer-cases:not([hidden])');
+    const found = [matches && `${matches} 个专题`, count && `${count} 道指针例题`].filter(Boolean);
+    status.textContent = query ? (found.length ? '找到 ' + found.join('、') : '没有匹配的题型。') : '';
   }
 
   function followHash() {
@@ -207,7 +225,7 @@ function mountPatternReview(root, bank) {
       search.value = '';
       filter();
     }
-    if (destination.matches('.pattern-entry')) destination.open = true;
+    if (destination.matches('.pattern-entry, .pointer-cases')) destination.open = true;
     destination.scrollIntoView();
     const activeGroup = destination.closest('[data-pattern-group]')?.id || 'map';
     for (const link of root.querySelectorAll('.pattern-sidebar a, .pattern-mobile-nav a')) {

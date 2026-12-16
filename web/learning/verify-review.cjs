@@ -105,6 +105,31 @@ const base=process.env.SITE_URL||pathToFileURL(require('node:path').resolve(__di
       await p.click(grade);
       await p.waitForSelector('#exam-summary:has-text("已评题得分")');
     }
+    await p.goto(base+'c/review.html#pointer-cases');
+    await p.waitForSelector('.pointer-cases[open]');
+    assert.equal(await p.locator('.pointer-cases a:visible').count(),19);
+    await p.fill('#pattern-search','bsearch');
+    const link=p.locator('.pointer-cases a:visible').filter({hasText:'bsearch'});
+    await link.click();
+    await p.waitForSelector('#pointer-example-18');
+    assert(p.url().endsWith('#notes-pointer-course/pointer-example-18'));
+    assert(await p.locator('#pointer-example-18').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
+    const cases=p.locator('.pointer-example');
+    assert.equal(await cases.count(),19);
+    assert.equal(await p.locator('.pointer-example details[open]').count(),0);
+    for(const card of await cases.all()){
+      await card.locator('summary').click();
+      const detail=await card.locator('details').innerText();
+      assert(detail.includes('答案 ')&&detail.includes('解析 '));
+    }
+    for (const width of [320,360,1280]) {
+      await p.setViewportSize({width,height:800});
+      await fit();
+      await p.click('#theme-toggle');
+      await fit();
+    }
+    await p.setViewportSize({width:360,height:800});
+    console.log('Pointer course examples, search and layout passed');
     assert.deepEqual(errors,[]);
     console.log('Review checks passed: lazy loading, two tabs, keyboard, queues, 3 exam reports.');
   }finally{await browser.close();}
