@@ -25,6 +25,11 @@ function createExamComposer(subject, chapterByTopic, performance) {
   const batch = 25;
   let limit = batch;
 
+  const searchable=new WeakMap();
+  function indexedText(item){
+    if(!searchable.has(item))searchable.set(item,normalize(item.title+' '+item.text+' '+(chapterByTopic.get(item.topic)?.title??'')));
+    return searchable.get(item);
+  }
   function matching(filters) {
     const words = filters.query.trim().split(/\s+/).map(normalize).filter(Boolean);
     const { done } = performance();
@@ -34,7 +39,7 @@ function createExamComposer(subject, chapterByTopic, performance) {
       (!filters.level || !item.origin || String(item.level) === filters.level) &&
       (filters.priority !== 'unseen' || !done.has(item.id)) &&
       (!filters.kind || item.kind === filters.kind) &&
-      words.every(word => normalize(item.title + ' ' + item.text + ' ' + (chapterByTopic.get(item.topic)?.title ?? '')).includes(word)));
+      words.every(word => indexedText(item).includes(word)));
   }
 
   function options(values, current) {
@@ -108,7 +113,7 @@ function createExamComposer(subject, chapterByTopic, performance) {
       <div class="compose-result">
         <label><input type="checkbox" data-compose-pick="${safe(item.id)}"${selected.has(item.id) ? ' checked' : ''}>
         <span>${safe(item.title)}<small>${kinds[item.kind] ?? '解答题'} · ${safe(item.difficulty ?? item.origin ?? '历年真题')} · ${item.points} 分</small></span></label>
-        <details class="compose-preview"><summary>预览题面</summary>${item.promptImage ? paperImage(item.promptImage, item.title) : item.prompt + (item.kind === 'choice' ? '<ul>' + item.options.map(option => '<li>' + option.html + '</li>').join('') + '</ul>' : '')}</details>
+        <details class="compose-preview" data-preview="${safe(item.id)}"><summary>预览题面</summary>${subject.mathFiles?.[item.id]?'<div>正在加载…</div>':item.promptImage ? paperImage(item.promptImage, item.title) : item.prompt + (item.kind === 'choice' ? '<ul>' + item.options.map(option => '<li>' + option.html + '</li>').join('') + '</ul>' : '')}</details>
       </div>`).join('') :
       '<p>没有找到符合筛选条件的题目。</p>';
     form.querySelector('[data-compose-more]').hidden = limit >= items.length;
@@ -131,6 +136,15 @@ function createExamComposer(subject, chapterByTopic, performance) {
   }
 
   function bind(main, isActive, start) {
+    main.addEventListener('toggle',async ({target})=>{
+      const id=target.dataset.preview,file=subject.mathFiles?.[id];
+      if(!isActive()||!target.open||!file||!target.matches('.compose-preview'))return;
+      const body=target.querySelector('div');
+      try{
+        const item=(await reviewAsset(file)).find(q=>q.id===id);
+        body.innerHTML=item.prompt+item.choicesHtml;
+      }catch{body.textContent='载入失败，请收起后重试。';}
+    },true);
     main.addEventListener('input', event => {
       if (!isActive()) return;
       const input = event.target;

@@ -67,6 +67,9 @@ pre span{display:block;min-height:1.7em}
 pre span:before{content:attr(data-line);color:var(--muted);margin-right:16px;user-select:none}
 pre em{color:var(--primary);font-style:normal;font-weight:600}
 pre span:hover{background:var(--panel-active)}
+.given-code.numbered pre span:before{content:none}
+.given-code.numbered pre span{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:4ch;text-indent:-4ch}
+.given-code.numbered pre span+span{margin-top:.7em}
 .plain{white-space:pre-wrap}
 h3,summary{font-size:15px;font-weight:650}
 details h3{margin-bottom:6px}

@@ -1,3 +1,25 @@
+// Script transport also works for local files. Ignore payloads from a different build.
+globalThis.reviewAsset=(()=>{
+  const pending=new Map();
+  return file=>{
+    if(!pending.has(file)){
+      const task=new Promise((resolve,reject)=>{
+        const tag=document.createElement('script');
+        const name=file.match(/chunks\/(.+)-[a-f0-9]{12}\.js$/)?.[1];
+        tag.src=file;
+        tag.onerror=()=>reject(Error('资源载入失败，请检查离线包或重试。'));
+        tag.onload=()=>{
+          const value=name?globalThis.reviewChunks?.[name]:true;
+          if(value==null)reject(Error('资源版本不一致，请刷新。'));
+          else resolve(value);
+        };
+        document.head.append(tag);
+      }).catch(e=>{pending.delete(file);throw e;});
+      pending.set(file,task);
+    }
+    return pending.get(file);
+  };
+})();
 function makeSubjectContext(subject) {
   if(subject.pending){
     const ids=globalThis.courseOverview[subject.id].examples;
@@ -60,6 +82,16 @@ function makeSubjectContext(subject) {
   if (subject.textbook) {
     examples.sort((left, right) => (noteOrder.get(left.topic) ?? Infinity) - (noteOrder.get(right.topic) ?? Infinity));
   }
+  if(subject.noteFiles){
+    const drafts=subjectStorage.read(subject.id,'exam-practice')?.drafts??{};
+    const id=Object.keys(drafts).filter(id=>(subject.examTitles[id]||drafts[id].questionIds)&&drafts[id].phase!=='done')
+      .sort((a,b)=>(drafts[b].updatedAt??drafts[b].createdAt??0)-(drafts[a].updatedAt??drafts[a].createdAt??0))[0];
+    return {subject,notes,byId,noteOrder,groups,otherTopics,sectionByRoute,chapterByTopic,state,
+      indexes:subject.indexes,examples,ready:new Set(),quiz:{topics:subject.quizTopics},
+      flow:{count:subject.reviewCount},papers:{count:subject.paperCount},
+      exams:{paperCount:Object.keys(subject.examTitles).length,latestDraft:id&&{id,title:subject.examTitles[id]??drafts[id].title??"自编模拟卷",phase:drafts[id].phase}},
+      exampleFilter:'all',exampleChapter:'',examplePage:0};
+  }
   const quiz = createReviewQuiz(subject, chapterByTopic);
   return { subject, notes, byId, noteOrder, groups, otherTopics, sectionByRoute, chapterByTopic, state,
     indexes:subject.indexes, examples,
@@ -74,7 +106,10 @@ let byId, groups, otherTopics, sectionByRoute, indexes, examples, customExamples
 
 function activate(id) {
   const context = contexts.get(id);
-  if (context === active) return;
+  if (context === active) {
+    ({quiz:reviewQuiz,flow:studyReview,exams:examPractice,papers:examPapers}=context);
+    return;
+  }
   active = context;
   ({byId, groups, otherTopics, sectionByRoute, indexes, examples, state,
     quiz:reviewQuiz, flow:studyReview, exams:examPractice, papers:examPapers} = active);
@@ -137,7 +172,7 @@ function safe(value) {
 }
 
 function paperImage([path, width, height], alt) {
-  const image = `<img class="quiz-paper-image" src="${safe(path)}" width="${width}" height="${height}" alt="${safe(alt)}" loading="lazy">`;
+  const image = `<img class="quiz-paper-image" src="${safe(path)}" width="${width}" height="${height}" alt="${safe(alt)}" loading="lazy" decoding="async">`;
   return `<button type="button" class="archive-zoom" data-archive-zoom aria-label="放大${safe(alt)}">${image}<span>点按放大</span></button>`;
 }
 
@@ -199,8 +234,8 @@ function studyConnections(chapter, section, noteId) {
   const matchesSection = topic => sectionByRoute.get(topic) === section && Boolean(section);
   const hasSectionExamples = examples.some(entry => matchesSection(entry.topic));
   const hasExamples = hasSectionExamples || examples.some(entry => matchesChapter(entry.topic)) ||
-    active.subject.papersIndex.some(paper => paper.questions.some(q => matchesChapter(q.topic))) ||
-    active.subject.archiveExamPapers.some(paper => paper.questions.some(q => matchesChapter(q.topic)));
+    active.subject.archiveTopics?.some(matchesChapter) || active.subject.papersIndex?.some(paper => paper.questions.some(q => matchesChapter(q.topic))) ||
+    active.subject.archiveExamPapers?.some(paper => paper.questions.some(q => matchesChapter(q.topic)));
   const hasQuiz = reviewQuiz.topics.some(matchesChapter);
   const practice = [
     document.getElementById('learn-link') && active.subject.customQuizBank.some(q => (q.conceptId || q.topic) === noteId)
@@ -492,9 +527,12 @@ function normalize(value) {
   return value.normalize('NFKC').toLowerCase().replace(/\s/g, '');
 }
 
+const exampleText=new WeakMap();
 function matches(entry, query) {
+  if(!query.trim())return true;
   const topic = byId.get(entry.topic)?.title ?? '';
-  const text = normalize(`${entry.id} ${numberedTopicTitle(entry.id, entry.title)} ${topic} ${entry.source ?? ''} ${entry.text ?? ''}`);
+  const text = exampleText.get(entry)??normalize(`${entry.id} ${numberedTopicTitle(entry.id, entry.title)} ${topic} ${entry.source ?? ''} ${entry.text ?? ''}`);
+  exampleText.set(entry,text);
   return query.trim().split(/\s+/).every(word => text.includes(normalize(word)));
 }
 
@@ -824,16 +862,137 @@ const scrollRegions = new ResizeObserver(entries => {
   }
 });
 
+const visibleRegions=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(isIntersecting&&target.isConnected)scrollRegions.observe(target);
+    else scrollRegions.unobserve(target);
+  }
+},{rootMargin:'500px'});
 const reader = createReader(main, layout);
+const routes=globalThis.courseRoutes;
+let routeTicket=0;
+function prepareRoute(id,hash){
+  const ctx=contexts.get(id);
+  if(ctx.subject.pending)return loadCourse(id);
+  if(!routes)return;
+  const r=routes[id], [page,target]=hash.split('/');
+  const tasks=[];
+  function need(file,apply){
+    if(!file||ctx.ready.has(file))return;
+    tasks.push(reviewAsset(file).then(data=>{
+      if(ctx.ready.has(file))return;
+      apply?.(data);
+      ctx.ready.add(file);
+    }));
+  }
+  const attach=(key,module)=>{
+    ctx[key]=module;
+    module.bind(main,()=>active===ctx);
+  };
+  function hydrate(items){
+    for(const q of items){
+      ctx.fullQuestions??=new Map();
+      ctx.fullQuestions.set(q.id,q);
+      const entry=ctx.byId.get(q.id);
+      Object.assign(entry,{html:q.prompt+q.choicesHtml,text:q.text,
+        solution:'<h4>答案</h4>'+q.answer+'<h4>解析</h4>'+q.solution+q.feedbackHtml});
+      const item=ctx.quiz.question?.(q.id);
+      if(item?.custom)Object.assign(item,q,{answer:0});
+    }
+  }
+  function loadPaper(data){
+    Object.assign(ctx.library.archiveSolutions,data.solutions);
+    if(data.questions)ctx.library.paperSuites.find(p=>p.id===data.paperId).questions=data.questions;
+  }
+  const fill=entries=>{
+    for(const n of entries){
+      Object.assign(ctx.byId.get(n.id),n);
+      const group=ctx.groups.find(g=>g.id===n.id);
+      if(group)group.html=n.html;
+    }
+  };
+  if(['study-review','example-topics','worked-library'].includes(page)){
+    if(!ctx.flow.view){
+      need(r.review,data=>{ctx.review=data;});
+      const pieces=ctx.notes.filter(n=>n.id==='example-topics'||(!n.difficulty&&ctx.examples.includes(n))).map(n=>n.piece);
+      for(const piece of new Set(pieces))need(ctx.subject.noteFiles[piece],fill);
+      if(!tasks.length)attach('flow',createStudyReview({...ctx.subject,...ctx.review},ctx.examples,ctx.byId,ctx.chapterByTopic));
+    }
+  }else if(['examples','worked-examples','custom-examples','papers','paper'].includes(page)){
+    if(!page.startsWith('paper'))need(r.examples,entries=>{
+      for(const [key,text] of entries)ctx.byId.get(key).text=text;
+    });
+    if(page!=='custom-examples')need(r.papers,data=>{
+      ctx.library={...ctx.subject,...data,archiveSolutions:{}};
+      attach('papers',createExamPapers(ctx.library));
+    });
+    if(page==='paper'){
+      need(r.answers);
+      if(ctx.library&&Object.hasOwn(ctx.library.paperFiles,target))need(ctx.library.paperFiles[target],loadPaper);
+    }
+  }else if(page.startsWith('quiz')){
+    need(r.quiz,data=>{
+      ctx.mathFiles=ctx.subject.mathFiles;
+      ctx.quiz=createReviewQuiz({...ctx.subject,...data},ctx.chapterByTopic);
+      for(const file of new Set(Object.values(ctx.mathFiles)))ctx.ready.delete(file);
+    });
+    if(page==='quiz-exam'){
+      if(target&&!target.startsWith('compose-'))need(r.answers);
+      need(r.papers,data=>{
+        ctx.library={...ctx.subject,...data,archiveSolutions:{}};
+        attach('papers',createExamPapers(ctx.library));
+      });
+      if(ctx.library&&ctx.mathFiles){
+        need(r.exam,bank=>{
+          ctx.library.customQuizBank=bank;
+          ctx.library.questionData=key=>ctx.fullQuestions?.get(key);
+          attach('exams',createExamPractice(ctx.library,ctx.chapterByTopic,ctx.quiz));
+        });
+        if(ctx.exams.prepare&&target){
+          for(const key of ctx.exams.prepare(target)){
+            if(Object.hasOwn(ctx.mathFiles,key))need(ctx.mathFiles[key],hydrate);
+            else{
+              const paper=key.split(':')[0].replace(/^archive-/,'');
+              if(Object.hasOwn(ctx.library.paperFiles,paper))need(ctx.library.paperFiles[paper],loadPaper);
+            }
+          }
+          if(!tasks.length)ctx.exams.restore(target);
+        }
+      }
+    }else if(ctx.mathFiles&&['quiz-small','quiz-major','quiz-result'].includes(page)){
+      const round=ctx.quiz.round;
+      const items=(page==='quiz-result'||round?.complete)?ctx.quiz.record(target??round?.id)?.missed:round?.items;
+      const files=new Set(items?.map(item=>ctx.mathFiles[item.questionId??item.reviewRoute]));
+      for(const file of files)if(typeof file==='string')need(file,hydrate);
+    }
+  }else{
+    if(Object.hasOwn(ctx.subject.mathFiles,page))need(ctx.subject.mathFiles[page],hydrate);
+    const section=ctx.sectionByRoute.get(page);
+    const keys=[page,...(section?.id===page?section.points.map(p=>p.id):[])];
+    for(const file of new Set(keys.map(k=>ctx.subject.noteFiles[ctx.byId.get(k)?.piece])))need(file,fill);
+  }
+  if(tasks.length)return Promise.all(tasks);
+}
+
 function route(resetScroll = true) {
+  visibleRegions.disconnect();
   scrollRegions.disconnect();
   const { subject, route: hash, filters } = readRoute();
-  if(hash!=='home'&&contexts.get(subject).subject.pending){
+  const ticket=++routeTicket;
+  const wait=hash!=='home'&&prepareRoute(subject,hash);
+  if(wait){
+    main.setAttribute('aria-busy','true');
     main.textContent='正在载入'+contexts.get(subject).subject.name+'…';
-    loadCourse(subject).then(()=>{if(readRoute().subject===subject)route(resetScroll);})
-      .catch(()=>{main.textContent='课程载入失败，请刷新页面或检查离线包是否完整。';});
+    wait.then(()=>{if(ticket===routeTicket)route(resetScroll);}).catch(e=>{
+      if(ticket!==routeTicket)return;
+      main.removeAttribute('aria-busy');
+      console.error(e);
+      main.innerHTML='<p role="alert">载入失败，请检查离线包是否完整。</p><button class="button">重新载入</button>';
+      main.querySelector('button').onclick=()=>route(resetScroll);
+    });
     return;
   }
+  main.removeAttribute('aria-busy');
   activate(subject);
   const id = hash === 'worked-examples' ? 'examples' : hash === 'quiz-major' ? 'quiz-small' : hash || 'home';
   const topicRoute = id.match(/^([\w-]+)\/(point-\d+)$/);
@@ -925,21 +1084,21 @@ function route(resetScroll = true) {
   const composer = main.querySelector('#exam-compose');
   if (composer) examPractice.refreshComposer(composer);
   scopeLinks(main);
-  for (const scan of main.querySelectorAll('.exam-scan')) scrollRegions.observe(scan);
+  for (const scan of main.querySelectorAll('.exam-scan')) visibleRegions.observe(scan);
   for (const formula of main.querySelectorAll('.katex-display')) {
     const wrap = document.createElement('div');
     wrap.className = 'math-scroll';
     formula.before(wrap); wrap.append(formula);
-    scrollRegions.observe(wrap);
+    visibleRegions.observe(wrap);
   }
   for (const inline of main.querySelectorAll(':not(.katex-display) > .katex')) {
-    if (!inline.closest('table, button, a')) scrollRegions.observe(inline);
+    if (!inline.closest('table, button, a')) visibleRegions.observe(inline);
   }
   for (const table of main.querySelectorAll('table')) {
     const wrap = document.createElement('div');
     wrap.className = 'table-wrap';
     table.before(wrap); wrap.append(table);
-    scrollRegions.observe(wrap);
+    visibleRegions.observe(wrap);
   }
   reader.update(entry ? hrefFor(entry.id) : '');
   document.title = id === 'home' ? siteName : (main.querySelector('h1')?.textContent ?? active.subject.name) + ' · ' + siteName;
@@ -963,7 +1122,7 @@ const searchMore = document.querySelector('#search-more');
 function showSearchPage() {
   const batch = searchEntries.slice(searchShown, searchShown + 16);
   searchResults.insertAdjacentHTML('beforeend', batch.map(({entry,context}) =>
-    row(entry, context.subject.badge + ' · ' + (context.examples.includes(entry) ? '例题' :
+    row(entry, (context.subject.badge??routes?.[context.subject.id].badge) + ' · ' + (context.examples.some(item=>item.id===entry.id) ? '例题' :
       entry.id.startsWith('study-review/') ? '题型' : entry.id.startsWith('paper/') ? '历年真题' : '笔记'), context.subject.id)
   ).join(''));
   searchShown += batch.length;
@@ -977,21 +1136,45 @@ searchMore.addEventListener('click', () => {
   showSearchPage();
   previous?.nextElementSibling?.focus();
 });
-function updateSearch() {
+let searchTicket=0,searchTimer,composing=false;
+async function updateSearch() {
+  clearTimeout(searchTimer);
+  const ticket=++searchTicket;
   const ids=searchScope.value==='all'?[...contexts.keys()]:[readRoute().subject];
-  if(ids.some(id=>contexts.get(id).subject.pending)){
-    searchResults.textContent='正在载入搜索索引…';
-    Promise.all(ids.map(loadCourse)).then(updateSearch).catch(()=>{searchResults.textContent='载入失败，请重试。';});
+  const query=search.value.trim(),keyword=normalize(query);
+  searchEntries=[];
+  searchResults.replaceChildren();
+  searchMore.hidden=true;
+  document.querySelector('#search-count').textContent='';
+
+  try{
+    await Promise.all(ids.map(async id=>{
+      if(!routes)return loadCourse(id);
+      if(query){
+        const index=await reviewAsset(routes[id].search);
+        contexts.get(id).searchIndex=index;
+      }
+    }));
+  }catch{
+    if(ticket===searchTicket){
+      searchResults.innerHTML='<p>搜索索引加载失败。</p><button class="button">重试</button>';
+      searchResults.querySelector('button').onclick=updateSearch;
+    }
     return;
   }
-  const query = search.value.trim();
-  const keyword = normalize(query);
-  const scope = searchScope.value === 'all' ? [...contexts.values()] : [contexts.get(readRoute().subject)];
-  const bySubject = scope.map(context => {
-    const entries = query ? context.notes.filter(item => !item.legacy && item.id !== 'study-navigation' &&
-      normalize(item.id + ' ' + item.title + ' ' + item.text).includes(keyword)) : context.groups.slice(0, 3);
-    entries.unshift(...context.flow.search(query));
-    if (query) entries.push(...context.papers.findQuestions(query));
+  if(ticket!==searchTicket)return;
+  const tokens=query.split(/\s+/).map(normalize);
+  const select=items=>items.filter(([, ,text])=>tokens.every(t=>text.includes(t))).map(([id,title])=>({id,title}));
+  const bySubject = ids.map(id => {
+    const context=contexts.get(id),index=context.searchIndex;
+    const entries=!query?(context.subject.pending?routes[id].shortcuts.slice():context.groups.slice(0,3)):index?[
+      ...select(index.types),...index.notes.filter(([, ,text])=>text.includes(keyword)).map(([id,title])=>({id,title})),
+      ...select(index.papers)
+    ]:[
+      ...context.flow.search(query),
+      ...context.notes.filter(item=>!item.legacy&&item.id!=='study-navigation'&&normalize(item.id+' '+item.title+' '+item.text).includes(keyword)),
+      ...context.papers.findQuestions(query)
+    ];
     if (query && context.otherTopics.points.length && normalize(context.otherTopics.title).includes(normalize(query.replace('其他','其它')))) {
       entries.unshift(context.otherTopics);
     }
@@ -1039,10 +1222,25 @@ document.querySelector('#skip-main').addEventListener('click', event => {
 document.querySelector('.search-open').addEventListener('click', openSearch);
 
 document.querySelector('#search-close').addEventListener('click', () => dialog.close());
-search.addEventListener('input', updateSearch);
+search.addEventListener('compositionstart',()=>{composing=true;++searchTicket;clearTimeout(searchTimer);});
+search.addEventListener('compositionend',()=>{composing=false;updateSearch();});
+search.addEventListener('input',event=>{
+  ++searchTicket;
+  clearTimeout(searchTimer);
+  searchResults.replaceChildren();
+  searchMore.hidden=true;
+  if(!composing&&!event.isComposing){
+    if(search.value.trim())searchTimer=setTimeout(updateSearch,90);
+    else updateSearch();
+  }
+});
 search.addEventListener('keydown', event => {
   if (event.isComposing || event.keyCode === 229) return;
-  if (event.key === 'Enter') searchResults.querySelector('a')?.click();
+  if (event.key === 'Enter'){
+    event.preventDefault();
+    const pending=updateSearch(),ticket=searchTicket;
+    pending.then(()=>{if(ticket===searchTicket&&dialog.open)searchResults.querySelector('a')?.click();});
+  }
   if (event.key === 'ArrowDown' && searchResults.firstElementChild) {
     event.preventDefault(); searchResults.firstElementChild.focus();
   }
@@ -1176,7 +1374,7 @@ window.addEventListener('hashchange', () => {
   if (dialog.open) dialog.close();
   route();
   const destination = active?.scopedExamples && readRoute().route === 'examples' ? main.querySelector('#example-results') : main;
-  destination.focus({ preventScroll: true });
+  destination?.focus({ preventScroll: true });
 });
 window.addEventListener('resize', drawCourseCovers);
 
@@ -1184,6 +1382,13 @@ const loadingCourses=new Map();
 function loadCourse(id){
   if(!contexts.get(id).subject.pending)return Promise.resolve();
   if(!loadingCourses.has(id)){
+    if(routes){
+      const task=reviewAsset(routes[id].directory).then(data=>{
+        contexts.set(id,makeSubjectContext(data));
+      }).finally(()=>loadingCourses.delete(id));
+      loadingCourses.set(id,task);
+      return task;
+    }
     const files=globalThis.coursePacks[id];
     const load=src=>new Promise((resolve,reject)=>{
       const script=document.createElement('script');

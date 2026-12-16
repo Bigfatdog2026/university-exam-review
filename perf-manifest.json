@@ -1,0 +1,1988 @@
+{
+  "calculus-search": {
+    "file": "chunks/calculus-search-720f08d8da12.js",
+    "sha256": "720f08d8da121aca0ed6685cd23b7cf3d663e413b493868020be4e72ec571ab2",
+    "bytes": 411939,
+    "gzip": 147165
+  },
+  "calculus-note-0": {
+    "file": "chunks/calculus-note-0-feb773b7535b.js",
+    "sha256": "feb773b7535b35530e38badd90d548164490cc1d8c9c414f841f14001ac4a58e",
+    "bytes": 9752,
+    "gzip": 2837
+  },
+  "calculus-note-1": {
+    "file": "chunks/calculus-note-1-bc0a582b3605.js",
+    "sha256": "bc0a582b36055115541bed417b1270dd108ab94cd5045c8fffcef2de027f8007",
+    "bytes": 5991,
+    "gzip": 1272
+  },
+  "calculus-note-2": {
+    "file": "chunks/calculus-note-2-cd7b5d673399.js",
+    "sha256": "cd7b5d6733990684df4c0ce0aba1b77c3ec1763d178e12e1f42fbb214b4da908",
+    "bytes": 480,
+    "gzip": 338
+  },
+  "calculus-note-3": {
+    "file": "chunks/calculus-note-3-afc21634d14e.js",
+    "sha256": "afc21634d14ee5eb34bd3874d6dbf5b75d2c7fa7440b0587b80c73436beff48c",
+    "bytes": 40792,
+    "gzip": 4296
+  },
+  "calculus-note-4": {
+    "file": "chunks/calculus-note-4-e60597aa0d49.js",
+    "sha256": "e60597aa0d49de0b756e4cd40c3acb78d81d3b99196a73e9ffafb1ca0f17f4b1",
+    "bytes": 81116,
+    "gzip": 7419
+  },
+  "calculus-note-5": {
+    "file": "chunks/calculus-note-5-ad125ed0de03.js",
+    "sha256": "ad125ed0de03e6b56a94fab4f1c016410616fa41852f067b3dc6ec6126548654",
+    "bytes": 87752,
+    "gzip": 8038
+  },
+  "calculus-note-6": {
+    "file": "chunks/calculus-note-6-9f1a5d1a6e2f.js",
+    "sha256": "9f1a5d1a6e2fd90eed4bfa039e626add4281f26e9b423c23b918abfb0cf59f5d",
+    "bytes": 132926,
+    "gzip": 9798
+  },
+  "calculus-note-7": {
+    "file": "chunks/calculus-note-7-9b359222cbd1.js",
+    "sha256": "9b359222cbd1319f34616e19cd8fdac59f3e86e42a199d60e58b1d267d045792",
+    "bytes": 101952,
+    "gzip": 10042
+  },
+  "calculus-note-8": {
+    "file": "chunks/calculus-note-8-99716769bdaf.js",
+    "sha256": "99716769bdaf3b4642817756bc961dd5ff11d8e697d8a8e84e0ff17945e36aac",
+    "bytes": 106540,
+    "gzip": 8326
+  },
+  "calculus-note-9": {
+    "file": "chunks/calculus-note-9-5260b1db9354.js",
+    "sha256": "5260b1db935429c5c247a8049c7622ac506dff280fce53e4e665520b0f639790",
+    "bytes": 88579,
+    "gzip": 8473
+  },
+  "calculus-note-10": {
+    "file": "chunks/calculus-note-10-359de7972818.js",
+    "sha256": "359de7972818889fb72b2d4991c8989f02ce008c8d13255abed822d095ef2863",
+    "bytes": 510,
+    "gzip": 353
+  },
+  "calculus-note-11": {
+    "file": "chunks/calculus-note-11-e2a3f7ad7c12.js",
+    "sha256": "e2a3f7ad7c12d97b28101d7173f9769a26801fe040be9d121b3e04e4743e2e62",
+    "bytes": 221646,
+    "gzip": 17012
+  },
+  "calculus-note-12": {
+    "file": "chunks/calculus-note-12-3557882eef2e.js",
+    "sha256": "3557882eef2e6ba49184531bd673d96046e861b37f64e448330163d13a39ef90",
+    "bytes": 149620,
+    "gzip": 11095
+  },
+  "calculus-note-13": {
+    "file": "chunks/calculus-note-13-fae8f8561ecc.js",
+    "sha256": "fae8f8561ecc73d1cc1505cdbb240281eb76b4eb9bbc0eacce36cc8768fd30fb",
+    "bytes": 165065,
+    "gzip": 13036
+  },
+  "calculus-note-14": {
+    "file": "chunks/calculus-note-14-6e7313f6f696.js",
+    "sha256": "6e7313f6f6964a294540eeebbc74cafb93ee3ce4d14f402d6ccea6cdb68f5f36",
+    "bytes": 151993,
+    "gzip": 10694
+  },
+  "calculus-note-15": {
+    "file": "chunks/calculus-note-15-347348c0b99d.js",
+    "sha256": "347348c0b99def0676b907c768563cdb6f701f9b4cc41dda9a0429982c694892",
+    "bytes": 230614,
+    "gzip": 15671
+  },
+  "calculus-note-16": {
+    "file": "chunks/calculus-note-16-0ab87cfa3200.js",
+    "sha256": "0ab87cfa32000e68299d6801c64d213e8f42121aab35cd4413486c392a40510c",
+    "bytes": 24718,
+    "gzip": 2376
+  },
+  "calculus-note-17": {
+    "file": "chunks/calculus-note-17-5ca2fc0ec144.js",
+    "sha256": "5ca2fc0ec1448c4ad762750a56f701f0c95c097093b66a10dfff8cb51a12eeeb",
+    "bytes": 112453,
+    "gzip": 8946
+  },
+  "calculus-note-18": {
+    "file": "chunks/calculus-note-18-c61fe929e958.js",
+    "sha256": "c61fe929e958d5b6e5908a55bbf136398e5c3158c632c8ba61c4ccd5d673eccd",
+    "bytes": 41464,
+    "gzip": 4225
+  },
+  "calculus-note-19": {
+    "file": "chunks/calculus-note-19-54c18434a6d7.js",
+    "sha256": "54c18434a6d7b3e7da32b7d18f0980dd9a92322207d14cd1b7cdeb30d28ef86a",
+    "bytes": 236245,
+    "gzip": 15499
+  },
+  "calculus-note-20": {
+    "file": "chunks/calculus-note-20-4cf8ec13d664.js",
+    "sha256": "4cf8ec13d66425bb8d3255098a06ca2b808ec42fb467c83c588571c8b4ebf394",
+    "bytes": 82820,
+    "gzip": 6992
+  },
+  "calculus-note-21": {
+    "file": "chunks/calculus-note-21-3595a3124213.js",
+    "sha256": "3595a3124213cf454f8c9db8d546fac7e2d9b0c51bea6d72ea469c63e27a7bc2",
+    "bytes": 111526,
+    "gzip": 9756
+  },
+  "calculus-note-22": {
+    "file": "chunks/calculus-note-22-5a194079900b.js",
+    "sha256": "5a194079900b5170e589de3c26f90bb75755ba8e5e882af810b556b518ac6951",
+    "bytes": 171320,
+    "gzip": 9230
+  },
+  "calculus-note-23": {
+    "file": "chunks/calculus-note-23-854c6149931b.js",
+    "sha256": "854c6149931ba5110039790638a1f62059c03c0624bf51e9ef75afc17b7bea3f",
+    "bytes": 77210,
+    "gzip": 5422
+  },
+  "calculus-note-24": {
+    "file": "chunks/calculus-note-24-08526b7e7e37.js",
+    "sha256": "08526b7e7e3798c65a20440ceeb916cd6a1e5dce465e8c72e8928efba63b599a",
+    "bytes": 167269,
+    "gzip": 13634
+  },
+  "calculus-note-25": {
+    "file": "chunks/calculus-note-25-17b3dfa9b71c.js",
+    "sha256": "17b3dfa9b71c6502d6802368b94ef3ed4612a1c0a5281090e025ebd1ef42d84c",
+    "bytes": 52653,
+    "gzip": 4597
+  },
+  "calculus-note-26": {
+    "file": "chunks/calculus-note-26-f5fdc2b96a5a.js",
+    "sha256": "f5fdc2b96a5ae1da88517d9bb7d7248ecdd3e86892516ef219516b569fc3112c",
+    "bytes": 47923,
+    "gzip": 4969
+  },
+  "calculus-note-27": {
+    "file": "chunks/calculus-note-27-f9507fcefde2.js",
+    "sha256": "f9507fcefde277474cff3b93c3198709f7e04f4e899a1a66018a30626a898244",
+    "bytes": 5311,
+    "gzip": 1886
+  },
+  "calculus-note-28": {
+    "file": "chunks/calculus-note-28-f25d8ac264b9.js",
+    "sha256": "f25d8ac264b999e469e24ceaa567fbdb301f7bcd07816da675ba4f4e6a22bb24",
+    "bytes": 72043,
+    "gzip": 6484
+  },
+  "calculus-note-29": {
+    "file": "chunks/calculus-note-29-a69a2a0e7ec6.js",
+    "sha256": "a69a2a0e7ec652e21fc945949110f484eaba2e65672292a73c2911f4188f55e1",
+    "bytes": 163985,
+    "gzip": 11192
+  },
+  "calculus-note-30": {
+    "file": "chunks/calculus-note-30-58671d71766d.js",
+    "sha256": "58671d71766d7796e76c69baf5a2c61582affe10091e7ae0e9bc5a00fffe8878",
+    "bytes": 151958,
+    "gzip": 11173
+  },
+  "calculus-note-31": {
+    "file": "chunks/calculus-note-31-2f2fc3e2849d.js",
+    "sha256": "2f2fc3e2849d8a3fa9698f2a893d9ed21c2bb618394ba2552cc3919d569d1fc3",
+    "bytes": 171102,
+    "gzip": 14141
+  },
+  "calculus-note-32": {
+    "file": "chunks/calculus-note-32-82420a520cbd.js",
+    "sha256": "82420a520cbd1bbb27dd160581fe5e29d476dffaccee36f851648419cc7f2b90",
+    "bytes": 197291,
+    "gzip": 12765
+  },
+  "calculus-note-33": {
+    "file": "chunks/calculus-note-33-0fef3e8260d1.js",
+    "sha256": "0fef3e8260d1683a5e8f4081cfb8926c1b37c16e984d06a0be3515a0bd3796d6",
+    "bytes": 198392,
+    "gzip": 12797
+  },
+  "calculus-note-34": {
+    "file": "chunks/calculus-note-34-3a6a0682b3bd.js",
+    "sha256": "3a6a0682b3bd9f2fc9d9caf626e93a42d4c72ee66fd1aa37de521b767976b299",
+    "bytes": 68264,
+    "gzip": 4936
+  },
+  "calculus-note-35": {
+    "file": "chunks/calculus-note-35-79024c201661.js",
+    "sha256": "79024c2016618e8585b719738635db88479e78e2c3c47de9a503ac2bfbe82067",
+    "bytes": 118068,
+    "gzip": 9927
+  },
+  "calculus-note-36": {
+    "file": "chunks/calculus-note-36-d639c7bdbe17.js",
+    "sha256": "d639c7bdbe17fc041552adf62c9125642efae958ab6420c20b5379cf067a532e",
+    "bytes": 176818,
+    "gzip": 10743
+  },
+  "calculus-note-37": {
+    "file": "chunks/calculus-note-37-d68328c2fa15.js",
+    "sha256": "d68328c2fa154bb6e17ca2be66792639b05c05db888320be3aeeaf4309b6e80c",
+    "bytes": 143630,
+    "gzip": 10718
+  },
+  "calculus-note-38": {
+    "file": "chunks/calculus-note-38-9be26f15283f.js",
+    "sha256": "9be26f15283fbc2454357095d3065ab9d4b018e744857cc923818a8c615df6aa",
+    "bytes": 86787,
+    "gzip": 5959
+  },
+  "calculus-note-39": {
+    "file": "chunks/calculus-note-39-ccb90debec46.js",
+    "sha256": "ccb90debec46bad2fcf8ec461bec1c9c5aa6b98080af5a19e7cbf120e277490a",
+    "bytes": 189267,
+    "gzip": 12122
+  },
+  "calculus-note-40": {
+    "file": "chunks/calculus-note-40-ceeeed8aa2e0.js",
+    "sha256": "ceeeed8aa2e0045d377213c0b6538cffe7047382f659208cc115b11b920d0f6a",
+    "bytes": 386394,
+    "gzip": 25810
+  },
+  "calculus-note-41": {
+    "file": "chunks/calculus-note-41-5e438347b3ed.js",
+    "sha256": "5e438347b3eddceff34fa7620fedc5617556b9003c2ce35f5d2b7e42f3ed2d00",
+    "bytes": 465698,
+    "gzip": 27335
+  },
+  "calculus-note-42": {
+    "file": "chunks/calculus-note-42-35e0505af29c.js",
+    "sha256": "35e0505af29cf728debcb05490e3a372d490e43842545804fe559d9532a3f521",
+    "bytes": 17804,
+    "gzip": 2944
+  },
+  "calculus-note-43": {
+    "file": "chunks/calculus-note-43-3c588d263aab.js",
+    "sha256": "3c588d263aab091d13a6d272660ab3d433706bdb3bb8e2008f994a28538cbe97",
+    "bytes": 332248,
+    "gzip": 23729
+  },
+  "calculus-note-44": {
+    "file": "chunks/calculus-note-44-6e1799a8e426.js",
+    "sha256": "6e1799a8e426e205d899b6a1ab4028264192df38ba380fa8ef8121aaef6e223d",
+    "bytes": 246509,
+    "gzip": 17634
+  },
+  "calculus-note-45": {
+    "file": "chunks/calculus-note-45-ea03e633d867.js",
+    "sha256": "ea03e633d867cdcc8872b95720e41d8ab24d76672bbedea143ce7954c5cbcc37",
+    "bytes": 229307,
+    "gzip": 16362
+  },
+  "calculus-note-46": {
+    "file": "chunks/calculus-note-46-246ef858a9ba.js",
+    "sha256": "246ef858a9ba28f53aaa2878e58e42aec5e9c4d3d0b4abadc3a48df2f8183b62",
+    "bytes": 27322,
+    "gzip": 3276
+  },
+  "calculus-note-47": {
+    "file": "chunks/calculus-note-47-56fa34941ea9.js",
+    "sha256": "56fa34941ea9fe934527ddf84ccb696f11c2b96f4895362071c9e0ffe3937082",
+    "bytes": 52736,
+    "gzip": 5023
+  },
+  "calculus-note-48": {
+    "file": "chunks/calculus-note-48-94536863f663.js",
+    "sha256": "94536863f663077225bf412f40399c81b01dc9644f58eed2bc7de85394fc2f19",
+    "bytes": 635,
+    "gzip": 392
+  },
+  "calculus-note-49": {
+    "file": "chunks/calculus-note-49-b7a20862c8a6.js",
+    "sha256": "b7a20862c8a6885ea0c4e2ecec40e85f43669caf21f6008cec32efd640b5dff3",
+    "bytes": 103317,
+    "gzip": 7217
+  },
+  "calculus-note-50": {
+    "file": "chunks/calculus-note-50-80ec708ecf86.js",
+    "sha256": "80ec708ecf86a2406b62b66ed08f6a65a762ead338a2559b4575db1afedcf7fb",
+    "bytes": 77815,
+    "gzip": 5512
+  },
+  "calculus-note-51": {
+    "file": "chunks/calculus-note-51-a20a3da32758.js",
+    "sha256": "a20a3da32758d471c15377c34e37978b282172e02e7dad58507c38f9f4030bb8",
+    "bytes": 46503,
+    "gzip": 3761
+  },
+  "calculus-note-52": {
+    "file": "chunks/calculus-note-52-0d33f1e16572.js",
+    "sha256": "0d33f1e165721c9172e69c74c323be38db287aa025c1404bb9a662db0302834c",
+    "bytes": 13117,
+    "gzip": 2722
+  },
+  "calculus-note-53": {
+    "file": "chunks/calculus-note-53-dba7833557dd.js",
+    "sha256": "dba7833557dd8ab0c9edf60a4f7638822d3233c801ae415ae4c4fbecde1e1638",
+    "bytes": 507,
+    "gzip": 324
+  },
+  "calculus-note-54": {
+    "file": "chunks/calculus-note-54-89c5c2963b46.js",
+    "sha256": "89c5c2963b460f06144909d9f29c3ec2fef9239050d3d21e70204ac6d78e79d6",
+    "bytes": 7723,
+    "gzip": 1129
+  },
+  "calculus-note-55": {
+    "file": "chunks/calculus-note-55-3b16983309c4.js",
+    "sha256": "3b16983309c42a709dbc5a4aaa2a6cf3e756f62fea47653c182efcb49055d201",
+    "bytes": 10671,
+    "gzip": 1735
+  },
+  "calculus-note-56": {
+    "file": "chunks/calculus-note-56-26fdcdfe3fc8.js",
+    "sha256": "26fdcdfe3fc8836959d5dcfffbdcc5cecf0b7aa7a9e45baf81070e369f776761",
+    "bytes": 161,
+    "gzip": 177
+  },
+  "calculus-note-57": {
+    "file": "chunks/calculus-note-57-febe62f29928.js",
+    "sha256": "febe62f29928252b3569e99eb4808da91e11d2314bd4a5a12aa451a995d83751",
+    "bytes": 6825,
+    "gzip": 2188
+  },
+  "calculus-note-58": {
+    "file": "chunks/calculus-note-58-f89650ab6938.js",
+    "sha256": "f89650ab69386d5b8a0617272de8d111a77406f506a576f4989cdc68107f4284",
+    "bytes": 4952,
+    "gzip": 1526
+  },
+  "calculus-note-59": {
+    "file": "chunks/calculus-note-59-1d78900fa367.js",
+    "sha256": "1d78900fa36791a73e901a911f792d0da0940c04bcb0165f793e7be96b51d3be",
+    "bytes": 20867,
+    "gzip": 3256
+  },
+  "calculus-note-60": {
+    "file": "chunks/calculus-note-60-260555c867fe.js",
+    "sha256": "260555c867fe1dd2cdd413b46888444ab08b3aa07508cff16171696044ca1947",
+    "bytes": 353601,
+    "gzip": 21633
+  },
+  "calculus-note-61": {
+    "file": "chunks/calculus-note-61-50cd8d97a66e.js",
+    "sha256": "50cd8d97a66edd1e732df779395866450afbf40e073509b30c3f0bfac7ac784e",
+    "bytes": 353308,
+    "gzip": 20345
+  },
+  "calculus-note-62": {
+    "file": "chunks/calculus-note-62-31a4012707e6.js",
+    "sha256": "31a4012707e63cec3535c6e187394d3b7e5bd4298e7bd9aa6137f24c91c46cee",
+    "bytes": 360215,
+    "gzip": 22968
+  },
+  "calculus-note-63": {
+    "file": "chunks/calculus-note-63-1e3fa47efa4b.js",
+    "sha256": "1e3fa47efa4be00dcce43e0a74873a4b7e4d8ee35c98b9152a9a8f07069f8c17",
+    "bytes": 362866,
+    "gzip": 23013
+  },
+  "calculus-note-64": {
+    "file": "chunks/calculus-note-64-480bbe55b5d4.js",
+    "sha256": "480bbe55b5d479011749a966bac3d0b2354846f4488289b5500220ae991e2321",
+    "bytes": 359275,
+    "gzip": 22122
+  },
+  "calculus-note-65": {
+    "file": "chunks/calculus-note-65-ba5a3cc0bcdb.js",
+    "sha256": "ba5a3cc0bcdbad5dea59567502962686575d4e89e4a6a26decfb9d3f887a11ca",
+    "bytes": 361688,
+    "gzip": 20919
+  },
+  "calculus-note-66": {
+    "file": "chunks/calculus-note-66-646a8c4076f2.js",
+    "sha256": "646a8c4076f27292d8778f52385b663d0f01b0758686fd0d84f0f20c97dbdfc4",
+    "bytes": 369258,
+    "gzip": 21983
+  },
+  "calculus-note-67": {
+    "file": "chunks/calculus-note-67-a88f9b633ff5.js",
+    "sha256": "a88f9b633ff5d869e6eec277ac74e3982829e0f784822d73cf5a0e56a2ad7b9e",
+    "bytes": 358773,
+    "gzip": 20896
+  },
+  "calculus-note-68": {
+    "file": "chunks/calculus-note-68-826cfb640bdc.js",
+    "sha256": "826cfb640bdc6b2fffcd63b111936d6fdaa36ef9e859eba21878d98fc4c067bc",
+    "bytes": 370544,
+    "gzip": 20677
+  },
+  "calculus-note-69": {
+    "file": "chunks/calculus-note-69-d5fae148cc6d.js",
+    "sha256": "d5fae148cc6dcd95bf12cc67fe8862483453ab5b338605271fb21a32870ee7bb",
+    "bytes": 371468,
+    "gzip": 23032
+  },
+  "calculus-note-70": {
+    "file": "chunks/calculus-note-70-4619c901d927.js",
+    "sha256": "4619c901d92770e312d7716572aa2526ce3e898573c82930c7d3da4e5b97e4e9",
+    "bytes": 369186,
+    "gzip": 21959
+  },
+  "calculus-note-71": {
+    "file": "chunks/calculus-note-71-85fba14a95c9.js",
+    "sha256": "85fba14a95c9dbc1d7fe60ad47c56de383623bdc14a43223f7047f5c8f1c64ff",
+    "bytes": 376759,
+    "gzip": 21046
+  },
+  "calculus-note-72": {
+    "file": "chunks/calculus-note-72-1c98397ce7f5.js",
+    "sha256": "1c98397ce7f547b7d34cce65ae65e0391aa76af10edcf6a5c0e678be957b6d8f",
+    "bytes": 93180,
+    "gzip": 6450
+  },
+  "calculus-questions-0": {
+    "file": "chunks/calculus-questions-0-9434da5b5ede.js",
+    "sha256": "9434da5b5ede3a6ebdea9c9d8fb260b99f285921eb0551cf119a3ff25b7bd6ce",
+    "bytes": 184163,
+    "gzip": 7985
+  },
+  "calculus-questions-10": {
+    "file": "chunks/calculus-questions-10-201ef3ec79ad.js",
+    "sha256": "201ef3ec79ad80e51d750615806637a1d0ba4d0c3b5cc25458889402f38edadb",
+    "bytes": 210693,
+    "gzip": 10271
+  },
+  "calculus-questions-20": {
+    "file": "chunks/calculus-questions-20-4c3684c2e460.js",
+    "sha256": "4c3684c2e46040ff25ba8d87b5791fa26a03b982f7f0447bbf273a5c6ea8aef0",
+    "bytes": 190050,
+    "gzip": 9766
+  },
+  "calculus-questions-30": {
+    "file": "chunks/calculus-questions-30-db115ff1d51a.js",
+    "sha256": "db115ff1d51a2b16f7e9f18e9c3151a5a797777cbc65110c38f4523e4d555332",
+    "bytes": 141742,
+    "gzip": 7471
+  },
+  "calculus-questions-40": {
+    "file": "chunks/calculus-questions-40-5d7978eaa9c8.js",
+    "sha256": "5d7978eaa9c8d523395affd83d2b633849f3638696583ff4e61293348312d949",
+    "bytes": 122814,
+    "gzip": 7510
+  },
+  "calculus-questions-50": {
+    "file": "chunks/calculus-questions-50-5d62ac14c534.js",
+    "sha256": "5d62ac14c534e6ad58c71c6692e396951ba0ad3e0391e08abdccba59f9911b78",
+    "bytes": 109368,
+    "gzip": 7520
+  },
+  "calculus-questions-60": {
+    "file": "chunks/calculus-questions-60-a4c31f9e330a.js",
+    "sha256": "a4c31f9e330a9da3322996edf1b1459166cdff78b23ba9194bebbf03bee87312",
+    "bytes": 165360,
+    "gzip": 8803
+  },
+  "calculus-questions-70": {
+    "file": "chunks/calculus-questions-70-d524dad88544.js",
+    "sha256": "d524dad88544fe6646124ffb3879621ffb0cb32fb628ea5b33fdede56d476be6",
+    "bytes": 125543,
+    "gzip": 8055
+  },
+  "calculus-questions-80": {
+    "file": "chunks/calculus-questions-80-523f4a45f240.js",
+    "sha256": "523f4a45f2407e39c620244f9bb6ab231fc2d23b89064244029e6057c0bf8dab",
+    "bytes": 137321,
+    "gzip": 8620
+  },
+  "calculus-questions-90": {
+    "file": "chunks/calculus-questions-90-24d891c1222f.js",
+    "sha256": "24d891c1222f19f4209646be3c3db0bc1b66e20cb1bd36262f936f7669481ecc",
+    "bytes": 153492,
+    "gzip": 9919
+  },
+  "calculus-questions-100": {
+    "file": "chunks/calculus-questions-100-aca599fcfbe4.js",
+    "sha256": "aca599fcfbe45633884a245f48c2539c74746d6458dc1b89e0ac06a2471f5987",
+    "bytes": 120484,
+    "gzip": 7315
+  },
+  "calculus-questions-110": {
+    "file": "chunks/calculus-questions-110-a9e224cbf8ed.js",
+    "sha256": "a9e224cbf8ed191530c74c00d84331356865d15069f975f0a3162aecac7b409d",
+    "bytes": 110785,
+    "gzip": 6056
+  },
+  "calculus-questions-120": {
+    "file": "chunks/calculus-questions-120-bc3f9d7bf5f1.js",
+    "sha256": "bc3f9d7bf5f1e2650207ff4c0f168b5a4a15c0b4ba0d69a7664e83ec3a6e451d",
+    "bytes": 104588,
+    "gzip": 6881
+  },
+  "calculus-questions-130": {
+    "file": "chunks/calculus-questions-130-0bcb8b6d5791.js",
+    "sha256": "0bcb8b6d57915f95685f0dc6c740c0f1a7d8f82be64753d6d3b15cdff8a08850",
+    "bytes": 108296,
+    "gzip": 7453
+  },
+  "calculus-questions-140": {
+    "file": "chunks/calculus-questions-140-d3a7f2ad806d.js",
+    "sha256": "d3a7f2ad806dd924cb784bcaba0c728a1b1916db50b0745cfc2333434ce38e8b",
+    "bytes": 223584,
+    "gzip": 14165
+  },
+  "calculus-questions-150": {
+    "file": "chunks/calculus-questions-150-3de4444ee23c.js",
+    "sha256": "3de4444ee23cc289560f25bb4b9b79d3afaffab42d5fcb495a474b81acb966ae",
+    "bytes": 213988,
+    "gzip": 12067
+  },
+  "calculus-questions-160": {
+    "file": "chunks/calculus-questions-160-4c83c0ca3a2e.js",
+    "sha256": "4c83c0ca3a2e39dc1b36d66480507d6c1bac82491daf481532e829f394596f47",
+    "bytes": 206313,
+    "gzip": 12077
+  },
+  "calculus-questions-170": {
+    "file": "chunks/calculus-questions-170-12fa84042bf2.js",
+    "sha256": "12fa84042bf2b12ec7c5dfd1f283947fdc55ae8fac2d92b36fd7054227625097",
+    "bytes": 197735,
+    "gzip": 9933
+  },
+  "calculus-questions-180": {
+    "file": "chunks/calculus-questions-180-a18e9f566720.js",
+    "sha256": "a18e9f5667200c079385f9e6ff96cdd2333e04a56994c73dcf5f397a3cbabd53",
+    "bytes": 243942,
+    "gzip": 13419
+  },
+  "calculus-questions-190": {
+    "file": "chunks/calculus-questions-190-9f82e29be23c.js",
+    "sha256": "9f82e29be23cba9cb3174aa560db40ae3aa1b8ca306f25dd033b644dde8b05da",
+    "bytes": 199781,
+    "gzip": 11375
+  },
+  "calculus-questions-200": {
+    "file": "chunks/calculus-questions-200-021f9a102abf.js",
+    "sha256": "021f9a102abf3a7e035b1a36fe5c6e33df9d686cd4681e40e3c674ea220c8e69",
+    "bytes": 229811,
+    "gzip": 12968
+  },
+  "calculus-questions-210": {
+    "file": "chunks/calculus-questions-210-b52f923976c0.js",
+    "sha256": "b52f923976c0acc4d7ac2e97e9002165d82f0b6e3cdafd931e4b50db248b2c63",
+    "bytes": 242522,
+    "gzip": 12956
+  },
+  "calculus-questions-220": {
+    "file": "chunks/calculus-questions-220-ab2f575e0634.js",
+    "sha256": "ab2f575e06346a0fd1a5415dbfb4d16820fe4bdef73e2540b6a1e0e2d337172f",
+    "bytes": 249536,
+    "gzip": 12359
+  },
+  "calculus-questions-230": {
+    "file": "chunks/calculus-questions-230-91009358a31f.js",
+    "sha256": "91009358a31f979c7bec9cc629c664e95945c12d63507d4e14ae5ebcec773d17",
+    "bytes": 213880,
+    "gzip": 12676
+  },
+  "calculus-questions-240": {
+    "file": "chunks/calculus-questions-240-463e1c3dea0c.js",
+    "sha256": "463e1c3dea0ceab346e5613ebd24e576520e55bbdacd1cfe1dc793747b046efa",
+    "bytes": 161249,
+    "gzip": 9919
+  },
+  "calculus-questions-250": {
+    "file": "chunks/calculus-questions-250-8dc70be595a7.js",
+    "sha256": "8dc70be595a791b9cba743490a54fd0e6b124972e3d32f894b72be332da67257",
+    "bytes": 194429,
+    "gzip": 11356
+  },
+  "calculus-questions-260": {
+    "file": "chunks/calculus-questions-260-20674c955d83.js",
+    "sha256": "20674c955d8316346396ffa99d94e46d035406bd5b8e94a21d10eb156b23fb66",
+    "bytes": 219806,
+    "gzip": 11961
+  },
+  "calculus-questions-270": {
+    "file": "chunks/calculus-questions-270-73cda89f8027.js",
+    "sha256": "73cda89f8027efc28b0b6b259e5e4e66c71fbdc4d62795669d112bf5065490e6",
+    "bytes": 246888,
+    "gzip": 11218
+  },
+  "calculus-questions-280": {
+    "file": "chunks/calculus-questions-280-6cfc061a1d2d.js",
+    "sha256": "6cfc061a1d2ddcb23dcefcaecd916053ee6d3b56da652b3363434df5822773b0",
+    "bytes": 175614,
+    "gzip": 9384
+  },
+  "calculus-questions-290": {
+    "file": "chunks/calculus-questions-290-3cc48b3d3f79.js",
+    "sha256": "3cc48b3d3f7929463a2a63f205b6eedc1107361eddbb3a76a2f536d2964e0eef",
+    "bytes": 220475,
+    "gzip": 11333
+  },
+  "calculus-directory": {
+    "file": "chunks/calculus-directory-638957d2ddda.js",
+    "sha256": "638957d2ddda2d334142699cc908dd8be63f68c8b2e2779c0df603d2d5bf5ebf",
+    "bytes": 165439,
+    "gzip": 23996
+  },
+  "calculus-quiz": {
+    "file": "chunks/calculus-quiz-dee70184276e.js",
+    "sha256": "dee70184276e627c4f0885381d40621e2d37859186f34a5f1378fa21372137fb",
+    "bytes": 195772,
+    "gzip": 19107
+  },
+  "calculus-examples": {
+    "file": "chunks/calculus-examples-bc52d4d8f3bb.js",
+    "sha256": "bc52d4d8f3bb5b32a6a5b413589cbcc68345caa47e4f215242f46f4725514f93",
+    "bytes": 175126,
+    "gzip": 60804
+  },
+  "calculus-review": {
+    "file": "chunks/calculus-review-ebf692789a9f.js",
+    "sha256": "ebf692789a9f27fce88c217580bfa44dc94c25470498f65f24a80ac9c7624d3f",
+    "bytes": 271192,
+    "gzip": 21368
+  },
+  "calculus-paper-engineering-analysis-midterm-2026": {
+    "file": "chunks/calculus-paper-engineering-analysis-midterm-2026-a785d6f3e6dc.js",
+    "sha256": "a785d6f3e6dcf1ea75036e191e58fb070efd32d10e32367d1d1e203b00c3f87f",
+    "bytes": 414531,
+    "gzip": 22977
+  },
+  "calculus-paper-mathematical-analysis-midterm-2026": {
+    "file": "chunks/calculus-paper-mathematical-analysis-midterm-2026-b3dbb443481e.js",
+    "sha256": "b3dbb443481e6e975bd003715051d8a0dc41ff534ea9933d3ae38f41b4cc3dc4",
+    "bytes": 290212,
+    "gzip": 16897
+  },
+  "calculus-paper-advanced-mathematics-a-midterm-2026": {
+    "file": "chunks/calculus-paper-advanced-mathematics-a-midterm-2026-f7c2a6741923.js",
+    "sha256": "f7c2a67419239eba35a8c7fcda5d7fc2d07690a57a490cd065efd7d80cfde6b2",
+    "bytes": 199120,
+    "gzip": 10517
+  },
+  "calculus-paper-1": {
+    "file": "chunks/calculus-paper-1-2539ca32da9f.js",
+    "sha256": "2539ca32da9fd1a1299928cee97c1c9c1079d28e83e9fb6e3f4645003d50a3ab",
+    "bytes": 97029,
+    "gzip": 7465
+  },
+  "calculus-paper-2": {
+    "file": "chunks/calculus-paper-2-597dfdaddbb2.js",
+    "sha256": "597dfdaddbb27a959b48c167fc9c3fa43687c6fdc940b025007e21cd64bae7d9",
+    "bytes": 110525,
+    "gzip": 7321
+  },
+  "calculus-paper-3": {
+    "file": "chunks/calculus-paper-3-5f4f572ed871.js",
+    "sha256": "5f4f572ed871fbe24d78b8495229487048e4837bfef47bff308d392b2ee236e8",
+    "bytes": 92214,
+    "gzip": 6015
+  },
+  "calculus-paper-4": {
+    "file": "chunks/calculus-paper-4-04eac0aad936.js",
+    "sha256": "04eac0aad936fc26797473a9fbd6740f7fa08044177fd70256ccee0b16663e57",
+    "bytes": 95195,
+    "gzip": 5772
+  },
+  "calculus-paper-5": {
+    "file": "chunks/calculus-paper-5-b6d68600b1c7.js",
+    "sha256": "b6d68600b1c7f90340bb8da0589fd4aa27e75f286461c7fc5b56b293cbf8bec3",
+    "bytes": 89881,
+    "gzip": 5716
+  },
+  "calculus-paper-6": {
+    "file": "chunks/calculus-paper-6-e5f1f82c9f0c.js",
+    "sha256": "e5f1f82c9f0cf242063c5318c9878f0a1852855061e0ee28eeb0dfb635e98958",
+    "bytes": 89444,
+    "gzip": 6177
+  },
+  "calculus-paper-7": {
+    "file": "chunks/calculus-paper-7-191903a1640a.js",
+    "sha256": "191903a1640a268d78d5ff949a4d786621d36fa64cf2617962c99cfb37af5c21",
+    "bytes": 93119,
+    "gzip": 5884
+  },
+  "calculus-paper-8": {
+    "file": "chunks/calculus-paper-8-176666df5d1e.js",
+    "sha256": "176666df5d1ec857ce79c0bdcbe8f281cf02a561d92b881aaf7caee3e8b8badd",
+    "bytes": 107620,
+    "gzip": 6854
+  },
+  "calculus-paper-9": {
+    "file": "chunks/calculus-paper-9-9c4627cb0659.js",
+    "sha256": "9c4627cb06591af0906f9df1b164274591cc79c79f8bf09f006059ababd95650",
+    "bytes": 161263,
+    "gzip": 10009
+  },
+  "calculus-paper-10": {
+    "file": "chunks/calculus-paper-10-e57174eec4e4.js",
+    "sha256": "e57174eec4e466f1fea9432dc3598d59b920437feb6fd7bc8566048cd7970d32",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-11": {
+    "file": "chunks/calculus-paper-11-8fa8415fcfea.js",
+    "sha256": "8fa8415fcfeaaaa6de8a4552ce8014d424409b08576cc4eb53f79e67747292fa",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-12": {
+    "file": "chunks/calculus-paper-12-fc99013c58cb.js",
+    "sha256": "fc99013c58cb4d365097967ad7c4860b8c2ae88cced612c35060c9e69b39e772",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-13": {
+    "file": "chunks/calculus-paper-13-26d85d9551a6.js",
+    "sha256": "26d85d9551a68dea66f992f2393ac9ccad0298d41a19589212a0bd19d9b3bbcc",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-20": {
+    "file": "chunks/calculus-paper-20-ef360d42f228.js",
+    "sha256": "ef360d42f228a8d56d6060c7af31229ef42747ff752d09ec2935050b003d4c41",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-21": {
+    "file": "chunks/calculus-paper-21-faa519e2007b.js",
+    "sha256": "faa519e2007b1606598d429b3f0a455c966c042e984a4b766f1c2335ae64764d",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-22": {
+    "file": "chunks/calculus-paper-22-0c746c456b5d.js",
+    "sha256": "0c746c456b5d08814b32093c5ce989f18d085f80367344cf742f43c8bf0a6936",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-23": {
+    "file": "chunks/calculus-paper-23-d0977a510de6.js",
+    "sha256": "d0977a510de6803879f3264b0abf82b264b753e222fb0f97fa8b11883028753c",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-24": {
+    "file": "chunks/calculus-paper-24-5b5a5fd72674.js",
+    "sha256": "5b5a5fd7267491ef3874611729a244a11cf0a14247117c5ee390128e3d01552f",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-25": {
+    "file": "chunks/calculus-paper-25-991cb0fe7c66.js",
+    "sha256": "991cb0fe7c665b59407f1646c5b84de9613c9a0f913753838243d45db703dd2f",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-26": {
+    "file": "chunks/calculus-paper-26-b13e0780bb0a.js",
+    "sha256": "b13e0780bb0a7c712fd85f66d3775a53445b3d9b2a45c9a71b870970dd70069f",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-27": {
+    "file": "chunks/calculus-paper-27-c4b008339488.js",
+    "sha256": "c4b00833948867905080eb3c91dfc91f2674585e0af7551f868e1b368abfac87",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-41": {
+    "file": "chunks/calculus-paper-41-e1e7b2db8546.js",
+    "sha256": "e1e7b2db8546869cbf9dad4fcea4fa7d601fe7ffb60643cbe1690e3e80a6cec6",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-42": {
+    "file": "chunks/calculus-paper-42-b6f3c10f491c.js",
+    "sha256": "b6f3c10f491c1a7819d170c96bf56c461e8aedef3ed8f300e828e72a2a6c02c0",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-43": {
+    "file": "chunks/calculus-paper-43-00f8593fe806.js",
+    "sha256": "00f8593fe8062a2d26cec22a305e26155fcf1f38bad00f4e12ea21117102d28b",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-44": {
+    "file": "chunks/calculus-paper-44-e6595752812d.js",
+    "sha256": "e6595752812db93c0b13e3f12a7a168343810b74281904977ffd6dd7d5dd5a9f",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-45": {
+    "file": "chunks/calculus-paper-45-873b80b486b3.js",
+    "sha256": "873b80b486b3a17cb1da68d3aecbcff6935d2eaecaa68f1e1912d4af8825efdb",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-46": {
+    "file": "chunks/calculus-paper-46-c4c32569222d.js",
+    "sha256": "c4c32569222d5f8928fa78ad078a7d05e60b7add161699fd76a28c1b93bc6e27",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-47": {
+    "file": "chunks/calculus-paper-47-537cbae2abd7.js",
+    "sha256": "537cbae2abd7900d1c6af13c015bf81e55dae34c4ca79630628f8db23e32d109",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-48": {
+    "file": "chunks/calculus-paper-48-c50ef466b7bd.js",
+    "sha256": "c50ef466b7bd3c8afe5ac445e7287846c43aa94fca5cfad1894f65c5622c8623",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-49": {
+    "file": "chunks/calculus-paper-49-07f585e20f2e.js",
+    "sha256": "07f585e20f2e4fe7d0f45da30670e1309afba83c6cb6d86280293ee51c69f01f",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-50": {
+    "file": "chunks/calculus-paper-50-f18994729878.js",
+    "sha256": "f18994729878ea85d15cfd667a64c9cd26b37cac6ee2e57fec2f7ed7f4915033",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-51": {
+    "file": "chunks/calculus-paper-51-f3edab199926.js",
+    "sha256": "f3edab1999266d4d75793eb0c177e5ca1097320e7c6112833c895f104fcb0d9e",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-61": {
+    "file": "chunks/calculus-paper-61-e2aa75233b3b.js",
+    "sha256": "e2aa75233b3b799591052c0f42942880f827bb75d6632a3a210638a4f5bab6bf",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-62": {
+    "file": "chunks/calculus-paper-62-fbc3f15c7fdc.js",
+    "sha256": "fbc3f15c7fdc93fdc519e179278bf698dc4be70dcfe5261bc73041e67c6ec88f",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-63": {
+    "file": "chunks/calculus-paper-63-2413bd51e01c.js",
+    "sha256": "2413bd51e01cdfc39ed5cabca979f8f010dc851f57fd938c989a7aec30d9c89f",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-64": {
+    "file": "chunks/calculus-paper-64-347173ef4335.js",
+    "sha256": "347173ef43351276579b3e6cd96ca21e77f6c7390a67322863fd36fce2db6b4a",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-65": {
+    "file": "chunks/calculus-paper-65-f20b7fb990e9.js",
+    "sha256": "f20b7fb990e92ea5cfea23aeda551af42e93d143f74c9f396e4043535487fee4",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-66": {
+    "file": "chunks/calculus-paper-66-c77ccbf242a7.js",
+    "sha256": "c77ccbf242a7f6a6b5a3eed9cd727d42b5a90b170fb0317525811d221b583925",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-67": {
+    "file": "chunks/calculus-paper-67-fd672b1c274f.js",
+    "sha256": "fd672b1c274f56b64b6e03e9a3b8d575865f4ee5b46b3b7ebcebd99640338498",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-68": {
+    "file": "chunks/calculus-paper-68-0f0748425546.js",
+    "sha256": "0f07484255460352c5bd6249a6ae216070950e02aec2d5795bb00e1a779b58c6",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-69": {
+    "file": "chunks/calculus-paper-69-72ade3bde867.js",
+    "sha256": "72ade3bde8677779eddc79aa167057e668fe322b469aa7528d93e7a786974cd5",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-70": {
+    "file": "chunks/calculus-paper-70-6ef5e1fa92df.js",
+    "sha256": "6ef5e1fa92df725b2683c389b1fbb680abe1f1e9494044dc2824b812e1433d6a",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-71": {
+    "file": "chunks/calculus-paper-71-0d2a3ca663d5.js",
+    "sha256": "0d2a3ca663d5a61ff5ca980c6c0c330edffa30261090463f2e13ca7cce08fd87",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-72": {
+    "file": "chunks/calculus-paper-72-cb821cbd14e1.js",
+    "sha256": "cb821cbd14e1c5deecd91edbe32a499f7bd29f16ba133d7f623fac5b1cd6eb63",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-73": {
+    "file": "chunks/calculus-paper-73-9fbfbf8ecb2b.js",
+    "sha256": "9fbfbf8ecb2be359c26ca07e8361172c4c321fedce690a5d85878a9645850043",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-74": {
+    "file": "chunks/calculus-paper-74-7c1615c1dea3.js",
+    "sha256": "7c1615c1dea35d4404f6b1f66e8ec84c47e654870150b1896ea5c58ebeeecea3",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-75": {
+    "file": "chunks/calculus-paper-75-cce5ecab6ff4.js",
+    "sha256": "cce5ecab6ff4dbbbb7b4b35992ee95ede96c787d108e14b24696d6eadc5fde76",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-76": {
+    "file": "chunks/calculus-paper-76-24049b683f94.js",
+    "sha256": "24049b683f946b9dfc07cf8f6275451f7a8bf76c99b581934fd3f2878b7dd9e4",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-77": {
+    "file": "chunks/calculus-paper-77-c31716a929df.js",
+    "sha256": "c31716a929df66482ef49616b3cbf56bd99c90fa2294eaaa11f81e92c29ba300",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-paper-78": {
+    "file": "chunks/calculus-paper-78-25ea62ccbb45.js",
+    "sha256": "25ea62ccbb454f688e4787e48847cc1ffdb4fd865a585496e4745d94834df495",
+    "bytes": 102,
+    "gzip": 113
+  },
+  "calculus-papers": {
+    "file": "chunks/calculus-papers-dc03ede60a69.js",
+    "sha256": "dc03ede60a6920be94ba11127f955f86abbf31faf48cfb6184cff2ecb61fbed6",
+    "bytes": 391171,
+    "gzip": 30354
+  },
+  "calculus-exam": {
+    "file": "chunks/calculus-exam-dcd3be6a0cde.js",
+    "sha256": "dcd3be6a0cdea73cb0222d15cce33ee63d8605aa2267dfb4faa63afc5a8af7e6",
+    "bytes": 123576,
+    "gzip": 37173
+  },
+  "linalg-search": {
+    "file": "chunks/linalg-search-3bdcc32f7c25.js",
+    "sha256": "3bdcc32f7c25f81a70777f4534f87d43a17e42866f84977e842c537fc02e10fe",
+    "bytes": 490500,
+    "gzip": 148373
+  },
+  "linalg-note-0": {
+    "file": "chunks/linalg-note-0-1490e2f3297c.js",
+    "sha256": "1490e2f3297c0054f1807356548e06e45b433380384745c1c660074ec48f9add",
+    "bytes": 2875,
+    "gzip": 1210
+  },
+  "linalg-note-1": {
+    "file": "chunks/linalg-note-1-1d376b788d01.js",
+    "sha256": "1d376b788d01a273a695814c4904fcfba847fe0c0c7a47e226eaaa840a7cf261",
+    "bytes": 1580,
+    "gzip": 762
+  },
+  "linalg-note-2": {
+    "file": "chunks/linalg-note-2-7d2e4342134b.js",
+    "sha256": "7d2e4342134bc0fe0cc4c605f0565b2ba003969be90c7f5377adc60e4ada334e",
+    "bytes": 79738,
+    "gzip": 5834
+  },
+  "linalg-note-3": {
+    "file": "chunks/linalg-note-3-1fbe17c2456a.js",
+    "sha256": "1fbe17c2456a4e40d7c9beacbe0afe6c03674c3e1be2588d3251abe368158c67",
+    "bytes": 3878,
+    "gzip": 1080
+  },
+  "linalg-note-4": {
+    "file": "chunks/linalg-note-4-85d13a158318.js",
+    "sha256": "85d13a158318d3c8af61970590c546c02ce8f58397eecdc9763e78858f9cdcee",
+    "bytes": 532931,
+    "gzip": 40596
+  },
+  "linalg-note-5": {
+    "file": "chunks/linalg-note-5-d9daefbcfdbb.js",
+    "sha256": "d9daefbcfdbb48fbc593642cdd4e057028d03599059db6b58c7883d59fc401f2",
+    "bytes": 62492,
+    "gzip": 5381
+  },
+  "linalg-note-6": {
+    "file": "chunks/linalg-note-6-c09771093ad4.js",
+    "sha256": "c09771093ad4dda3c6b81a608e1329375fd81bb6cda775d89a4643918b7ca3a3",
+    "bytes": 258871,
+    "gzip": 18423
+  },
+  "linalg-note-7": {
+    "file": "chunks/linalg-note-7-c04cbc7fbdfa.js",
+    "sha256": "c04cbc7fbdfae7ddba9997a1b1d80f842aee91ddbe50a6ed17a70ca965ccee00",
+    "bytes": 313138,
+    "gzip": 18079
+  },
+  "linalg-note-8": {
+    "file": "chunks/linalg-note-8-9d2193137723.js",
+    "sha256": "9d2193137723f78e826e8c11677cd1b75e20d8a5fb3eca4a630e1403fd4449a7",
+    "bytes": 439097,
+    "gzip": 30183
+  },
+  "linalg-note-9": {
+    "file": "chunks/linalg-note-9-e0a8ac6b57e6.js",
+    "sha256": "e0a8ac6b57e63b87121a9b5b7857656b17640089c2e6819f6e8deaa72e700b0b",
+    "bytes": 106720,
+    "gzip": 7970
+  },
+  "linalg-note-10": {
+    "file": "chunks/linalg-note-10-c6d6378a3507.js",
+    "sha256": "c6d6378a35079b71a3cf92f2efe4cca5d78228240a8041754e09ae6194c8c784",
+    "bytes": 608654,
+    "gzip": 41538
+  },
+  "linalg-note-11": {
+    "file": "chunks/linalg-note-11-1838456209da.js",
+    "sha256": "1838456209da26a655fea2e1844ca5de895900a7821da279af588cb824e3f392",
+    "bytes": 352752,
+    "gzip": 21727
+  },
+  "linalg-note-12": {
+    "file": "chunks/linalg-note-12-d5b0dc91274b.js",
+    "sha256": "d5b0dc91274bc82350902d776d8a5ccd5fc7706731ecf427a23e1d09ea52b1f8",
+    "bytes": 22365,
+    "gzip": 3083
+  },
+  "linalg-note-13": {
+    "file": "chunks/linalg-note-13-5db145c340df.js",
+    "sha256": "5db145c340dfaf94b3385d2b2f32c1fb0f75fb0928e986ec1f90bbe608707d9e",
+    "bytes": 116811,
+    "gzip": 9690
+  },
+  "linalg-note-14": {
+    "file": "chunks/linalg-note-14-87e313256152.js",
+    "sha256": "87e313256152713dc6d915571e52dd55520e670c6d3d3d9ce940825d6bcb8f06",
+    "bytes": 34965,
+    "gzip": 3358
+  },
+  "linalg-note-15": {
+    "file": "chunks/linalg-note-15-63f097839acf.js",
+    "sha256": "63f097839acfd2b8fd1ae5acfed3e201372a71d3a58fca7af2324595303c95d0",
+    "bytes": 4847,
+    "gzip": 1374
+  },
+  "linalg-note-16": {
+    "file": "chunks/linalg-note-16-f8c829b46ae6.js",
+    "sha256": "f8c829b46ae643c868234182fd1cf1b62c1083a025028e9891a9fc5176631df3",
+    "bytes": 1702,
+    "gzip": 739
+  },
+  "linalg-note-17": {
+    "file": "chunks/linalg-note-17-aed3a123c811.js",
+    "sha256": "aed3a123c811238fa0ef1138490209d967abdc81c8cbe3a6b69093159559012b",
+    "bytes": 16847,
+    "gzip": 2059
+  },
+  "linalg-note-18": {
+    "file": "chunks/linalg-note-18-d079325372ad.js",
+    "sha256": "d079325372adf55726a4ba564cb7fb5f18fbf6b5d6b770865c3065a7d50c24d1",
+    "bytes": 175787,
+    "gzip": 14660
+  },
+  "linalg-note-19": {
+    "file": "chunks/linalg-note-19-b6e065a61db8.js",
+    "sha256": "b6e065a61db89be914bd70bf77e0f18622becda9cc2e7439abd7a869bf77e1f2",
+    "bytes": 155538,
+    "gzip": 10171
+  },
+  "linalg-note-20": {
+    "file": "chunks/linalg-note-20-1fd47e3a39c4.js",
+    "sha256": "1fd47e3a39c4628930594d22498f0e804a617cfde8955ba3943737ae261e818a",
+    "bytes": 351136,
+    "gzip": 28075
+  },
+  "linalg-note-21": {
+    "file": "chunks/linalg-note-21-23e43575996a.js",
+    "sha256": "23e43575996a9e543d69d728951fc716f59d70a1eaf842a7e1685dc97ae30ded",
+    "bytes": 223696,
+    "gzip": 14379
+  },
+  "linalg-note-22": {
+    "file": "chunks/linalg-note-22-d796abda09d3.js",
+    "sha256": "d796abda09d3ef60ebb6ff5a04523ad1736b933556833344bfa50cc572df16d9",
+    "bytes": 218795,
+    "gzip": 15571
+  },
+  "linalg-note-23": {
+    "file": "chunks/linalg-note-23-e57a571cf0a7.js",
+    "sha256": "e57a571cf0a751896dba0187ccc919895b9e6a789d23fd72b57b454a9badb731",
+    "bytes": 165818,
+    "gzip": 11841
+  },
+  "linalg-note-24": {
+    "file": "chunks/linalg-note-24-df5af837f8cb.js",
+    "sha256": "df5af837f8cbfbd9ca315a6e4c537badd3075a1b113bf1a58193ed623f20c3da",
+    "bytes": 95507,
+    "gzip": 7228
+  },
+  "linalg-note-25": {
+    "file": "chunks/linalg-note-25-7cbb829698be.js",
+    "sha256": "7cbb829698be316a84d0110450a4192703645068689b17dbbbf909f06605f8f2",
+    "bytes": 150809,
+    "gzip": 11350
+  },
+  "linalg-note-26": {
+    "file": "chunks/linalg-note-26-39c8fbf6da68.js",
+    "sha256": "39c8fbf6da68f16c36d663b770f6cc97b46ef988d2bcc581dc2dde802311977f",
+    "bytes": 136660,
+    "gzip": 11150
+  },
+  "linalg-note-27": {
+    "file": "chunks/linalg-note-27-9effa1fd5c41.js",
+    "sha256": "9effa1fd5c41c32a24973434a06717e933818d890c7cd44d1463b5aef2f9a166",
+    "bytes": 24345,
+    "gzip": 2808
+  },
+  "linalg-note-28": {
+    "file": "chunks/linalg-note-28-23e42cdd13ae.js",
+    "sha256": "23e42cdd13aefc8f6d00d6f46fc563ba22f813f97c9fe86c2a8166381c75e8dd",
+    "bytes": 159599,
+    "gzip": 11975
+  },
+  "linalg-note-29": {
+    "file": "chunks/linalg-note-29-57114c658bc0.js",
+    "sha256": "57114c658bc04128ab5af53cce52c986040ec300aec40baa8f73cd8a2f9b69d8",
+    "bytes": 57369,
+    "gzip": 4081
+  },
+  "linalg-note-30": {
+    "file": "chunks/linalg-note-30-966b26e2f642.js",
+    "sha256": "966b26e2f64283271550d5c805f521d604cc131c2b7368c1316d5a0ee86bde2d",
+    "bytes": 4171,
+    "gzip": 1558
+  },
+  "linalg-note-31": {
+    "file": "chunks/linalg-note-31-bce20fb37f87.js",
+    "sha256": "bce20fb37f87606f77b981149d11616f241ef561bd406160f7650953d3ef20e3",
+    "bytes": 42270,
+    "gzip": 4102
+  },
+  "linalg-note-32": {
+    "file": "chunks/linalg-note-32-a018c690e463.js",
+    "sha256": "a018c690e4632b12113a3605ac16c4a9782d8fcecdde4b3544828d9042a3da21",
+    "bytes": 110937,
+    "gzip": 5625
+  },
+  "linalg-note-33": {
+    "file": "chunks/linalg-note-33-602884cce040.js",
+    "sha256": "602884cce040954ad9c819a2a033cd16f72af0255935eb4e2e5d60cf728f3acf",
+    "bytes": 77914,
+    "gzip": 7121
+  },
+  "linalg-note-34": {
+    "file": "chunks/linalg-note-34-75b779c32b69.js",
+    "sha256": "75b779c32b69670d46720655dee0b2f475c4f3f7017b28fbf85b6ae2c751ddd8",
+    "bytes": 193676,
+    "gzip": 12890
+  },
+  "linalg-note-35": {
+    "file": "chunks/linalg-note-35-809db7772b6a.js",
+    "sha256": "809db7772b6a01a120febdad0b470f7f87d90457df20c3bbc82adba73616d1ed",
+    "bytes": 53228,
+    "gzip": 4764
+  },
+  "linalg-note-36": {
+    "file": "chunks/linalg-note-36-94e61b464b89.js",
+    "sha256": "94e61b464b899ef2e0b6cf0b3be70a16bcad41e10a0ec2ba7af5c6c676aa8ba2",
+    "bytes": 2159,
+    "gzip": 990
+  },
+  "linalg-note-37": {
+    "file": "chunks/linalg-note-37-2319d8e61528.js",
+    "sha256": "2319d8e615281fdd7f61e9e825f48847be96220f4b501f6d513623a2a3a1e342",
+    "bytes": 13620,
+    "gzip": 2312
+  },
+  "linalg-note-38": {
+    "file": "chunks/linalg-note-38-c716763922e9.js",
+    "sha256": "c716763922e95a0a45b9c15c637c24c3e92b1d1031aced6f265d4e81952602f4",
+    "bytes": 161894,
+    "gzip": 13610
+  },
+  "linalg-note-39": {
+    "file": "chunks/linalg-note-39-7a97e6959805.js",
+    "sha256": "7a97e69598055ad8faaf0ad50a54b2effe3ca656fd9a43a95e64a6634ec980b7",
+    "bytes": 126005,
+    "gzip": 9692
+  },
+  "linalg-note-40": {
+    "file": "chunks/linalg-note-40-f083326aabe4.js",
+    "sha256": "f083326aabe4e23fae64386567affc04362b80868d6a892ec80af0e6c9a34a38",
+    "bytes": 75382,
+    "gzip": 6741
+  },
+  "linalg-note-41": {
+    "file": "chunks/linalg-note-41-91084777e5ea.js",
+    "sha256": "91084777e5ea3f6d18ba9e9e12923c190c0cf4002b9d5f5681f3dc02e3d13c08",
+    "bytes": 156203,
+    "gzip": 12170
+  },
+  "linalg-note-42": {
+    "file": "chunks/linalg-note-42-177342a86d91.js",
+    "sha256": "177342a86d914fb1022b40389b0bc2d59d05d1cedf09ad45bf9c5576fd32dcf8",
+    "bytes": 101510,
+    "gzip": 9052
+  },
+  "linalg-note-43": {
+    "file": "chunks/linalg-note-43-839556e4a19a.js",
+    "sha256": "839556e4a19a44361ad637fb65aa581dbdde3e7b3c90fdf3418b5bd99ac1dab4",
+    "bytes": 123668,
+    "gzip": 9618
+  },
+  "linalg-note-44": {
+    "file": "chunks/linalg-note-44-0c3e96116188.js",
+    "sha256": "0c3e96116188a0426d53c3a2813331ab75bcc02aa804cf2f0035d5ad9d59409a",
+    "bytes": 12421,
+    "gzip": 1997
+  },
+  "linalg-note-45": {
+    "file": "chunks/linalg-note-45-278a1f0d08e8.js",
+    "sha256": "278a1f0d08e84dc71a425f6238a770eb3efd759a800d021c42aad7cfb6e8045a",
+    "bytes": 115814,
+    "gzip": 8948
+  },
+  "linalg-note-46": {
+    "file": "chunks/linalg-note-46-c680a8435d7e.js",
+    "sha256": "c680a8435d7e4fea10aa01ef30acc88cb885c3fc9bc75d546ba2b4c1d9c11ab9",
+    "bytes": 23344,
+    "gzip": 2764
+  },
+  "linalg-note-47": {
+    "file": "chunks/linalg-note-47-b1183aed891c.js",
+    "sha256": "b1183aed891c1a818d4f9d506c8d63c02a88ed92ef267d42f25c0b120d4eec0d",
+    "bytes": 2053,
+    "gzip": 905
+  },
+  "linalg-note-48": {
+    "file": "chunks/linalg-note-48-e465cd072026.js",
+    "sha256": "e465cd072026de317a08205f44c4ba9f8fca9897bfa2c50d24b993aa7f4a4658",
+    "bytes": 88662,
+    "gzip": 6709
+  },
+  "linalg-note-49": {
+    "file": "chunks/linalg-note-49-bdf12cab6741.js",
+    "sha256": "bdf12cab674149df0b9b3a79d4ea66e333c920fb63537453215373c392273f32",
+    "bytes": 78157,
+    "gzip": 7028
+  },
+  "linalg-note-50": {
+    "file": "chunks/linalg-note-50-1ea98f3fb7a4.js",
+    "sha256": "1ea98f3fb7a44d031ae8cdfecb7c2c0567a313cfb0bb404d752c8e4e5ac7dd2c",
+    "bytes": 107271,
+    "gzip": 7524
+  },
+  "linalg-note-51": {
+    "file": "chunks/linalg-note-51-4dc709169f72.js",
+    "sha256": "4dc709169f72578a11f5060477e1a5af4bb6cf2f12649e07087793ce49e74f44",
+    "bytes": 149264,
+    "gzip": 12310
+  },
+  "linalg-note-52": {
+    "file": "chunks/linalg-note-52-a831e5a71d2c.js",
+    "sha256": "a831e5a71d2cf4205f708f8f50de874ceaeb2bbb161576eaca27f7f8bdcae508",
+    "bytes": 65567,
+    "gzip": 5964
+  },
+  "linalg-note-53": {
+    "file": "chunks/linalg-note-53-5178fcaee621.js",
+    "sha256": "5178fcaee62147ced78df67f1faedf0702128cbe91aa80212ad50620e2099a81",
+    "bytes": 71870,
+    "gzip": 4356
+  },
+  "linalg-note-54": {
+    "file": "chunks/linalg-note-54-47dc9305d1c6.js",
+    "sha256": "47dc9305d1c6c01edb713c9b0e0c10c4965d7d3e51b5cad2f913854024c2ada0",
+    "bytes": 28968,
+    "gzip": 2922
+  },
+  "linalg-note-55": {
+    "file": "chunks/linalg-note-55-905b48614e40.js",
+    "sha256": "905b48614e404a29653083d87297098fafaccea93759b2b5e9afddbc95d9a7af",
+    "bytes": 1593,
+    "gzip": 816
+  },
+  "linalg-note-56": {
+    "file": "chunks/linalg-note-56-14fcb48a1526.js",
+    "sha256": "14fcb48a152609680c0fa1ea9a539de0ca0bfcd062c1b6af170d4ca51c66ea54",
+    "bytes": 142371,
+    "gzip": 10813
+  },
+  "linalg-note-57": {
+    "file": "chunks/linalg-note-57-459fbfc60bd1.js",
+    "sha256": "459fbfc60bd142a670867de309e8c3d5b0119d747b8c54712030bd8474a4a94c",
+    "bytes": 204743,
+    "gzip": 13772
+  },
+  "linalg-note-58": {
+    "file": "chunks/linalg-note-58-e27629962cbe.js",
+    "sha256": "e27629962cbef1d71170d6142f8f2507ef90837fa6486f5424475d538d39eded",
+    "bytes": 139519,
+    "gzip": 11440
+  },
+  "linalg-note-59": {
+    "file": "chunks/linalg-note-59-e526f41e864e.js",
+    "sha256": "e526f41e864e54f7891c60b3ca6b48778e096a9a6543870bd4c5c3f2d3a344fb",
+    "bytes": 72129,
+    "gzip": 5791
+  },
+  "linalg-note-60": {
+    "file": "chunks/linalg-note-60-5ee15aacd0f4.js",
+    "sha256": "5ee15aacd0f4f53046040cf779331e2518968b5aba924a4b6b5c005e519f37ff",
+    "bytes": 27986,
+    "gzip": 2870
+  },
+  "linalg-note-61": {
+    "file": "chunks/linalg-note-61-ac7c7148342e.js",
+    "sha256": "ac7c7148342e5c7f10c249358da88148850dd4a943bf836796e53333547c6f04",
+    "bytes": 2615,
+    "gzip": 864
+  },
+  "linalg-note-62": {
+    "file": "chunks/linalg-note-62-a10b418b1de0.js",
+    "sha256": "a10b418b1de03f3cc32816e73d968a847cacf2c657388e28ceef12c0c176493b",
+    "bytes": 25961,
+    "gzip": 2908
+  },
+  "linalg-note-63": {
+    "file": "chunks/linalg-note-63-818328d5af19.js",
+    "sha256": "818328d5af1952ae2dc1c5efa48ed8a2c68b9ee013c29cf7c35ed0ba3dbe6130",
+    "bytes": 199529,
+    "gzip": 15288
+  },
+  "linalg-note-64": {
+    "file": "chunks/linalg-note-64-0e45ebdfecbb.js",
+    "sha256": "0e45ebdfecbbdd13a625b46632bb7c3ac73ad816a3aeb71800fac627a85b7abb",
+    "bytes": 225114,
+    "gzip": 14748
+  },
+  "linalg-note-65": {
+    "file": "chunks/linalg-note-65-a58bc1774143.js",
+    "sha256": "a58bc1774143c1efcf85f1edc18f696bd068b4bb076f79c4d002b8f4d73264c8",
+    "bytes": 161997,
+    "gzip": 16015
+  },
+  "linalg-note-66": {
+    "file": "chunks/linalg-note-66-162d2dd84cd8.js",
+    "sha256": "162d2dd84cd838bf2624050302dcd5c0433ad44a56b1fc850218df9bbc912be6",
+    "bytes": 32788,
+    "gzip": 3813
+  },
+  "linalg-note-67": {
+    "file": "chunks/linalg-note-67-94485846eaac.js",
+    "sha256": "94485846eaac2deffaa21c1678a489102ae2cf7634d009dc48d6ad91d0bd33cf",
+    "bytes": 92683,
+    "gzip": 6685
+  },
+  "linalg-note-68": {
+    "file": "chunks/linalg-note-68-c5935c9d463e.js",
+    "sha256": "c5935c9d463e0bf06ed35818fabc91d9a4e29de4d35c4be3076c184fc66737c0",
+    "bytes": 32558,
+    "gzip": 3141
+  },
+  "linalg-note-69": {
+    "file": "chunks/linalg-note-69-6fd43e90847c.js",
+    "sha256": "6fd43e90847c45084cb8ff49f79af195f522a13071f091bea5ae8340548fdea2",
+    "bytes": 815,
+    "gzip": 462
+  },
+  "linalg-note-70": {
+    "file": "chunks/linalg-note-70-057b26c803de.js",
+    "sha256": "057b26c803de211b7f5ca4e322c71c3d01de78299ddf8488e57d90d8cd32c565",
+    "bytes": 30795,
+    "gzip": 3150
+  },
+  "linalg-note-71": {
+    "file": "chunks/linalg-note-71-08fa28bfdc5d.js",
+    "sha256": "08fa28bfdc5d8bb67cf7ec5bb6c594f294167a5b7503ccb4d014a2e5dde7e997",
+    "bytes": 171729,
+    "gzip": 10859
+  },
+  "linalg-note-72": {
+    "file": "chunks/linalg-note-72-186f30154f52.js",
+    "sha256": "186f30154f529856ec004f59333acff4e786e3398e441311ea85163dabd3b032",
+    "bytes": 53659,
+    "gzip": 5351
+  },
+  "linalg-note-73": {
+    "file": "chunks/linalg-note-73-46057d53d36e.js",
+    "sha256": "46057d53d36eabcdbbf81e054515df07e316ca4fb040f091c43733a2e6701c82",
+    "bytes": 36544,
+    "gzip": 3505
+  },
+  "linalg-note-74": {
+    "file": "chunks/linalg-note-74-b4329f3f95cd.js",
+    "sha256": "b4329f3f95cdf974494c14814b298a04a45d36f60df70b71773e433fabad4025",
+    "bytes": 1738,
+    "gzip": 751
+  },
+  "linalg-note-75": {
+    "file": "chunks/linalg-note-75-cfbd3d55b534.js",
+    "sha256": "cfbd3d55b534db5e2a1174049c15b088b100d751936bbbcfb0b7c2a278a58f4e",
+    "bytes": 16110,
+    "gzip": 2497
+  },
+  "linalg-note-76": {
+    "file": "chunks/linalg-note-76-cee64efec298.js",
+    "sha256": "cee64efec298dfad2e10118f1d07f0562532315d6681e6f362c4ee55f8018a39",
+    "bytes": 14331,
+    "gzip": 1734
+  },
+  "linalg-note-77": {
+    "file": "chunks/linalg-note-77-e61256ef4cd5.js",
+    "sha256": "e61256ef4cd5959e39dfcc14a4bc0a6996038cdd5fac056fe15901ff77357529",
+    "bytes": 25473,
+    "gzip": 2714
+  },
+  "linalg-note-78": {
+    "file": "chunks/linalg-note-78-dad5bf194b1f.js",
+    "sha256": "dad5bf194b1fc057ae468e983f9f4537e30e76754b34b1ba868e3d7c9fd26d6c",
+    "bytes": 17009,
+    "gzip": 1885
+  },
+  "linalg-note-79": {
+    "file": "chunks/linalg-note-79-3f3ce81b6f81.js",
+    "sha256": "3f3ce81b6f816de0ebc0857eac90c5e24b5c7f1715116ba15c73f4647725cce7",
+    "bytes": 144779,
+    "gzip": 10804
+  },
+  "linalg-note-80": {
+    "file": "chunks/linalg-note-80-c25dc70087f5.js",
+    "sha256": "c25dc70087f59b9bdbcf3c2b8594e48b9e76849a6685bde5c94419bc236b92ad",
+    "bytes": 41260,
+    "gzip": 3672
+  },
+  "linalg-note-81": {
+    "file": "chunks/linalg-note-81-ba8360722865.js",
+    "sha256": "ba8360722865bf62a08813c1cc7643a34883c36bfe90f46f672d486133555251",
+    "bytes": 9557,
+    "gzip": 1838
+  },
+  "linalg-note-82": {
+    "file": "chunks/linalg-note-82-542622303cd6.js",
+    "sha256": "542622303cd68950fcbf73efc1bf2a73aedd87032216e956803392ad8a378981",
+    "bytes": 24799,
+    "gzip": 2539
+  },
+  "linalg-note-83": {
+    "file": "chunks/linalg-note-83-fdf9634445bc.js",
+    "sha256": "fdf9634445bc3455a11ff109dde231a89446e089db03c87904a8b351f4b29638",
+    "bytes": 6669,
+    "gzip": 1773
+  },
+  "linalg-note-84": {
+    "file": "chunks/linalg-note-84-06d319717427.js",
+    "sha256": "06d319717427497b1c4af3ed8646d56efb5439979a9ec03c9d4f9dbcc38e7302",
+    "bytes": 9296,
+    "gzip": 1906
+  },
+  "linalg-note-85": {
+    "file": "chunks/linalg-note-85-167021944052.js",
+    "sha256": "16702194405214d4601fb7e37a1c7a3e4f492c49ac45694426d149a0d18a67f3",
+    "bytes": 130,
+    "gzip": 149
+  },
+  "linalg-note-86": {
+    "file": "chunks/linalg-note-86-857b9ec10ce5.js",
+    "sha256": "857b9ec10ce5503c70667f8e176ab348f23d78bf89df7c4c660afad608e85ba0",
+    "bytes": 373773,
+    "gzip": 20281
+  },
+  "linalg-note-87": {
+    "file": "chunks/linalg-note-87-1dab10ba963b.js",
+    "sha256": "1dab10ba963bd821571f9386df2302ca46a3a392466e6d7941173680dd10e548",
+    "bytes": 377754,
+    "gzip": 19465
+  },
+  "linalg-note-88": {
+    "file": "chunks/linalg-note-88-a0114086195c.js",
+    "sha256": "a0114086195c98b81c636849918858405790fb77ed922f7d4b74762b5c63bd46",
+    "bytes": 378713,
+    "gzip": 22296
+  },
+  "linalg-note-89": {
+    "file": "chunks/linalg-note-89-d4a27ebff0b5.js",
+    "sha256": "d4a27ebff0b59ec74b8954903d531b10927d89aacd078ae04ccd65f562eedb9e",
+    "bytes": 348868,
+    "gzip": 18209
+  },
+  "linalg-note-90": {
+    "file": "chunks/linalg-note-90-dc3f8f9fad68.js",
+    "sha256": "dc3f8f9fad68f45ba6e83579346cdcd8c8015736ca2ebbb0b61b40d16f3c8afe",
+    "bytes": 368439,
+    "gzip": 22141
+  },
+  "linalg-note-91": {
+    "file": "chunks/linalg-note-91-d43d23102dde.js",
+    "sha256": "d43d23102ddeaf4b63dbe8a994af6f2c1b0a99ce46d558ee16c901992a94685d",
+    "bytes": 361253,
+    "gzip": 22983
+  },
+  "linalg-note-92": {
+    "file": "chunks/linalg-note-92-4751136336d4.js",
+    "sha256": "4751136336d4836aa8fd1ee6b47fe6ca827737723143db7f66ebe865827651e2",
+    "bytes": 376487,
+    "gzip": 23769
+  },
+  "linalg-note-93": {
+    "file": "chunks/linalg-note-93-59b34c986453.js",
+    "sha256": "59b34c9864537cce4d883855adebcc684f2b762f42832b4a28b48f54411270f0",
+    "bytes": 365540,
+    "gzip": 23544
+  },
+  "linalg-note-94": {
+    "file": "chunks/linalg-note-94-d9762f6b16ff.js",
+    "sha256": "d9762f6b16ff6948963f17aacd4298bbc4b003004eeb3fc3b9274bd25ae1a39b",
+    "bytes": 286043,
+    "gzip": 19940
+  },
+  "linalg-questions-0": {
+    "file": "chunks/linalg-questions-0-3bd08d164694.js",
+    "sha256": "3bd08d1646943fbc39d35c2b2b06dc3970e7e55a4408511e87936d2c5407efc2",
+    "bytes": 194913,
+    "gzip": 13159
+  },
+  "linalg-questions-10": {
+    "file": "chunks/linalg-questions-10-d2bc55655d16.js",
+    "sha256": "d2bc55655d160bf356872b1daddcb2c8b7f97899edb543dbf66c0002d620d9ea",
+    "bytes": 226222,
+    "gzip": 13948
+  },
+  "linalg-questions-20": {
+    "file": "chunks/linalg-questions-20-8e3a92f63ce2.js",
+    "sha256": "8e3a92f63ce2e8fbfde8639bcea0382d10612e9a3f7c1cf824af187a5326efed",
+    "bytes": 344135,
+    "gzip": 16428
+  },
+  "linalg-questions-30": {
+    "file": "chunks/linalg-questions-30-c7018c89e2ee.js",
+    "sha256": "c7018c89e2eecb6e390edc211b68e96be0314f049650adfbb568b408430c734c",
+    "bytes": 257479,
+    "gzip": 14470
+  },
+  "linalg-questions-40": {
+    "file": "chunks/linalg-questions-40-5eb8a5de0b9d.js",
+    "sha256": "5eb8a5de0b9dac6d57ce270700bb805fae90029ff2dfe611063a45b6a7d2f251",
+    "bytes": 173954,
+    "gzip": 12551
+  },
+  "linalg-questions-50": {
+    "file": "chunks/linalg-questions-50-17374703c68a.js",
+    "sha256": "17374703c68addbcc7577ce38ea8dea5e1a8adcd6eeffc017f2860abdc837954",
+    "bytes": 208224,
+    "gzip": 13401
+  },
+  "linalg-questions-60": {
+    "file": "chunks/linalg-questions-60-4f56fff7fa56.js",
+    "sha256": "4f56fff7fa5671c62d4cd8433668a55eb09a6a2017ec13f5e18fb13fa5cfdde0",
+    "bytes": 284275,
+    "gzip": 15321
+  },
+  "linalg-questions-70": {
+    "file": "chunks/linalg-questions-70-b1db365474f1.js",
+    "sha256": "b1db365474f1874060d9bf294659638515ab12251056f967411aa28479b35529",
+    "bytes": 254713,
+    "gzip": 14971
+  },
+  "linalg-questions-80": {
+    "file": "chunks/linalg-questions-80-85cb341966d4.js",
+    "sha256": "85cb341966d4ae8732cee75e5946f5cbfe6fd3a719e059f05fbe5a912122c937",
+    "bytes": 200846,
+    "gzip": 11513
+  },
+  "linalg-questions-90": {
+    "file": "chunks/linalg-questions-90-c27a1204417c.js",
+    "sha256": "c27a1204417c5d12d9e51fbd2fcc2d60a9a0339f851a948731dca8acf277c98a",
+    "bytes": 209963,
+    "gzip": 13463
+  },
+  "linalg-questions-100": {
+    "file": "chunks/linalg-questions-100-150ad2697730.js",
+    "sha256": "150ad2697730e66d08c0231bbc8697e30d459558beaa2e1fd78de3e33eb84f56",
+    "bytes": 122326,
+    "gzip": 7938
+  },
+  "linalg-questions-110": {
+    "file": "chunks/linalg-questions-110-dce5278e213b.js",
+    "sha256": "dce5278e213be256619798da5040b30437c5d742e826a2ba79e1540ef082528d",
+    "bytes": 107605,
+    "gzip": 6770
+  },
+  "linalg-questions-120": {
+    "file": "chunks/linalg-questions-120-11911ac2bd03.js",
+    "sha256": "11911ac2bd03526ed015ee9b63f8035a3bc6e128e939ce80523ddca98eee4fe9",
+    "bytes": 120607,
+    "gzip": 7382
+  },
+  "linalg-directory": {
+    "file": "chunks/linalg-directory-8bed10914aba.js",
+    "sha256": "8bed10914abaef0a045cd1d9b6b959e094267881a98c48addf874cf9937abdce",
+    "bytes": 93126,
+    "gzip": 16304
+  },
+  "linalg-quiz": {
+    "file": "chunks/linalg-quiz-e2fc610a623b.js",
+    "sha256": "e2fc610a623b274421e23d157c3a83c1a4659968a9f566a4ff07e519771013d7",
+    "bytes": 26931,
+    "gzip": 4201
+  },
+  "linalg-examples": {
+    "file": "chunks/linalg-examples-dd0512816c3a.js",
+    "sha256": "dd0512816c3a74332f9a8f8e22cba10f8a0a8d1225bcdca9f8683d8c8b77172d",
+    "bytes": 114183,
+    "gzip": 38512
+  },
+  "linalg-review": {
+    "file": "chunks/linalg-review-d64a69eeec29.js",
+    "sha256": "d64a69eeec29b579b127be45baf70a318b18fb66be4ce4fc064dbf03bc3d3dc6",
+    "bytes": 85,
+    "gzip": 94
+  },
+  "linalg-paper-linalg-98": {
+    "file": "chunks/linalg-paper-linalg-98-5dcf68083c66.js",
+    "sha256": "5dcf68083c6642c9f4399a2cba544a323897d49bff31ce43bbf43551a4acfa04",
+    "bytes": 270215,
+    "gzip": 15857
+  },
+  "linalg-paper-linalg-99": {
+    "file": "chunks/linalg-paper-linalg-99-40eb93877578.js",
+    "sha256": "40eb93877578eee811eaf64ecdbff3f625b814db054039b6cb4b3d23f29b8a2b",
+    "bytes": 200967,
+    "gzip": 11470
+  },
+  "linalg-paper-linalg-100": {
+    "file": "chunks/linalg-paper-linalg-100-98f8c0b7cbae.js",
+    "sha256": "98f8c0b7cbaeac7bf649ccaa37c0a25dacb7ee2e241a5ddb22dd9a7590d52744",
+    "bytes": 11082,
+    "gzip": 1038
+  },
+  "linalg-paper-linalg-101": {
+    "file": "chunks/linalg-paper-linalg-101-d29a5237437e.js",
+    "sha256": "d29a5237437e558d859829dda039c69ff9923b629c476d47e83475a6cd6e2dd1",
+    "bytes": 13966,
+    "gzip": 1254
+  },
+  "linalg-paper-linalg-102": {
+    "file": "chunks/linalg-paper-linalg-102-aa0b0bd09009.js",
+    "sha256": "aa0b0bd09009d2cd005bf8f0e02cac301df9bdb403a905b8d8132b12437bedc1",
+    "bytes": 9263,
+    "gzip": 1180
+  },
+  "linalg-paper-linalg-103": {
+    "file": "chunks/linalg-paper-linalg-103-13db02295ed9.js",
+    "sha256": "13db02295ed9be175c548b0b844f581838aa9aa9e4002726977e985cc386a255",
+    "bytes": 13312,
+    "gzip": 1302
+  },
+  "linalg-paper-linalg-104": {
+    "file": "chunks/linalg-paper-linalg-104-427951b61099.js",
+    "sha256": "427951b6109936ad76976078f5ce3f236f58e5c33ef25d0a57f0049535522a60",
+    "bytes": 13421,
+    "gzip": 1079
+  },
+  "linalg-paper-linalg-105": {
+    "file": "chunks/linalg-paper-linalg-105-756b6d8bef91.js",
+    "sha256": "756b6d8bef910b715cc03e144f20b6073cdc3fcdd3af1661a8997824f6dfb64e",
+    "bytes": 14469,
+    "gzip": 1150
+  },
+  "linalg-paper-linalg-106": {
+    "file": "chunks/linalg-paper-linalg-106-01ffbabdfad0.js",
+    "sha256": "01ffbabdfad067cb065c094ce6bb3716c25583775dc30cf524895dcd201b6418",
+    "bytes": 15682,
+    "gzip": 1397
+  },
+  "linalg-paper-linalg-107": {
+    "file": "chunks/linalg-paper-linalg-107-82cd833c3927.js",
+    "sha256": "82cd833c3927655bae575e03f9fdd2c0678e28b3e9f8d840b491de51a0a7affd",
+    "bytes": 9816,
+    "gzip": 1255
+  },
+  "linalg-paper-linalg-108": {
+    "file": "chunks/linalg-paper-linalg-108-f323585b7c41.js",
+    "sha256": "f323585b7c41764da76a174498235f7138757398ddefae0bb332c3f7a6d7ad86",
+    "bytes": 6282,
+    "gzip": 827
+  },
+  "linalg-paper-linalg-109": {
+    "file": "chunks/linalg-paper-linalg-109-4e9ee7ff9a57.js",
+    "sha256": "4e9ee7ff9a574b50c67000b1fae4d6a45baa53c0b2b1f5de3273e26ef740fbda",
+    "bytes": 12164,
+    "gzip": 1208
+  },
+  "linalg-paper-linalg-110": {
+    "file": "chunks/linalg-paper-linalg-110-6b1af2bbece6.js",
+    "sha256": "6b1af2bbece6ce90eaa22fe7fc8f578b3b6028bd34ff49f0af800d85c7ab21e0",
+    "bytes": 7259,
+    "gzip": 1074
+  },
+  "linalg-paper-linalg-111": {
+    "file": "chunks/linalg-paper-linalg-111-ca38b0e9e2ad.js",
+    "sha256": "ca38b0e9e2ad48ae1159797c2ed3d510a8ba075b0975b84e5b98515ab165e295",
+    "bytes": 8895,
+    "gzip": 1163
+  },
+  "linalg-paper-linalg-112": {
+    "file": "chunks/linalg-paper-linalg-112-3f70f399d11d.js",
+    "sha256": "3f70f399d11dc3ba5256573d8da90a87d8431e1d78b401e3c1d6cf60fa001644",
+    "bytes": 10287,
+    "gzip": 1199
+  },
+  "linalg-paper-linalg-113": {
+    "file": "chunks/linalg-paper-linalg-113-bcb668a389fe.js",
+    "sha256": "bcb668a389fe5042cb30cf37144508d25bdbd1a363b725dd9421b602bff5651b",
+    "bytes": 9537,
+    "gzip": 1086
+  },
+  "linalg-paper-linalg-114": {
+    "file": "chunks/linalg-paper-linalg-114-ccc29e407bd2.js",
+    "sha256": "ccc29e407bd2ec895810745af56d6625bde9c404d83619f3d69001dced29575a",
+    "bytes": 5918,
+    "gzip": 875
+  },
+  "linalg-paper-linalg-115": {
+    "file": "chunks/linalg-paper-linalg-115-5516cc5544f1.js",
+    "sha256": "5516cc5544f1a7970110c53a220557ff84e7d4cdaca9636a48f66832e934e74b",
+    "bytes": 16510,
+    "gzip": 2088
+  },
+  "linalg-paper-linalg-116": {
+    "file": "chunks/linalg-paper-linalg-116-63c847f54b6f.js",
+    "sha256": "63c847f54b6f13a707f3f0c494664b6ccf2b8cf0dc53962787e2b44fc73ae478",
+    "bytes": 6123,
+    "gzip": 1025
+  },
+  "linalg-paper-linalg-117": {
+    "file": "chunks/linalg-paper-linalg-117-ab5e7980a803.js",
+    "sha256": "ab5e7980a803d7b1d75d321868bc18d138596d7c34695b8fe8415d993ed4fb47",
+    "bytes": 5230,
+    "gzip": 882
+  },
+  "linalg-paper-linalg-118": {
+    "file": "chunks/linalg-paper-linalg-118-ff923a958af6.js",
+    "sha256": "ff923a958af6029bc3ef6f49e573265779314b301c4e9856c5d42e015046abed",
+    "bytes": 10518,
+    "gzip": 1280
+  },
+  "linalg-papers": {
+    "file": "chunks/linalg-papers-fc6b060bd11a.js",
+    "sha256": "fc6b060bd11acf4469fa4504d9b9aa55e7a2776145d80b8b03c6df3172285505",
+    "bytes": 257038,
+    "gzip": 22183
+  },
+  "linalg-exam": {
+    "file": "chunks/linalg-exam-e4cc53c3a194.js",
+    "sha256": "e4cc53c3a1941492965d440e7c2e5d4e574c9a85865b9495390a188820484a33",
+    "bytes": 62274,
+    "gzip": 20309
+  },
+  "c-note-notes-index": {
+    "file": "chunks/c-note-notes-index-a4420656e2f3.js",
+    "sha256": "a4420656e2f33216b8c81be3c7ec33cdbbd8a50991035e3db26313262339fe2e",
+    "bytes": 10662,
+    "gzip": 3693
+  },
+  "c-note-notes-basics": {
+    "file": "chunks/c-note-notes-basics-8b65178d2d8d.js",
+    "sha256": "8b65178d2d8dadf69fbe57f1df348f84b1cabc93ddc8d21196e27c023c2b9280",
+    "bytes": 29229,
+    "gzip": 9896
+  },
+  "c-note-notes-arrays": {
+    "file": "chunks/c-note-notes-arrays-62e5aef2f421.js",
+    "sha256": "62e5aef2f421e740bc8cdc903fd60a5d043907e3a9586fd5d0a8ede21b6382bd",
+    "bytes": 52060,
+    "gzip": 15183
+  },
+  "c-note-notes-strings": {
+    "file": "chunks/c-note-notes-strings-cc3cc65d82f3.js",
+    "sha256": "cc3cc65d82f3d6b2b18c3cd351aec10bb4e7d3ffe2445e9f5609314e6d5ac81a",
+    "bytes": 59080,
+    "gzip": 17822
+  },
+  "c-note-notes-pointers": {
+    "file": "chunks/c-note-notes-pointers-b4f41f903780.js",
+    "sha256": "b4f41f9037804c46438f1321692922028188641f2f6acfd5814ab131b413748f",
+    "bytes": 52693,
+    "gzip": 14065
+  },
+  "c-note-notes-functions": {
+    "file": "chunks/c-note-notes-functions-2a7cf546b49d.js",
+    "sha256": "2a7cf546b49d426dc2544676cbc15c5682cfce941478a8e6de9dee9647f7a1c5",
+    "bytes": 35841,
+    "gzip": 10352
+  },
+  "c-note-notes-recursion": {
+    "file": "chunks/c-note-notes-recursion-f41d0cbc7f16.js",
+    "sha256": "f41d0cbc7f168893dc6f22ffdcc83f72db1d435648ff6bc107c94de34d7ac282",
+    "bytes": 20067,
+    "gzip": 6855
+  },
+  "c-note-notes-grid": {
+    "file": "chunks/c-note-notes-grid-116a2a624507.js",
+    "sha256": "116a2a624507b3b9f6ebe6fd65e1dd21fac1fd8ba71a932e3272dae5729167fa",
+    "bytes": 5952,
+    "gzip": 2602
+  },
+  "c-note-notes-exam": {
+    "file": "chunks/c-note-notes-exam-aa652ec85607.js",
+    "sha256": "aa652ec8560743d69f5b973d507ce36f98c632e7c97357338638c0f1f8c80df8",
+    "bytes": 52070,
+    "gzip": 19650
+  },
+  "c-note-notes-checks": {
+    "file": "chunks/c-note-notes-checks-c67f5555ea5c.js",
+    "sha256": "c67f5555ea5c2fb82c2d6e82cf7833d6c60bee683cff504c1fc461d4529c3ed5",
+    "bytes": 3757,
+    "gzip": 1660
+  },
+  "c-note-notes-pointer-course": {
+    "file": "chunks/c-note-notes-pointer-course-bdf43df86ce4.js",
+    "sha256": "bdf43df86ce4519a6f7fd239debb1cf38a880850dba5f090e95b878b227eca89",
+    "bytes": 41021,
+    "gzip": 13053
+  },
+  "c-note-notes-toolchain": {
+    "file": "chunks/c-note-notes-toolchain-7104c66b7c1a.js",
+    "sha256": "7104c66b7c1a06cf12831858127fa31db23050b96c579af411338ddcf363b05c",
+    "bytes": 3667,
+    "gzip": 2006
+  },
+  "c-note-notes-language": {
+    "file": "chunks/c-note-notes-language-00aa832d3d9a.js",
+    "sha256": "00aa832d3d9a1614a2a99d51a3d3a7eacfaeec4c1e29dedf78b5d4690955602c",
+    "bytes": 4636,
+    "gzip": 2435
+  },
+  "c-note-notes-streams": {
+    "file": "chunks/c-note-notes-streams-ef2cf7755dad.js",
+    "sha256": "ef2cf7755dad9043337b861a836af75fd201addb995c3f525ac871c07c8085b5",
+    "bytes": 7008,
+    "gzip": 3313
+  },
+  "c-note-notes-array-patterns": {
+    "file": "chunks/c-note-notes-array-patterns-f820b5897a97.js",
+    "sha256": "f820b5897a97240caa9b315f926b365aa207d4fc6099db6dfc01827b12f4e85b",
+    "bytes": 6847,
+    "gzip": 3039
+  },
+  "c-note-notes-memory-guide": {
+    "file": "chunks/c-note-notes-memory-guide-bc15e658d37f.js",
+    "sha256": "bc15e658d37f1d4a0ae00bcab284f8f0030f4c6f1497cec47ceac07c8f8cba14",
+    "bytes": 5847,
+    "gzip": 2824
+  },
+  "c-note-notes-records": {
+    "file": "chunks/c-note-notes-records-2ea7e13cf3f2.js",
+    "sha256": "2ea7e13cf3f208bc5bdbfe881e185643ee05ed251c94b9bcf6a76f5308fe1fb7",
+    "bytes": 4455,
+    "gzip": 2413
+  },
+  "c-note-notes-algorithm-guide": {
+    "file": "chunks/c-note-notes-algorithm-guide-9d80dc52fe44.js",
+    "sha256": "9d80dc52fe444a08b375b28668ff1f5c0d11318aa52a7393b09c07517bd2199a",
+    "bytes": 8326,
+    "gzip": 3620
+  },
+  "c-note-notes-exam-guide": {
+    "file": "chunks/c-note-notes-exam-guide-26bf5ae4553d.js",
+    "sha256": "26bf5ae4553dc45eceea98f7ff78cad211098a0121d8174b1472bac689e4a16e",
+    "bytes": 3889,
+    "gzip": 2241
+  },
+  "c-note-notes-lecture-1": {
+    "file": "chunks/c-note-notes-lecture-1-e154515136d8.js",
+    "sha256": "e154515136d804efbe73c2e312ef9457c7288649fccd495c8300bd4ef1c83264",
+    "bytes": 8764,
+    "gzip": 4009
+  },
+  "c-note-notes-lecture-2": {
+    "file": "chunks/c-note-notes-lecture-2-51250e08b418.js",
+    "sha256": "51250e08b418e0f1b376789dda6c98b8358827c32f011a26ebe1d48de51737ba",
+    "bytes": 13683,
+    "gzip": 5775
+  },
+  "c-note-notes-course-intro": {
+    "file": "chunks/c-note-notes-course-intro-f82d09759caa.js",
+    "sha256": "f82d09759caa80ff22341b5a0ef941e3606a91ab05ff31eca2477e96b0ca8cca",
+    "bytes": 2093,
+    "gzip": 1345
+  },
+  "c-note-notes-methods": {
+    "file": "chunks/c-note-notes-methods-0c660841fc38.js",
+    "sha256": "0c660841fc38f74a54dd5e24ce86060689bd1612cd4396213cefc6590f2c7dc4",
+    "bytes": 5549,
+    "gzip": 3047
+  },
+  "c-note-notes-function-model": {
+    "file": "chunks/c-note-notes-function-model-5db6047d07a8.js",
+    "sha256": "5db6047d07a8a93ecb3cea85617093c8de4102d22a9c7e9f8c7992f7300b24bf",
+    "bytes": 3817,
+    "gzip": 2156
+  },
+  "c-note-notes-recursion-course": {
+    "file": "chunks/c-note-notes-recursion-course-81d22d08bd41.js",
+    "sha256": "81d22d08bd4153ed65ebd93d18a30c40f60e2b56e90de478d8848e317379e850",
+    "bytes": 4659,
+    "gzip": 2415
+  },
+  "c-note-notes-array-course": {
+    "file": "chunks/c-note-notes-array-course-00d1c29fa3fb.js",
+    "sha256": "00d1c29fa3fb4eb2eb694b8b62029a87162d109103feabb5e2e36f4a2eb82fc7",
+    "bytes": 4426,
+    "gzip": 2483
+  },
+  "c-note-notes-josephus": {
+    "file": "chunks/c-note-notes-josephus-dd0d52ecec7d.js",
+    "sha256": "dd0d52ecec7d99c2dde16e1830676050714dc71a14c9025b78b3370ac32e2d7a",
+    "bytes": 2369,
+    "gzip": 1388
+  },
+  "c-note-notes-first-lab": {
+    "file": "chunks/c-note-notes-first-lab-88c9c9d13089.js",
+    "sha256": "88c9c9d13089a14d30f79d9381dee324edfa26ed5de4ea54c78f2d9a19e593b9",
+    "bytes": 4211,
+    "gzip": 2340
+  },
+  "c-note-notes-all-exam-topics": {
+    "file": "chunks/c-note-notes-all-exam-topics-12f1afe863c7.js",
+    "sha256": "12f1afe863c7fef284f5d34c4fd02f379e4e51a41971f43fc3785a09ae8c3a56",
+    "bytes": 42043,
+    "gzip": 16735
+  },
+  "c-note-notes-autumn-2026": {
+    "file": "chunks/c-note-notes-autumn-2026-c86e162bf471.js",
+    "sha256": "c86e162bf4719517d27cb59dfca35960ed3d0778cc91c4e1e1c5307e48ae5d2a",
+    "bytes": 9778,
+    "gzip": 4279
+  },
+  "c-note-notes-matrix-practice": {
+    "file": "chunks/c-note-notes-matrix-practice-9c80023454d8.js",
+    "sha256": "9c80023454d876b3afbb446313974fb8bcb2f4ccf9da6a270c4bd5507a116530",
+    "bytes": 35078,
+    "gzip": 9404
+  },
+  "c-search": {
+    "file": "chunks/c-search-5784cc3d37a6.js",
+    "sha256": "5784cc3d37a621fac714768e9c3f5094a23037b76e065d9c964bb95926d42e9d",
+    "bytes": 355995,
+    "gzip": 137584
+  }
+}

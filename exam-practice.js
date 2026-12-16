@@ -70,10 +70,14 @@ function createExamPractice(subject, chapterByTopic, quiz) {
     if (!ids) return;
     const selected = composer.select(ids);
     if (selected.some(item => !item)) return;
+    if(subject.questionData&&selected.some(q=>q.origin&&!subject.questionData(q.id))){
+      paperById.set(id,{id,title:draft.title??'自编模拟卷',questions:ids,pending:true});
+      return;
+    }
     const groups = [];
     const questions = [];
     for (const [kind, group] of [['choice', '选择题'], ['fill', '填空题'], ['written', '综合计算'], ['proof', '证明题']]) {
-      const items = selected.filter(item => item.kind === kind);
+      const items = selected.filter(item => item.kind === kind).map(q=>({...q,...subject.questionData?.(q.id)}));
       if (!items.length) continue;
       const groupPoints = items.reduce((sum, item) => sum + (item.points ?? 5), 0);
       groups.push([group, items.length, groupPoints]);
@@ -395,6 +399,13 @@ function createExamPractice(subject, chapterByTopic, quiz) {
     });
   }
   return { view, bind, paperCount: papers.length,
+    prepare(id){
+      if(id===mockId&&canMock)startMock();
+      return progress.drafts[id]?.questionIds??[id];
+    },
+    restore(id){
+      if(paperById.get(id)?.pending)restorePaper(id,progress.drafts[id]);
+    },
     get latestDraft() {
       const entry = Object.entries(progress.drafts).filter(([id,draft]) => paperById.has(id) && draft.phase !== 'done')
         .sort(([,a],[,b]) => (b.updatedAt ?? b.createdAt ?? 0) - (a.updatedAt ?? a.createdAt ?? 0))[0];

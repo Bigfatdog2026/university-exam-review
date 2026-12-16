@@ -16,7 +16,7 @@ const lessonGroups = [
   { id: 'array-data', review: 'arrays', title: '数组、矩阵与结构体', summary: '一维与二维数组、排序查找、PTA 题解和记录建模。',
     chapters: ['arrays', 'notes-array-course', 'notes-matrix-practice', 'notes-array-patterns', 'notes-arrays', 'notes-records'] },
   { id: 'functions-memory', review: 'memory', title: '函数、指针与内存', summary: '参数传递、活动记录、数组指针和动态分配。',
-    chapters: ['functions', 'pointers', 'notes-function-model', 'notes-memory-guide', 'notes-functions', 'notes-pointers'] },
+    chapters: ['functions', 'pointers', 'notes-pointer-course', 'notes-function-model', 'notes-memory-guide', 'notes-functions', 'notes-pointers'] },
   { id: 'algorithm-methods', review: 'algorithms', title: '迭代、枚举与状态机', summary: '从状态更新推导算法，练数位处理、质数和约瑟夫环。',
     chapters: ['notes-methods', 'primes', 'notes-basics', 'notes-josephus'] },
   { id: 'recursion-search', review: 'recursion', title: '递归、回溯与搜索', summary: '调用树、汉诺塔、斐波那契、迷宫和连通块。',
@@ -299,6 +299,7 @@ void move_zeros(int a[], int n) {
         <p><code>p + 1</code> 走一个整数，<code>whole + 1</code> 走一个 <code>int[3]</code>。若目标是二维数组的第一行，加一可走到下一行。<code>int **</code> 可以指向行指针数组的一格。普通二维数组在表达式中转换后得到指向其第一行的数组指针。</p>
       `),
       lesson('memory', '生存期、malloc 和 free', `
+        <p><a href="#notes-pointer-course/part-4">单元五 · 跟着成绩表逐步推演扩容与释放</a></p>
         <p>普通局部变量随所在块结束生存期，局部 <code>static</code> 对象跨调用保存状态。<code>malloc</code> 申请的空间可以跨函数传递，使用前检查返回地址。申请成功后先写入再读取。</p>
         <p>多个指针可以指向同一块空间。<code>free(p)</code> 后，所有原先指向它的指针都不能继续用来访问。把 <code>p</code> 设成 <code>NULL</code> 只更新这个指针变量。</p>
       `)

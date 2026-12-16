@@ -1,3 +1,25 @@
+// Script transport also works for local files. Ignore payloads from a different build.
+globalThis.reviewAsset=(()=>{
+  const pending=new Map();
+  return file=>{
+    if(!pending.has(file)){
+      const task=new Promise((resolve,reject)=>{
+        const tag=document.createElement('script');
+        const name=file.match(/chunks\/(.+)-[a-f0-9]{12}\.js$/)?.[1];
+        tag.src=file;
+        tag.onerror=()=>reject(Error('资源载入失败，请检查离线包或重试。'));
+        tag.onload=()=>{
+          const value=name?globalThis.reviewChunks?.[name]:true;
+          if(value==null)reject(Error('资源版本不一致，请刷新。'));
+          else resolve(value);
+        };
+        document.head.append(tag);
+      }).catch(e=>{pending.delete(file);throw e;});
+      pending.set(file,task);
+    }
+    return pending.get(file);
+  };
+})();
 (async () => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -8,6 +30,7 @@ const names={calculus:'数学分析',linalg:'线性代数',c:'C 语言'};
 const kinds={choice:'选择题',judge:'判断题',fill:'填空题',calculation:'解答题',proof:'证明题',code_blank:'程序填空',short:'简答题',function:'函数题',design:'算法设计',coding:'编程题'};
 const labels={L1:'基础',L2:'进阶',L3:'压轴'};
 const params=new URLSearchParams(location.hash.slice(1));
+await globalThis.reviewEngineReady;
 const engine=globalThis.reviewEngine;
 const {catalog,chapters,notes,packs}=reviewData;
 const {cLab}=globalThis;
@@ -16,16 +39,16 @@ const key = item=>item.course+':'+item.id;
 const questions=new Map(catalog.questions.map(q=>[key(q),q]));
 const units=catalog.units.map(u=>u.meta);
 const maths=new Map(),banks=new Map();
-const resources={calculus:['learn-calculus.js?v=50df9be455e5','custom-quiz-bank.js?v=913d79e1d263'],linalg:['learn-linalg.js?v=3692f1dc0dcd','custom-quiz-linalg.js?v=356a71c826a8'],c:['learn-c.js?v=5a5eeb526b5c']};
+const resources={calculus:['learn-calculus.js?v=e66a19b270f5','custom-quiz-bank.js?v=913d79e1d263'],linalg:['learn-linalg.js?v=78aca34e5ecb','custom-quiz-linalg.js?v=356a71c826a8'],c:['learn-c.js?v=eb012abb335c']};
 function loadBank(id){
   if(!banks.has(id)){
-    const task=Promise.all(resources[id].map(src=>new Promise((resolve,reject)=>{
+    const task=Promise.all(resources[id].filter(src=>!globalThis.reviewAsset||src.startsWith('learn-')).map(src=>new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       script.src=src;script.onload=resolve;
       script.onerror=()=>reject(Error('题库载入失败，请重新选择科目。'));
       document.head.append(script);
     }))).then(()=>{
-      const bank=id==='c'?[]:id==='calculus'?globalThis.customQuizBank:globalThis.customQuiz_linalg;
+      const bank=id==='c'||reviewData.mathFiles?.[id]?[]:id==='calculus'?globalThis.customQuizBank:globalThis.customQuiz_linalg;
       if(!bank||!packs[id])throw Error('题库内容无效');
       for(const q of bank)maths.set(id+':'+q.id,q);
       for(const q of packs[id].questions)questions.set(key(q),q);
@@ -53,23 +76,32 @@ for(const course of Object.keys(names))legacy[course]=read('minner-math-review:'
 const cWrong=read('c-review-notes.exam.mistakes.v1',[]);
 const cMastered=read('c-review-notes.pattern-mastery.v1',[]);
 const records=new Map();
-function record(q,unit=false){
+let railKey='',stored;
+function resetRecords(){
+  records.clear();
+  railKey='';
+  try{stored=new Set(Object.keys(localStorage).filter(k=>k.startsWith(prefix)));}
+  catch{stored=null;}
+}
+resetRecords();
+function record(q,unit=false,fresh=false){
   const k=prefix+(unit?'unit:':'question:')+key(q);
-  if(!records.has(k)){
+  if(fresh||!records.has(k)){
     const old=legacy[q.course];
     const has=list=>Array.isArray(list)&&list.includes(q.id);
     const wrong=!unit&&q.course==='c'&&has(cWrong);
     const mastered=unit?q.course==='c'&&has(cMastered):!wrong&&has(old.mastered);
     const state={mastery:mastered?'mastered':wrong||(!unit&&has(old.done))?'learning':'new',review:!unit&&has(old.saved),wrong};
-    records.set(k,read(k,{state,streak:0,due_at:null,mistakes:0}));
+    const fallback={state,streak:0,due_at:null,mistakes:0};
+    records.set(k,!fresh&&stored&&!stored.has(k)&&!local.has(k)?fallback:read(k,fallback));
   }
-  return read(k,records.get(k));
+  return records.get(k);
 }
 $('export-study').onclick=()=>{
   const items=[];
   for(const unit of [false,true]){
     for(const q of unit?units:catalog.questions){
-      const data=record(q,unit);
+      const data=record(q,unit,true);
       if(data.state.mastery!=='new'||data.state.review||data.state.wrong||data.mistakes||data.due_at){
         items.push({key:target(q,unit),record:data});
       }
@@ -99,7 +131,7 @@ $('import-file').onchange=async event=>{
       const ref=entity+':'+course+':'+id;
       const q=known.get(ref);
       if(!q||q.course!==course||q.id!==id||batch.has(ref))continue;
-      const old=record(q,entity==='unit');
+      const old=record(q,entity==='unit',true);
       if(old.state.mastery!=='new'||old.state.review||old.state.wrong||old.mistakes||old.due_at)continue;
       batch.set(ref,engine(3,item.record));
     }
@@ -110,7 +142,7 @@ $('import-file').onchange=async event=>{
       const k=prefix+ref;
       try{localStorage.setItem(k,JSON.stringify(entry));}catch{break;}
       local.delete(k);
-      records.set(k,entry);
+      railKey='';records.set(k,entry);
       count++;
     }
     filter(current&&key(current));
@@ -119,8 +151,8 @@ $('import-file').onchange=async event=>{
 };
 function change(q,action,unit=false){
   const k=prefix+(unit?'unit:':'question:')+key(q);
-  const next=engine(2,{record:record(q,unit),action,now:Math.floor(Date.now()/1000)});
-  records.set(k,next);
+  const next=engine(2,{record:record(q,unit,true),action,now:Math.floor(Date.now()/1000)});
+  railKey='';records.set(k,next);
   save(k,next);
 }
 function code(text){
@@ -175,7 +207,21 @@ function canWrite(){
   $('notice').scrollIntoView({block:'nearest'});
   return false;
 }
+let pendingDraft;
+function flushDraft(){
+  return !pendingDraft||persist();
+}
+function scheduleDraft(){
+  clearTimeout(pendingDraft);
+  pendingDraft=setTimeout(persist,180);
+}
+$('card').addEventListener('focusout',flushDraft);
+document.addEventListener('click',flushDraft,true);
+window.addEventListener('pagehide',flushDraft);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushDraft();});
 function persist(){
+  clearTimeout(pendingDraft);
+  pendingDraft=null;
   if(!canWrite())return false;
   draftConflict=false;
   draft.revision=revision=crypto.randomUUID?.()??Date.now()+'-'+Math.random();
@@ -184,11 +230,16 @@ function persist(){
 }
 window.addEventListener('storage',event=>{
   const k=event.key;
+  if(k===null){resetRecords();if(current)refreshProgress();return;}
+  if(k.startsWith(prefix+'question:')||k.startsWith(prefix+'unit:')){
+    if(event.newValue===null)stored?.delete(k);else stored?.add(k);
+    records.delete(k);railKey='';
+  }
   if(!current||!k?.startsWith(prefix))return;
   if(k===draftKey()){
     const newest=read(k,null);
     if(revision===revisionOf(newest))return;
-    if(draftConflict||($('card').contains(document.activeElement)&&document.activeElement.matches('textarea'))){
+    if(pendingDraft||draftConflict||($('card').contains(document.activeElement)&&document.activeElement.matches('textarea'))){
       canWrite();
       return;
     }
@@ -225,7 +276,21 @@ function navigation(){
     document.querySelector('[data-tab="'+tab+'"]').href=links[i];
   }
 }
+function refreshProgress(){
+  if(document.hidden)return;
+  resetRecords();
+  if(!current){if(flags.has('due'))filter();return;}
+  sidebar();
+  const u=units.find(x=>x.course===current.course&&x.id===current.unit);
+  if(u)syncMarks(u);
+  if(flags.has('due')&&!pendingDraft&&!draftConflict&&!$('card').contains(document.activeElement))filter(key(current));
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshProgress();});
+document.addEventListener('visibilitychange',refreshProgress);
 function sidebar(){
+  const range=JSON.stringify([course,chapter,unit]);
+  if(railKey===range)return;
+  railKey=range;
   const old=$('rail').scrollTop;
   let html=`<button data-chapter="" class="${chapter?'':'selected'}">全部章节</button>`;
   for(const [ch,title] of Object.entries(chapters[course])){
@@ -245,11 +310,12 @@ function setKinds(){
   const present=new Set(catalog.questions.filter(q=>q.course===course).map(q=>q.kind));
   $('kind').innerHTML='<option value="">全部题型</option>'+labOption+Object.entries(kinds).filter(([k])=>present.has(k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 }
-function inQueue(q){
+function inQueue(q,now=Date.now()/1000){
+  if(!flags.size&&!$('mastery').value)return true;
   const {state,due_at}=record(q);
   return (!$('mastery').value||state.mastery===$('mastery').value)&&
     (!flags.has('wrong')||state.wrong)&&(!flags.has('review')||state.review)&&
-    (!flags.has('due')||(due_at&&due_at<=Date.now()/1000));
+    (!flags.has('due')||(due_at&&due_at<=now));
 }
 function queueNotice(){
   $('queue-note').textContent=current&&!inQueue(current)?'本题已不符合筛选条件，切题时将移出当前队列。':'';
@@ -263,17 +329,41 @@ function restoreRange(range){
 }
 $('resume-scope').onclick=()=>restoreRange(read(prefix+'scope:'+course,{}));
 function filter(prefer){
+  const now=Date.now()/1000;
   const labOnly=course==='c'&&$('kind').value==='lab';
   $('lab-filter').setAttribute('aria-pressed',labOnly);
   const query={q:$('q').value,entity:'question',course,chapter:chapter||null,unit:unit||null,kind:labOnly?null:$('kind').value||null,level:$('level').value||null};
   list=engine(1,query).map(k=>questions.get(key(k))).filter(q=>{
     if(labOnly&&!reviewData.c[q.id]?.code)return false;
-    return inQueue(q);
+    return inQueue(q,now);
   });
   for(const b of document.querySelectorAll('[data-flag]'))b.setAttribute('aria-pressed',flags.has(b.dataset.flag));
   openQuestion(list.find(q=>key(q)===prefer)||list[0]);
 }
+let openTicket=0;
 function openQuestion(q){
+  flushDraft();
+  const ticket=++openTicket;
+  const file=q&&reviewData.mathFiles?.[q.course]?.[q.id];
+  if(file&&!maths.has(key(q))){
+    $('card').setAttribute('aria-busy','true');
+    $('card').inert=true;
+    $('notice').textContent='正在载入题目…';
+    return reviewAsset(file).then(items=>{
+      for(const item of items)maths.set(q.course+':'+item.id,item);
+      if(ticket===openTicket)return openQuestion(q);
+    }).catch(e=>{
+      if(ticket!==openTicket)return;
+      $('card').removeAttribute('aria-busy');
+      $('card').inert=false;
+      $('notice').textContent=e.message;
+      const retry=document.createElement('button');
+      retry.textContent='重试';retry.onclick=()=>openQuestion(q);
+      $('notice').append(retry);
+    });
+  }
+  $('card').removeAttribute('aria-busy');
+  $('card').inert=false;
   if(draftConflict&&!confirm('当前标签有未保存的答案。放弃本地改动并载入新版吗？'))return;
   draftConflict=false;
   current=q;
@@ -334,6 +424,9 @@ function render(){
   const selfGrade=test&&!done&&!isChoice&&draft.checked;
   const showAnswer=test&&!done&&!draft.checked;
   const samples=(extra.samples||[]).map(([input,output])=>`<div class="block">样例输入${plain(input)}${full?'样例输出'+plain(output):''}</div>`).join('');
+  const givenCode=extra.questionCode
+    ? `<div class="given-code${/^\(1\)/.test(extra.questionCode)?' numbered':''}">${code(extra.questionCode)}</div>`
+    : '';
   const reasoning=`<div class="block correct"><h3>参考答案</h3>${answer}</div>
     ${m||e.answer!==e.solution?'<div class="solution"><h3>分步解析</h3>'+(m?m.solution:plain(e.solution))+'</div>':''}
     ${extra.diagram?'<pre>'+esc(extra.diagram)+'</pre>':''}${code(extra.code)}
@@ -344,7 +437,10 @@ function render(){
     <span id="marks" class="row">${badges(state)}</span></div>
     ${focus}<h2>${esc(q.title)}</h2>
     <div class="row meta"><button id="scope">${esc(u.title)} · 练同类题</button><a href="${esc(noteLink(u))}">回看笔记 ↗</a></div>
-    <div class="prompt">${m?m.prompt:plain(q.prompt)}${extra.judge?'<details><summary>函数测试主程序</summary>'+code(extra.judge)+'</details>':''}${lab?'<details><summary>'+(extra.supplement?'补充样例':'公开样例')+' · '+extra.samples.length+' 组'+(full?'':'输入')+'</summary>'+samples+'</details>':samples}</div>
+    <div class="prompt">${m?m.prompt:plain(q.prompt)}${givenCode}
+      ${extra.signature?'<h3>函数接口</h3>'+code(extra.signature):''}
+      ${extra.instruction?plain(extra.instruction):''}
+      ${extra.judge?'<details><summary>函数测试主程序</summary>'+code(extra.judge)+'</details>':''}${lab?'<details><summary>'+(extra.supplement?'补充样例':'公开样例')+' · '+extra.samples.length+' 组'+(full?'':'输入')+'</summary>'+samples+'</details>':samples}</div>
     ${isChoice?'<fieldset><legend>单选题</legend>'+options+'</fieldset>':''}
     ${lab?cLab.markup():!isChoice&&test?`<textarea id="response" maxlength="16000" class="${m?'':'code'}" ${done||draft.checked?'readonly':''} aria-label="我的答案" placeholder="写下答案或解题过程，核对后自评" rows="${q.kind==='fill'?2:5}">${esc(draft.text)}</textarea>`:''}
     ${showAnswer?'<div class="row actions">'+button('submit',isChoice?'提交答案':'核对答案','class="primary" '+((isChoice?draft.choice===null:!draft.text.trim())?'disabled':''))+'</div>':''}
@@ -359,7 +455,7 @@ function render(){
     ${done||draft.used||draft.checked?button('redo','重新作答'):''}</div>
     <footer class="line">${button('prev','← 上一题',i?'':'disabled')}<span>${i+1} / ${list.length}</span>${button('next','下一题 →',i+1<list.length?'class="primary"':'disabled')}</footer>
   </article>`;
-  if(lab)cLab.attach({extra,draft,test,locked:locked||draft.checked,persist,engine,
+  if(lab)cLab.attach({extra,draft,test,locked:locked||draft.checked,persist:scheduleDraft,engine,
     grade:passed=>{
       if(!passed){draft.sampleFailure=true;grade(false);return;}
       draft.sampleCount=extra.samples.length;
@@ -399,9 +495,11 @@ function grade(correct){
   draft.stage=3;
   refresh('#verdict');
 }
-function advance(q){
-  list=list.filter(item=>item===q||inQueue(item));
-  openQuestion(q);
+async function advance(q){
+  const now=Date.now()/1000;
+  list=list.filter(item=>item===q||inQueue(item,now));
+  await openQuestion(q);
+  if(current!==q)return;
   $('card').scrollIntoView({block:'start'});
   $('card').querySelector('h2')?.setAttribute('tabindex','-1');
   $('card').querySelector('h2')?.focus({preventScroll:true});
@@ -414,6 +512,7 @@ function reset(prefer){
 }
 let switchId=0;
 async function selectCourse(value){
+  flushDraft();
   const token=++switchId;
   try{await loadBank(value);}catch(e){$('notice').textContent=e.message;return;}
   if(token!==switchId)return;
@@ -450,7 +549,8 @@ $('lab-filter').onclick=()=>{
   $('kind').value=$('kind').value==='lab'?'':'lab';
   filter(current&&key(current));
 };
-$('q').oninput=()=>filter();
+$('q').oninput=e=>{if(!e.isComposing)filter();};
+$('q').oncompositionend=()=>filter();
 for(const id of ['kind','level','mastery'])$(id).onchange=()=>filter();
 $('flags').onclick=e=>{
   const f=e.target.dataset.flag;
@@ -493,7 +593,7 @@ $('card').oninput=e=>{
   if(e.target.id==='response'&&mode==='test'&&!draft.checked&&!draft.outcome){
     draft.text=e.target.value;
     delete draft.sampleCount;
-    persist();
+    scheduleDraft();
     $('submit').disabled=!draft.text.trim();
   }
 };

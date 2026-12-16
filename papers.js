@@ -316,9 +316,12 @@ function createExamPapers(subject) {
     });
   }
 
+  const normalizedText=new WeakMap();
   function matchingQuestion(question, query) {
+    if(!query.trim())return true;
     const words = query.trim().split(/\s+/);
-    const text = normalize(question.text + ' ' + question.id);
+    const text = normalizedText.get(question)??normalize(question.text + ' ' + question.id);
+    normalizedText.set(question,text);
     return words.every(word => text.includes(normalize(word)));
   }
 

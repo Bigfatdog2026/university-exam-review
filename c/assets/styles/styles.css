@@ -400,3 +400,25 @@ dialog::backdrop { background: #0d213e97; }
   .exam-station-footer small { display: none; }
 }
 @media (max-width: 420px) { .study-path { grid-template-columns: minmax(0,1fr); } }
+
+/* Unit 5 shares the active course palette and print expansion. */
+.pointer-example, .pointer-cases {
+  margin-block: 1.25rem;
+  padding: clamp(.8rem, 2vw, 1.3rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  scroll-margin-top: calc(var(--header) + 4rem);
+}
+.pointer-example .pointer-title { margin-top: 0; color: var(--accent); }
+.pointer-example details { border-top: 1px solid var(--line); padding-top: .5rem; }
+.pointer-example summary, .pointer-cases summary {
+  padding-block: .45rem; cursor: pointer; font-weight: 650; color: var(--accent);
+}
+.pointer-cases > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .25rem; }
+.pointer-cases a { padding: .5rem; border-radius: .4rem; }
+.pointer-cases a:hover { background: var(--accent-soft); }
+.pointer-cases[hidden], .pointer-cases a[hidden] { display: none; }
+.pointer-example pre { max-width: 100%; overflow-x: auto; }
+@media print { .pointer-example { padding: 0; border: 0; } .pointer-example summary, .pointer-cases { display: none; } }

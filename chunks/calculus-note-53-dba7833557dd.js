@@ -1,0 +1,1 @@
+(globalThis.reviewChunks??={})["calculus-note-53"]=[{"id":"textbook-appendices","level":2,"title":"教材附录速查","text":"- [参数、极坐标与常见曲线](#textbook-curve-appendix)\n- [三角函数、反三角函数、复数与积分表](#textbook-formula-appendix)","html":"<ul>\n<li><a href=\"#textbook-curve-appendix\">参数、极坐标与常见曲线</a></li>\n<li><a href=\"#textbook-formula-appendix\">三角函数、反三角函数、复数与积分表</a></li>\n</ul>\n","solution":""}];

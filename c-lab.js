@@ -9,7 +9,7 @@ globalThis.cLab = (() => {
   function loadCompiler(){
     if(!loading)loading=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='c-toolchain.js?v=2cc919d4fa77';
+      script.src='c-toolchain.js?v=db7c8c384bf5';
       script.onload=()=>resolve(globalThis.cWorkerSource);
       script.onerror=()=>{
         loading=null;
@@ -166,8 +166,14 @@ globalThis.cLab = (() => {
       let source=box.value;
       if(extra.judge&&!/\bmain\s*\(/.test(source.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,'')))source=extra.judge+'\n#line 1 "main.c"\n'+source;
       const inputs=judge?extra.samples.map(pair=>pair[0]):[stdin.value];
+      const mark=phase=>{
+        const name='clab:'+phase;
+        performance.clearMarks(name);performance.mark(name);
+      };
+      mark('start');
       let worker,url,timer,active=true;
       function finish(message){
+        mark('finished');
         active=false;
         clearTimeout(timer);
         worker?.terminate();
@@ -205,12 +211,17 @@ globalThis.cLab = (() => {
         clearTimeout(timer);
         url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
         worker=new Worker(url);
-        out.textContent='编译中…';
+        mark('compiler-ready');
+        out.textContent='正在启动编译环境…';
         timer=setTimeout(()=>finish('编译超时，已停止。'),6000);
         worker.onerror=e=>{e.preventDefault();finish('运行环境启动失败，请检查浏览器对 Worker 和 WebAssembly 的支持。');};
         worker.onmessage=({data})=>{
           if(!active)return;
-          if(data.phase){
+          if(data.phase==='ready'){
+            mark('worker-ready');
+            out.textContent='编译中…';
+          }else if(data.phase){
+            mark('running');
             clearTimeout(timer);
             out.textContent='运行中…';
             timer=setTimeout(()=>finish('运行超过 3 秒，已停止。请检查循环条件和输入结束判断。'),3000);

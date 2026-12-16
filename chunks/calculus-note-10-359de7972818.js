@@ -1,0 +1,1 @@
+(globalThis.reviewChunks??={})["calculus-note-10"]=[{"id":"derivatives-differentials","level":2,"title":"第 2 章 一元函数微分学及其应用","text":"教材印刷页 85–166。由差商定义导数，经求导法则和微分求线性近似，再借中值定理、Taylor 定理处理估计和曲线性态。","html":"<p>教材印刷页 85–166。由差商定义导数，经求导法则和微分求线性近似，再借中值定理、Taylor 定理处理估计和曲线性态。</p>\n","solution":""}];
